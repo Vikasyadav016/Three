@@ -6,7 +6,7 @@ export default function LandingScreen() {
     <View style={styles.root}>
       <View style={styles.card}>
         <Text style={styles.title}>FDIS</Text>
-        <Text style={styles.subtitle}>Fast. Dynamic. Intuitive. Secure.</Text>
+        <Text style={styles.subtitle}>Fasssst. Dynamic. Intuitive. Secure.</Text>
         <Text style={styles.description}>
           Welcome to FDIS, your all-in-one mobile app for productivity, tracking, and real-time insights.
         </Text>
