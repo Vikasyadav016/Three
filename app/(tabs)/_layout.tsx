@@ -1,35 +1,21 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Tabs } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
+    <Tabs screenOptions={{ headerShown: false }}>
+      <Tabs.Screen name="home" options={{
+        tabBarIcon: ({ color }) => <Ionicons name="home" color={color} size={22} />
+      }} />
+      <Tabs.Screen name="scan" options={{
+        tabBarIcon: ({ color }) => <Ionicons name="camera" color={color} size={22} />
+      }} />
+      <Tabs.Screen name="market" options={{
+        tabBarIcon: ({ color }) => <Ionicons name="cash" color={color} size={22} />
+      }} />
+      <Tabs.Screen name="profile" options={{
+        tabBarIcon: ({ color }) => <Ionicons name="person" color={color} size={22} />
+      }} />
     </Tabs>
   );
 }

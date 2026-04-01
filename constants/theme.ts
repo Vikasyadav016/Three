@@ -51,3 +51,14 @@ export const Fonts = Platform.select({
     mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
   },
 });
+
+
+export const theme = {
+  radius: {
+    xl: 20,
+    lg: 16,
+  },
+  spacing: {
+    screen: 16,
+  },
+};
