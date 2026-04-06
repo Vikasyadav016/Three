@@ -217,15 +217,13 @@ const styles = StyleSheet.create({
   },
 
   centerWrapper: {
-    padding: 20,
+     flex: 1,
+    justifyContent: 'center',
     alignItems: 'center',
+    padding: 20,
   },
 
   titleCard: {
-    // width: '100%',
-    // maxWidth: 400,
-    // marginBottom: 20,
-
     width: '100%',
     maxWidth: 400,
     backgroundColor: '#fff',
@@ -248,6 +246,10 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderRadius: 20,
     padding: 20,
+     shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 5 },
     elevation: 6,
   },
 
