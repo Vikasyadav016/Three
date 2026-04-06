@@ -22,15 +22,8 @@ export default function Landing() {
     Alert.alert(title, message);
   };
 
-  // const handleGetStartedPress = () => {
-  //   console.log("Get Started Pressed");
-  //   Alert.alert(
-  //     "Get Started",
-  //     "Welcome to AI-powered farming! Get crop advisory, weather insights, and market prices."
-  //   );
-  // }
   const handleGetStartedPress = () => {
-  router.push('/(tabs)/login');
+  router.push('/login');
 };
 
   return (
