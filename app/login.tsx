@@ -305,11 +305,11 @@ const LoginScreen = () => {
       {/* Main Content */}
       <View style={styles.centerWrapper}>
 
-         {/* Header with Back Button */}
+        {/* Header with Back Button */}
         <View style={styles.titleCard}>
           <View style={styles.header}>
             <TouchableOpacity onPress={() => router.navigate('/')}>
-              <Text style={styles.backButton}>← <span style={{padding: 3}}>Back</span></Text>
+              <Text style={styles.backButton}>← <span style={{ padding: 3 }}>Back</span></Text>
             </TouchableOpacity>
 
             {/* <Text style={styles.headerTitle}>Login</Text> */}
@@ -405,7 +405,7 @@ const LoginScreen = () => {
           {/* Signup */}
           <View style={styles.signupContainer}>
             <Text>New user?</Text>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={() => router.navigate('/signup')}>
               <Text style={styles.signup}> Sign Up</Text>
             </TouchableOpacity>
           </View>
