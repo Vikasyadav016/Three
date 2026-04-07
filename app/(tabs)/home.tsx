@@ -15,7 +15,7 @@ import { Colors } from '@/constants/colors';
 
 const HomeScreen = () => {
   const router = useRouter();
-  const [farmerName, setFarmerName] = useState('Rajesh');
+  const [farmerName, setFarmerName] = useState('Default Farmer');
   const [weather, setWeather] = useState({
     temperature: 28,
     condition: 'Sunny',

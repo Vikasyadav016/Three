@@ -6,10 +6,10 @@ export default function TabLayout() {
   return (
     <Tabs screenOptions={{
       headerShown: false,
-      tabBarActiveTintColor: Colors.primary,
-      tabBarInactiveTintColor: "#999",
+      tabBarActiveTintColor: 'rgb(236, 165, 41)',
+      tabBarInactiveTintColor: "#f1f1f1",
       tabBarStyle: {
-        backgroundColor: "#fff",
+        backgroundColor: "#2E7D32",
         borderTopColor: "#e0e0e0",
         borderTopWidth: 1,
         paddingBottom: 8,
@@ -27,6 +27,13 @@ export default function TabLayout() {
         options={{
           title: "Home",
           tabBarIcon: ({ color }) => <Ionicons name="home" color={color} size={24} />,
+        }}
+      />
+      <Tabs.Screen
+        name="manage"
+        options={{
+          title: "Manage",
+          tabBarIcon: ({ color }) => <Ionicons name="settings" color={color} size={24} />,
         }}
       />
       <Tabs.Screen

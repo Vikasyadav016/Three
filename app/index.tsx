@@ -197,6 +197,21 @@ export default function Landing() {
             </TouchableOpacity>
           </ScalePress>
         </FadeIn>
+
+        {/* About APP */}
+         <FadeIn delay={400}>
+          <ScalePress>
+            <TouchableOpacity
+              onPress={() =>
+              router.navigate('/about')
+              }
+            >
+              <View style={[styles.card, styles.about]}>
+                <Text style={styles.aboutText}>About Our App</Text>
+              </View>
+            </TouchableOpacity>
+          </ScalePress>
+        </FadeIn>
       </ScrollView>
     </Screen>
   );
@@ -341,6 +356,17 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "bold",
   },
+  about: {
+    backgroundColor: "rgb(105, 59, 23)",
+    alignItems: "center",
+    paddingVertical: 20,
+  },
+  aboutText:{
+    // color: "rgb(236, 165, 41)",
+    color: "#fff",
+    fontSize: 18,
+    fontWeight: "bold",
+  }
 });
 
 
