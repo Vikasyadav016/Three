@@ -12,6 +12,7 @@ import {
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
+import BackCTA from '@/components/ui/BackCTA';
 
 const HomeScreen = () => {
   const router = useRouter();
@@ -35,12 +36,6 @@ const HomeScreen = () => {
     { id: 4, icon: 'analytics', label: 'Analytics', color: Colors.earth, route: '/analytics' },
   ];
 
-  const handleLogout = () => {
-    Alert.alert('Logout', 'Are you sure you want to logout?', [
-      { text: 'Cancel' },
-      { text: 'Logout', onPress: () => router.replace('/') },
-    ]);
-  };
 
   const handleQuickAction = (route: string) => {
     Alert.alert('Feature', `Navigating to ${route}`);
@@ -58,7 +53,7 @@ const HomeScreen = () => {
           </View>
           <TouchableOpacity
             style={styles.logoutButton}
-            onPress={handleLogout}
+           onPress={() => router.navigate('/')}
           >
             <Ionicons name="log-out" color="#fff" size={20} />
           </TouchableOpacity>
@@ -94,7 +89,7 @@ const HomeScreen = () => {
         <View style={styles.sectionContainer}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>📊 Your Crops</Text>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={() => router.navigate('/all-crops')}>
               <Text style={styles.viewAll}>View All</Text>
             </TouchableOpacity>
           </View>

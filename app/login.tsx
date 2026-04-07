@@ -10,9 +10,11 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import Loader from '@/components/ui/Loader';
+import { useToast } from '@/components/ui/ToastProvider';
 
 const LoginScreen = () => {
   const router = useRouter();
+  const { showToast } = useToast();
 
   const [isOtpLogin, setIsOtpLogin] = useState(false);
   const [phone, setPhone] = useState('');
@@ -34,11 +36,14 @@ const LoginScreen = () => {
       console.log('Login with Password:', phone, password);
     }
 
-    // Show loader for 5-6 seconds then navigate
+    // Show loader for 5-6 seconds then show toast and navigate
     setIsLoading(true);
     setTimeout(() => {
       setIsLoading(false);
       router.replace('/(tabs)/home');
+      showToast('Login successful!', 'success', () => {
+        
+      });
     }, 5500); // 5.5 seconds
   };
 

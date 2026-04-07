@@ -12,9 +12,11 @@ import {
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
+import { useToast } from '@/components/ui/ToastProvider';
 
 const ProfileScreen = () => {
   const router = useRouter();
+  const { showToast } = useToast();
   const [notifications, setNotifications] = useState(true);
   const [farmerData, setFarmerData] = useState({
     name: 'Rajesh Kumar',
@@ -28,7 +30,11 @@ const ProfileScreen = () => {
   const handleLogout = () => {
     Alert.alert('Logout', 'Are you sure you want to logout?', [
       { text: 'Cancel' },
-      { text: 'Logout', onPress: () => router.replace('/') },
+      { text: 'Logout', onPress: () => {
+        showToast('Logged out successfully!', 'success', () => {
+          router.replace('/');
+        });
+      }},
     ]);
   };
 
