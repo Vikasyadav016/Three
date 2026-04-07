@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
   overlay: {
     ...StyleSheet.absoluteFillObject,
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    backdropFilter: 'blur(3px)',
+    backdropFilter: 'blur(-1px)',
   },
 
   loaderCard: {
