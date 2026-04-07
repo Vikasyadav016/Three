@@ -195,7 +195,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderRadius: 20,
     padding: 20,
-
     shadowColor: '#000',
     shadowOpacity: 0.1,
     shadowRadius: 10,

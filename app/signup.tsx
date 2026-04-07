@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -6,15 +6,15 @@ import {
   TouchableOpacity,
   StyleSheet,
   SafeAreaView,
-  ScrollView
+  ScrollView,
+  Animated
 } from 'react-native';
 import { useRouter } from 'expo-router';
 
 const SignupScreen = () => {
   const router = useRouter();
 
-  // ✅ Form State
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<any>({
     name: '',
     phone: '',
     village: '',
@@ -23,10 +23,11 @@ const SignupScreen = () => {
   });
 
   const [errors, setErrors] = useState<any>({});
-
-  // ✅ Crop Multi Select State
   const [selectedCrops, setSelectedCrops] = useState<any[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
+
+  // ✅ Animation
+  const dropdownAnim = useRef(new Animated.Value(0)).current;
 
   const cropOptions = [
     '🌾 Wheat',
@@ -37,12 +38,23 @@ const SignupScreen = () => {
     '🌼 Mustard',
   ];
 
-  // ✅ Handle Input Change
   const handleChange = (key:any, value:any) => {
     setForm({ ...form, [key]: value });
   };
 
-  // ✅ Toggle Crop
+  // ✅ Toggle dropdown with animation
+  const toggleDropdown = () => {
+    const toValue = showDropdown ? 0 : 1;
+
+    Animated.timing(dropdownAnim, {
+      toValue,
+      duration: 250,
+      useNativeDriver: false,
+    }).start();
+
+    setShowDropdown(!showDropdown);
+  };
+
   const toggleCrop = (crop:any) => {
     if (selectedCrops.includes(crop)) {
       setSelectedCrops(selectedCrops.filter(c => c !== crop));
@@ -51,14 +63,13 @@ const SignupScreen = () => {
     }
   };
 
-  // ✅ Remove Crop
   const removeCrop = (crop:any) => {
     setSelectedCrops(selectedCrops.filter(c => c !== crop));
   };
 
   // ✅ Validation
   const validate = () => {
-    let newErrors:any = {};
+    let newErrors: any = {};
 
     if (!form.name) newErrors.name = 'Enter your name';
     if (!form.phone || form.phone.length !== 10)
@@ -74,7 +85,6 @@ const SignupScreen = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  // ✅ Submit
   const handleSignup = () => {
     if (!validate()) return;
 
@@ -84,22 +94,32 @@ const SignupScreen = () => {
     };
 
     console.log('Farmer Registered:', finalData);
-
     router.replace('/(tabs)');
   };
 
+  // ✅ Animate dropdown height
+  const dropdownHeight = dropdownAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, 180],
+  });
+
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.centerWrapper}>
 
-        {/* Header */}
-        <View style={styles.titleCard}>
-          <TouchableOpacity onPress={() => router.navigate('/')}>
-            <Text style={styles.backButton}>← Back</Text>
-          </TouchableOpacity>
-        </View>
+      {/* 🔥 Sticky Header */}
+      <View style={styles.titleCard}>
+        <TouchableOpacity onPress={() => router.navigate('/')}>
+          <Text style={styles.backButton}>← Back</Text>
+        </TouchableOpacity>
 
-        {/* Card */}
+        <TouchableOpacity onPress={() => router.navigate('/login')}>
+          <Text style={styles.loginButton}>Login</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* 🔥 Scrollable Form */}
+      <ScrollView contentContainerStyle={styles.scrollContent}>
+
         <View style={styles.card}>
 
           <Text style={styles.title}>🌾 Farmer Registration</Text>
@@ -147,18 +167,15 @@ const SignupScreen = () => {
           />
           {errors.landSize && <Text style={styles.error}>{errors.landSize}</Text>}
 
-          {/* Crops Multi Select */}
+          {/* Crops */}
           <Text style={styles.label}>🌱 Main Crops *</Text>
 
-          <TouchableOpacity
-            style={styles.input}
-            onPress={() => setShowDropdown(!showDropdown)}
-          >
+          <TouchableOpacity style={styles.input} onPress={toggleDropdown}>
             <View style={styles.chipContainer}>
               {selectedCrops.length === 0 ? (
                 <Text style={{ color: '#999' }}>Select crops</Text>
               ) : (
-                selectedCrops.map((crop) => (
+                selectedCrops.map((crop: any) => (
                   <View key={crop} style={styles.chip}>
                     <Text style={styles.chipText}>{crop}</Text>
                     <TouchableOpacity onPress={() => removeCrop(crop)}>
@@ -170,8 +187,9 @@ const SignupScreen = () => {
             </View>
           </TouchableOpacity>
 
-          {showDropdown && (
-            <View style={styles.dropdown}>
+          {/* Animated Dropdown */}
+          <Animated.View style={[styles.dropdown, { height: dropdownHeight }]}>
+            <ScrollView nestedScrollEnabled>
               {cropOptions.map((crop) => (
                 <TouchableOpacity
                   key={crop}
@@ -181,8 +199,8 @@ const SignupScreen = () => {
                   <Text>{crop}</Text>
                 </TouchableOpacity>
               ))}
-            </View>
-          )}
+            </ScrollView>
+          </Animated.View>
 
           {errors.crops && <Text style={styles.error}>{errors.crops}</Text>}
 
@@ -203,6 +221,7 @@ const SignupScreen = () => {
           </TouchableOpacity>
 
         </View>
+
       </ScrollView>
     </SafeAreaView>
   );
@@ -216,40 +235,31 @@ const styles = StyleSheet.create({
     backgroundColor: '#f5fff5',
   },
 
-  centerWrapper: {
-     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
-  },
-
   titleCard: {
-    width: '100%',
+    width: '90%',
     maxWidth: 400,
+    alignSelf: 'center',
+    marginTop: 10,
+    marginBottom: 10,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    padding: 12,
     backgroundColor: '#fff',
     borderRadius: 20,
-    padding: 20,
     elevation: 6,
-    marginBottom: 20,
-    
   },
 
-  backButton: {
-    fontSize: 18,
-    color: '#2e7d32',
-    fontWeight: 'bold',
+  scrollContent: {
+    alignItems: 'center',
+    paddingBottom: 40,
   },
 
   card: {
-    width: '100%',
+    width: '90%',
     maxWidth: 400,
     backgroundColor: '#fff',
     borderRadius: 20,
     padding: 20,
-     shadowColor: '#000',
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 5 },
     elevation: 6,
   },
 
@@ -307,10 +317,9 @@ const styles = StyleSheet.create({
   },
 
   dropdown: {
+    overflow: 'hidden',
     backgroundColor: '#fff',
     borderRadius: 10,
-    borderWidth: 1,
-    borderColor: '#ddd',
     marginBottom: 10,
   },
 
@@ -336,6 +345,18 @@ const styles = StyleSheet.create({
   buttonText: {
     color: '#fff',
     textAlign: 'center',
+    fontWeight: 'bold',
+  },
+
+  backButton: {
+    fontSize: 18,
+    color: '#2e7d32',
+    fontWeight: 'bold',
+  },
+
+  loginButton: {
+    fontSize: 18,
+    color: '#2e7d32',
     fontWeight: 'bold',
   },
 });
