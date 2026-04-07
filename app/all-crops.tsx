@@ -11,6 +11,7 @@ import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
 import BackCTA from '@/components/ui/BackCTA';
+import DetailModal from '@/components/ui/DetailModal';
 
 const AllCropsScreen = () => {
   const router = useRouter();
@@ -22,6 +23,41 @@ const AllCropsScreen = () => {
     { id: 5, name: '🍬 Sugarcane', status: 'Healthy', daysToHarvest: 60, area: '3 acres', lastWatered: '4 days ago' },
     { id: 6, name: '🌼 Mustard', status: 'Needs Fertilizer', daysToHarvest: 15, area: '1.5 acres', lastWatered: '6 days ago' },
   ]);
+  const [selectedCrop, setSelectedCrop] = useState<any | null>(null);
+  const [modalVisible, setModalVisible] = useState(false);
+
+  const openCropModal = (crop: any) => {
+    setSelectedCrop(crop);
+    setModalVisible(true);
+  };
+
+  const closeCropModal = () => {
+    setModalVisible(false);
+  };
+
+  const getCropRecommendation = (status: string) => {
+    switch (status) {
+      case 'Healthy':
+        return 'Keep monitoring growth and water lightly as needed. Check soil health weekly.';
+      case 'Needs Water':
+        return 'Irrigate this crop today and inspect the soil moisture for the next 2 days.';
+      case 'Needs Fertilizer':
+        return 'Apply organic fertilizer soon to support strong tillering and healthy yield.';
+      case 'Pest Alert':
+        return 'Inspect leaves closely and apply a safe pesticide or biocontrol immediately.';
+      default:
+        return 'Review the crop status regularly to keep it in good condition.';
+    }
+  };
+
+  const getCropDetails = (crop: any) => [
+    { label: 'Crop Name', value: crop.name, icon: 'leaf' },
+    { label: 'Status', value: crop.status, icon: 'information-circle' },
+    { label: 'Area', value: crop.area, icon: 'resize' },
+    { label: 'Days to Harvest', value: `${crop.daysToHarvest} days`, icon: 'calendar' },
+    { label: 'Last Watered', value: crop.lastWatered, icon: 'water' },
+    { label: 'Recommended Action', value: getCropRecommendation(crop.status), icon: 'checkbox' },
+  ];
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -82,7 +118,7 @@ const AllCropsScreen = () => {
         </View>
 
         {crops.map((crop) => (
-          <TouchableOpacity
+          <View
             key={crop.id}
             style={[styles.cropCard, { borderLeftColor: getStatusColor(crop.status) }]}
           >
@@ -95,7 +131,7 @@ const AllCropsScreen = () => {
                     size={14} 
                     color={getStatusColor(crop.status)} 
                   />
-                  <Text style={[styles.statusText, { color: getStatusColor(crop.status) }]}>
+                  <Text style={[styles.statusText, { color: getStatusColor(crop.status) }]}> 
                     {crop.status}
                   </Text>
                 </View>
@@ -107,7 +143,7 @@ const AllCropsScreen = () => {
 
             <View style={styles.cropDetails}>
               <View style={styles.detailItem}>
-                <Ionicons name="expand" size={16} color={Colors.secondary} />
+                <Ionicons name="resize" size={16} color={Colors.secondary} />
                 <Text style={styles.detailLabel}>Area: {crop.area}</Text>
               </View>
               <View style={styles.detailItem}>
@@ -116,12 +152,23 @@ const AllCropsScreen = () => {
               </View>
             </View>
 
-            <TouchableOpacity style={styles.actionButton}>
+            <TouchableOpacity style={styles.actionButton} onPress={() => openCropModal(crop)}>
               <Text style={styles.actionButtonText}>View Details</Text>
               <Ionicons name="arrow-forward" size={14} color="#fff" />
             </TouchableOpacity>
-          </TouchableOpacity>
+          </View>
         ))}
+
+        {selectedCrop ? (
+          <DetailModal
+            visible={modalVisible}
+            onClose={closeCropModal}
+            title={`${selectedCrop.name} Details`}
+            subtitle={`Status: ${selectedCrop.status}`}
+            details={getCropDetails(selectedCrop)}
+            footerText={getCropRecommendation(selectedCrop.status)}
+          />
+        ) : null}
 
         <View style={styles.footerSpace} />
       </ScrollView>
