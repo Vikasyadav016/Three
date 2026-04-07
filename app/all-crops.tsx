@@ -92,7 +92,7 @@ const AllCropsScreen = () => {
     <SafeAreaView style={styles.container}>
       {/* Header with Back Button */}
       <View style={styles.header}>
-        <BackCTA label="← Back" />
+        <BackCTA label="← Back" route="/(tabs)/home" />
         <Text style={styles.headerTitle}>All Crops</Text>
         <View style={{ width: 50 }} />
       </View>

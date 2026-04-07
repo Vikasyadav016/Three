@@ -11,15 +11,27 @@ import {
   TextInput,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import { Colors } from '@/constants/colors';
 
 const ManageScreen = () => {
+  const router = useRouter();
   const [selectedAction, setSelectedAction] = useState(null);
   const [wateringModal, setWateringModal] = useState(false);
   const [pesticideModal, setPesticideModal] = useState(false);
   const [waterAmount, setWaterAmount] = useState('');
   const [pesticideType, setPesticideType] = useState('');
   const [pesticideAmount, setPesticideAmount] = useState('');
+
+  // Main Crops Data
+  const [mainCrops] = useState([
+    { id: 1, name: '🌾 Wheat', area: '5 acres', status: 'Healthy', plantedDate: '2024-01-15' },
+    { id: 2, name: '🌽 Maize', area: '4 acres', status: 'Needs Water', plantedDate: '2024-02-01' },
+    { id: 3, name: '🧵 Cotton', area: '3 acres', status: 'Pest Alert', plantedDate: '2024-01-20' },
+    { id: 4, name: '🌾 Rice', area: '2 acres', status: 'Healthy', plantedDate: '2024-03-01' },
+    { id: 5, name: '🍬 Sugarcane', area: '3 acres', status: 'Healthy', plantedDate: '2024-01-10' },
+    { id: 6, name: '🌼 Mustard', area: '1.5 acres', status: 'Needs Fertilizer', plantedDate: '2024-02-15' },
+  ]);
 
   // Quick Actions for Crop Management
   const quickActions = [
@@ -131,6 +143,42 @@ const ManageScreen = () => {
         <View style={styles.header}>
           <Text style={styles.headerTitle}>🌾 Manage Crops</Text>
           <Text style={styles.headerSubtitle}>Care for your crops daily</Text>
+        </View>
+
+        {/* Main Crops Section */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>🌱 Your Main Crops</Text>
+            <TouchableOpacity
+              style={styles.updateButton}
+              onPress={() => router.navigate('/manage-crops')}
+            >
+              <Ionicons name="create" size={16} color="#fff" />
+              <Text style={styles.updateButtonText}>Update</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.cropsGrid}>
+            {mainCrops.slice(0, 6).map((crop) => (
+              <View key={crop.id} style={styles.cropCard}>
+                <Text style={styles.cropEmoji}>{crop.name.split(' ')[0]}</Text>
+                <Text style={styles.cropName}>{crop.name.substring(crop.name.indexOf(' ') + 1)}</Text>
+                <Text style={styles.cropArea}>{crop.area}</Text>
+                <View style={[styles.statusIndicator, {
+                  backgroundColor: crop.status === 'Healthy' ? Colors.primary :
+                                 crop.status === 'Needs Water' ? Colors.sky :
+                                 crop.status === 'Pest Alert' ? Colors.accent : Colors.earth
+                }]} />
+              </View>
+            ))}
+          </View>
+
+          <TouchableOpacity
+            style={styles.viewAllButton}
+            onPress={() => router.navigate('/all-crops')}
+          >
+            <Text style={styles.viewAllText}>View All Crops →</Text>
+          </TouchableOpacity>
         </View>
 
         {/* Quick Actions Grid */}
@@ -336,11 +384,97 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
 
+  sectionHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
     color: Colors.primary,
+  },
+
+  updateButton: {
+    backgroundColor: Colors.primary,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 16,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
+  },
+
+  updateButtonText: {
+    color: '#fff',
+    fontSize: 12,
+    fontWeight: '600',
+    marginLeft: 4,
+  },
+
+  cropsGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
     marginBottom: 12,
+  },
+
+  cropCard: {
+    width: '31%',
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 12,
+    marginBottom: 8,
+    alignItems: 'center',
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOpacity: 0.08,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
+  },
+
+  cropEmoji: {
+    fontSize: 24,
+    marginBottom: 4,
+  },
+
+  cropName: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: Colors.primary,
+    textAlign: 'center',
+    marginBottom: 2,
+  },
+
+  cropArea: {
+    fontSize: 10,
+    color: '#666',
+    textAlign: 'center',
+  },
+
+  statusIndicator: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    marginTop: 6,
+  },
+
+  viewAllButton: {
+    alignSelf: 'center',
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+  },
+
+  viewAllText: {
+    color: Colors.primary,
+    fontSize: 14,
+    fontWeight: '600',
   },
 
   // Actions Grid
