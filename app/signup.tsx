@@ -10,6 +10,7 @@ import {
   Animated
 } from 'react-native';
 import { useRouter } from 'expo-router';
+import Loader from '@/components/ui/Loader';
 
 const SignupScreen = () => {
   const router = useRouter();
@@ -25,6 +26,7 @@ const SignupScreen = () => {
   const [errors, setErrors] = useState<any>({});
   const [selectedCrops, setSelectedCrops] = useState<any[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   // ✅ Animation
   const dropdownAnim = useRef(new Animated.Value(0)).current;
@@ -94,7 +96,13 @@ const SignupScreen = () => {
     };
 
     console.log('Farmer Registered:', finalData);
-    router.replace('/(tabs)');
+    
+    // Show loader for 5-6 seconds then navigate
+    setIsLoading(true);
+    setTimeout(() => {
+      setIsLoading(false);
+      router.replace('/(tabs)/home');
+    }, 5500); // 5.5 seconds
   };
 
   // ✅ Animate dropdown height
@@ -223,6 +231,12 @@ const SignupScreen = () => {
         </View>
 
       </ScrollView>
+
+      {/* Loader */}
+      <Loader 
+        visible={isLoading} 
+        text="Creating Account..." 
+      />
     </SafeAreaView>
   );
 };

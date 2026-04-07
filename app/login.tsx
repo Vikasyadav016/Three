@@ -9,6 +9,7 @@ import {
   Switch
 } from 'react-native';
 import { useRouter } from 'expo-router';
+import Loader from '@/components/ui/Loader';
 
 const LoginScreen = () => {
   const router = useRouter();
@@ -19,6 +20,7 @@ const LoginScreen = () => {
   const [otp, setOtp] = useState('');
   const [secureText, setSecureText] = useState(true);
   const [otpSent, setOtpSent] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleSendOtp = () => {
     console.log('Sending OTP to:', phone);
@@ -32,8 +34,12 @@ const LoginScreen = () => {
       console.log('Login with Password:', phone, password);
     }
 
-    // Navigate after login (example)
-    router.replace('/(tabs)');
+    // Show loader for 5-6 seconds then navigate
+    setIsLoading(true);
+    setTimeout(() => {
+      setIsLoading(false);
+      router.replace('/(tabs)/home');
+    }, 5500); // 5.5 seconds
   };
 
   return (
@@ -150,6 +156,12 @@ const LoginScreen = () => {
         </View>
 
       </View>
+
+      {/* Loader */}
+      <Loader 
+        visible={isLoading} 
+        text="Authenticating..." 
+      />
     </SafeAreaView>
   );
 };
