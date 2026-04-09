@@ -11,10 +11,12 @@ import {
 import { useRouter } from 'expo-router';
 import Loader from '@/components/ui/Loader';
 import { useToast } from '@/components/ui/ToastProvider';
+import { useLocalization } from '@/localization/LocalizationProvider';
 
 const LoginScreen = () => {
   const router = useRouter();
   const { showToast } = useToast();
+  const { t } = useLocalization();
 
   const [isOtpLogin, setIsOtpLogin] = useState(false);
   const [phone, setPhone] = useState('');
@@ -41,7 +43,7 @@ const LoginScreen = () => {
     setTimeout(() => {
       setIsLoading(false);
       router.replace('/(tabs)/home');
-      showToast('Login successful!', 'success', () => {
+      showToast(t('auth.loginSuccess'), 'success', () => {
         
       });
     }, 5500); // 5.5 seconds
@@ -57,7 +59,7 @@ const LoginScreen = () => {
         <View style={styles.titleCard}>
           <View style={styles.header}>
             <TouchableOpacity onPress={() => router.navigate('/')}>
-              <Text style={styles.backButton}>← <span style={{ padding: 3 }}>Back</span></Text>
+              <Text style={styles.backButton}>← {t('auth.login')}</Text>
             </TouchableOpacity>
 
             {/* <Text style={styles.headerTitle}>Login</Text> */}
@@ -67,13 +69,13 @@ const LoginScreen = () => {
         </View>
         <View style={styles.card}>
 
-          <Text style={styles.title}>🌾 Farmer Login</Text>
-          <Text style={styles.subtitle}>Login to continue</Text>
+          <Text style={styles.title}>🌾 {t('auth.farmerLogin')}</Text>
+          <Text style={styles.subtitle}>{t('auth.loginContinue')}</Text>
 
           {/* Switch */}
           <View style={styles.switchContainer}>
             <Text style={!isOtpLogin ? styles.activeLabel : styles.label}>
-              Password
+              {t('auth.password')}
             </Text>
 
             <Switch
@@ -86,16 +88,14 @@ const LoginScreen = () => {
             />
 
             <Text style={isOtpLogin ? styles.activeLabel : styles.label}>
-              OTP
+              {t('auth.otp')}
             </Text>
           </View>
 
           {/* Phone */}
           <TextInput
             style={styles.input}
-            placeholder="Phone Number"
-            keyboardType="phone-pad"
-            value={phone}
+              placeholder={t('common.phoneNumberPlaceholder')}
             onChangeText={setPhone}
           />
 
@@ -110,14 +110,14 @@ const LoginScreen = () => {
                 <>
                   <TextInput
                     style={styles.input}
-                    placeholder="Enter OTP"
+                    placeholder={t('auth.otp')}
                     keyboardType="number-pad"
                     value={otp}
                     onChangeText={setOtp}
                   />
 
                   <TouchableOpacity style={styles.button} onPress={handleLogin}>
-                    <Text style={styles.buttonText}>Verify & Login</Text>
+                    <Text style={styles.buttonText}>{t('auth.verifyLogin')}</Text>
                   </TouchableOpacity>
                 </>
               )}
@@ -128,33 +128,33 @@ const LoginScreen = () => {
               <View style={styles.passwordContainer}>
                 <TextInput
                   style={styles.passwordInput}
-                  placeholder="Password"
+                  placeholder={t('auth.password')}
                   secureTextEntry={secureText}
                   value={password}
                   onChangeText={setPassword}
                 />
                 <TouchableOpacity onPress={() => setSecureText(!secureText)}>
                   <Text style={styles.toggle}>
-                    {secureText ? 'Show' : 'Hide'}
+                    {secureText ? t('auth.show') : t('auth.hide')}
                   </Text>
                 </TouchableOpacity>
               </View>
 
               <TouchableOpacity>
-                <Text style={styles.forgot}>Forgot Password?</Text>
+                <Text style={styles.forgot}>{t('auth.forgotPassword')}</Text>
               </TouchableOpacity>
 
               <TouchableOpacity style={styles.button} onPress={handleLogin}>
-                <Text style={styles.buttonText}>Login</Text>
+                <Text style={styles.buttonText}>{t('auth.login')}</Text>
               </TouchableOpacity>
             </>
           )}
 
           {/* Signup */}
           <View style={styles.signupContainer}>
-            <Text>New user?</Text>
+            <Text>{t('auth.newUser')}</Text>
             <TouchableOpacity onPress={() => router.navigate('/signup')}>
-              <Text style={styles.signup}> Sign Up</Text>
+              <Text style={styles.signup}> {t('auth.signUp')}</Text>
             </TouchableOpacity>
           </View>
 
@@ -165,7 +165,7 @@ const LoginScreen = () => {
       {/* Loader */}
       <Loader 
         visible={isLoading} 
-        text="Authenticating..." 
+        text={t('auth.authenticating')} 
       />
     </SafeAreaView>
   );

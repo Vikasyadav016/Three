@@ -8,16 +8,20 @@ import {
   ScrollView,
   Alert,
   Switch,
+  Modal,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
 import { useToast } from '@/components/ui/ToastProvider';
+import { useLocalization } from '@/localization/LocalizationProvider';
 
 const ProfileScreen = () => {
   const router = useRouter();
   const { showToast } = useToast();
+  const { t, languages, language, setLanguage, currentLanguageLabel } = useLocalization();
   const [notifications, setNotifications] = useState(true);
+  const [languageModalVisible, setLanguageModalVisible] = useState(false);
   const [farmerData, setFarmerData] = useState({
     name: 'Rajesh Kumar',
     phone: '9876543210',
@@ -27,11 +31,15 @@ const ProfileScreen = () => {
     experience: '12 Years',
   });
 
+  const farmerDetails = t('profile.farmerDetails')
+    .replace('{village}', farmerData.village)
+    .replace('{phone}', farmerData.phone);
+
   const handleLogout = () => {
-    Alert.alert('Logout', 'Are you sure you want to logout?', [
-      { text: 'Cancel' },
-      { text: 'Logout', onPress: () => {
-        showToast('Logged out successfully!', 'success', () => {
+    Alert.alert(t('profile.logout'), t('profile.logoutConfirmation'), [
+      { text: t('common.cancel') },
+      { text: t('profile.logout'), onPress: () => {
+        showToast(t('profile.loggedOutSuccess'), 'success', () => {
           router.replace('/');
         });
       }},
@@ -39,7 +47,7 @@ const ProfileScreen = () => {
   };
 
   const handleEditProfile = () => {
-    Alert.alert('Edit Profile', 'Profile editing feature coming soon!');
+    Alert.alert(t('profile.editProfile'), t('profile.editProfileComingSoon'));
   };
 
   return (
@@ -52,23 +60,23 @@ const ProfileScreen = () => {
             <Ionicons name="person-circle" size={100} color={Colors.primary} />
           </View>
           <Text style={styles.farmerName}>{farmerData.name}</Text>
-          <Text style={styles.farmerDetails}>{farmerData.village} • {farmerData.phone}</Text>
+          <Text style={styles.farmerDetails}>{farmerDetails}</Text>
           <TouchableOpacity style={styles.editButton} onPress={handleEditProfile}>
             <Ionicons name="pencil" color="#fff" size={16} />
-            <Text style={styles.editButtonText}>Edit Profile</Text>
+            <Text style={styles.editButtonText}>{t('profile.editProfile')}</Text>
           </TouchableOpacity>
         </View>
 
         {/* Farm Details Card */}
         <View style={styles.cardContainer}>
-          <Text style={styles.cardTitle}>🌾 Farm Details</Text>
+          <Text style={styles.cardTitle}>🌾 {t('profile.farmDetails')}</Text>
           
           <View style={styles.detailRow}>
             <View style={styles.detailIcon}>
               <Ionicons name="map" color={Colors.primary} size={20} />
             </View>
             <View style={styles.detailContent}>
-              <Text style={styles.detailLabel}>Total Land Size</Text>
+              <Text style={styles.detailLabel}>{t('profile.totalLandSize')}</Text>
               <Text style={styles.detailValue}>{farmerData.landSize}</Text>
             </View>
           </View>
@@ -78,7 +86,7 @@ const ProfileScreen = () => {
               <Ionicons name="leaf" color={Colors.secondary} size={20} />
             </View>
             <View style={styles.detailContent}>
-              <Text style={styles.detailLabel}>Main Crops</Text>
+              <Text style={styles.detailLabel}>{t('profile.mainCrops')}</Text>
               <Text style={styles.detailValue}>{farmerData.crops.join(', ')}</Text>
             </View>
           </View>
@@ -88,7 +96,7 @@ const ProfileScreen = () => {
               <Ionicons name="briefcase" color={Colors.earth} size={20} />
             </View>
             <View style={styles.detailContent}>
-              <Text style={styles.detailLabel}>Experience</Text>
+              <Text style={styles.detailLabel}>{t('profile.experience')}</Text>
               <Text style={styles.detailValue}>{farmerData.experience}</Text>
             </View>
           </View>
@@ -96,12 +104,12 @@ const ProfileScreen = () => {
 
         {/* Settings Card */}
         <View style={styles.cardContainer}>
-          <Text style={styles.cardTitle}>⚙️ Settings</Text>
+          <Text style={styles.cardTitle}>⚙️ {t('profile.settings')}</Text>
           
           <View style={styles.settingRow}>
             <View style={styles.settingLeft}>
               <Ionicons name="notifications" color={Colors.primary} size={20} />
-              <Text style={styles.settingLabel}>Push Notifications</Text>
+              <Text style={styles.settingLabel}>{t('profile.pushNotifications')}</Text>
             </View>
             <Switch
               value={notifications}
@@ -110,13 +118,13 @@ const ProfileScreen = () => {
             />
           </View>
 
-          <TouchableOpacity style={styles.settingRow}>
+          <TouchableOpacity style={styles.settingRow} onPress={() => setLanguageModalVisible(true)}>
             <View style={styles.settingLeft}>
               <Ionicons name="language" color={Colors.secondary} size={20} />
-              <Text style={styles.settingLabel}>Language</Text>
+              <Text style={styles.settingLabel}>{t('profile.language')}</Text>
             </View>
             <View style={styles.settingRight}>
-              <Text style={styles.settingValue}>English</Text>
+              <Text style={styles.settingValue}>{currentLanguageLabel}</Text>
               <Ionicons name="chevron-forward" color="#ccc" size={20} />
             </View>
           </TouchableOpacity>
@@ -124,7 +132,7 @@ const ProfileScreen = () => {
           <TouchableOpacity style={styles.settingRow}>
             <View style={styles.settingLeft}>
               <Ionicons name="help-circle" color={Colors.sky} size={20} />
-              <Text style={styles.settingLabel}>Help & Support</Text>
+              <Text style={styles.settingLabel}>{t('profile.helpSupport')}</Text>
             </View>
             <Ionicons name="chevron-forward" color="#ccc" size={20} />
           </TouchableOpacity>
@@ -132,28 +140,62 @@ const ProfileScreen = () => {
           <TouchableOpacity style={styles.settingRow}>
             <View style={styles.settingLeft}>
               <Ionicons name="document-text" color={Colors.earth} size={20} />
-              <Text style={styles.settingLabel}>Terms & Privacy</Text>
+              <Text style={styles.settingLabel}>{t('profile.termsPrivacy')}</Text>
             </View>
             <Ionicons name="chevron-forward" color="#ccc" size={20} />
           </TouchableOpacity>
         </View>
 
+        <Modal
+          visible={languageModalVisible}
+          transparent
+          animationType="slide"
+          onRequestClose={() => setLanguageModalVisible(false)}
+        >
+          <TouchableOpacity
+            style={styles.modalOverlay}
+            activeOpacity={1}
+            onPress={() => setLanguageModalVisible(false)}
+          />
+          <View style={styles.modalContainer}>
+            <View style={styles.modalContent}>
+              <Text style={styles.modalTitle}>{t('common.selectLanguage')}</Text>
+              {languages.map((lang) => (
+                <TouchableOpacity
+                  key={lang.code}
+                  style={styles.languageOption}
+                  onPress={() => {
+                    setLanguage(lang.code);
+                    setLanguageModalVisible(false);
+                    showToast(`${t('common.languageChanged')} ${lang.label}`, 'success');
+                  }}
+                >
+                  <Text style={styles.languageLabel}>{lang.label}</Text>
+                  {language === lang.code && (
+                    <Ionicons name="checkmark" size={18} color={Colors.primary} />
+                  )}
+                </TouchableOpacity>
+              ))}
+            </View>
+          </View>
+        </Modal>
+
         {/* Statistics Card */}
         <View style={styles.cardContainer}>
-          <Text style={styles.cardTitle}>📈 Your Statistics</Text>
+          <Text style={styles.cardTitle}>📈 {t('profile.yourStatistics')}</Text>
           
           <View style={styles.statsGrid}>
             <View style={styles.statItem}>
               <Text style={styles.statValue}>95%</Text>
-              <Text style={styles.statLabel}>Soil Health</Text>
+              <Text style={styles.statLabel}>{t('profile.soilHealth')}</Text>
             </View>
-            <View style={[styles.statItem, { borderLeftWidth: 1, borderLeftColor: '#e0e0e0' }]}>
+            <View style={[styles.statItem, { borderLeftWidth: 1, borderLeftColor: '#e0e0e0' }]}> 
               <Text style={styles.statValue}>12.5k</Text>
-              <Text style={styles.statLabel}>Harvest Yield</Text>
+              <Text style={styles.statLabel}>{t('profile.harvestYield')}</Text>
             </View>
-            <View style={[styles.statItem, { borderLeftWidth: 1, borderLeftColor: '#e0e0e0' }]}>
+            <View style={[styles.statItem, { borderLeftWidth: 1, borderLeftColor: '#e0e0e0' }]}> 
               <Text style={styles.statValue}>18</Text>
-              <Text style={styles.statLabel}>Best Practices</Text>
+              <Text style={styles.statLabel}>{t('profile.bestPractices')}</Text>
             </View>
           </View>
         </View>
@@ -161,7 +203,7 @@ const ProfileScreen = () => {
         {/* Logout Button */}
         <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
           <Ionicons name="log-out" color="#fff" size={20} />
-          <Text style={styles.logoutButtonText}>Logout</Text>
+          <Text style={styles.logoutButtonText}>{t('profile.logout')}</Text>
         </TouchableOpacity>
 
       </ScrollView>
@@ -345,6 +387,48 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: '#888',
     textAlign: 'center',
+  },
+
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.4)',
+  },
+
+  modalContainer: {
+    position: 'absolute',
+    left: 16,
+    right: 16,
+    bottom: 24,
+    borderRadius: 20,
+    overflow: 'hidden',
+  },
+
+  modalContent: {
+    backgroundColor: '#fff',
+    borderRadius: 20,
+    padding: 20,
+  },
+
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: Colors.primary,
+    marginBottom: 16,
+  },
+
+  languageOption: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 14,
+    paddingHorizontal: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#f0f0f0',
+  },
+
+  languageLabel: {
+    fontSize: 16,
+    color: '#333',
   },
 
   // Logout Button

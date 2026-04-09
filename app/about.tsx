@@ -12,51 +12,54 @@ import {
 import { Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
+import { useLocalization } from '@/localization/LocalizationProvider';
 
 const { width } = Dimensions.get('window');
 
 export default function AboutFISD() {
+  const { t } = useLocalization();
+
   const features = [
     {
       id: 1,
       icon: 'camera',
-      title: 'Crop Scanning',
-      description: 'Instantly detect crop diseases and pest issues using AI',
+      title: t('about.cropScanning'),
+      description: t('about.cropScanningDesc'),
       color: Colors.primary,
     },
     {
       id: 2,
       icon: 'water',
-      title: 'Smart Irrigation',
-      description: 'Get perfect watering schedules based on weather & soil',
+      title: t('about.smartIrrigation'),
+      description: t('about.smartIrrigationDesc'),
       color: Colors.sky,
     },
     {
       id: 3,
       icon: 'trending-up',
-      title: 'Market Prices',
-      description: 'Real-time crop prices from mandis across India',
+      title: t('about.marketPrices'),
+      description: t('about.marketPricesDesc'),
       color: Colors.accent,
     },
     {
       id: 4,
       icon: 'cloud-download',
-      title: 'Weather Alerts',
-      description: 'Get warnings before rain, hail, or extreme weather',
+      title: t('about.weatherAlerts'),
+      description: t('about.weatherAlertsDesc'),
       color: Colors.secondary,
     },
     {
       id: 5,
       icon: 'leaf',
-      title: 'Pest Management',
-      description: 'Smart pest alerts & organic prevention techniques',
+      title: t('about.pestManagement'),
+      description: t('about.pestManagementDesc'),
       color: Colors.earth,
     },
     {
       id: 6,
       icon: 'bar-chart',
-      title: 'Farm Analytics',
-      description: 'Track yield, expenses & profits with detailed reports',
+      title: t('about.farmAnalytics'),
+      description: t('about.farmAnalyticsDesc'),
       color: Colors.primary,
     },
   ];
@@ -64,23 +67,23 @@ export default function AboutFISD() {
   const benefits = [
     {
       emoji: '🌾',
-      title: 'Increased Yield',
-      description: '20-30% better harvest with timely interventions',
+      title: t('about.increasedYield'),
+      description: t('about.increasedYieldDesc'),
     },
     {
       emoji: '💰',
-      title: 'Better Returns',
-      description: 'Sell at peak prices, reduce losses & middlemen',
+      title: t('about.betterReturns'),
+      description: t('about.betterReturnsDesc'),
     },
     {
       emoji: '⏰',
-      title: 'Save Time',
-      description: 'Automate monitoring, get alerts instantly',
+      title: t('about.saveTime'),
+      description: t('about.saveTimeDesc'),
     },
     {
       emoji: '📚',
-      title: 'Learn & Grow',
-      description: 'Access farming tips from agricultural experts',
+      title: t('about.learnGrow'),
+      description: t('about.learnGrowDesc'),
     },
   ];
 
@@ -93,10 +96,10 @@ export default function AboutFISD() {
         {/* Header Section */}
         <View style={styles.headerSection}>
           <Text style={styles.headerEmoji}>🌾</Text>
-          <Text style={styles.title}>FDIS</Text>
-          <Text style={styles.subtitle}>Farmer's Digital Intelligence System</Text>
+          <Text style={styles.title}>{t('about.appName')}</Text>
+          <Text style={styles.subtitle}>{t('about.subtitle')}</Text>
           <Text style={styles.tagline}>
-            Smart farming made simple. Maximize yield, minimize losses.
+            {t('about.tagline')}
           </Text>
         </View>
 
@@ -118,7 +121,7 @@ export default function AboutFISD() {
 
         {/* Main Features Grid */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>⚡ What You Can Do</Text>
+          <Text style={styles.sectionTitle}>⚡ {t('about.whatYouCanDo')}</Text>
           <View style={styles.featuresGrid}>
             {features.map((feature) => (
               <View key={feature.id} style={styles.featureCard}>
@@ -134,7 +137,7 @@ export default function AboutFISD() {
 
         {/* Benefits Section */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>✨ Why Farmers Love FDIS</Text>
+          <Text style={styles.sectionTitle}>✨ {t('about.whyFarmersLove')}</Text>
           <View style={styles.benefitsContainer}>
             {benefits.map((benefit, index) => (
               <View key={index} style={styles.benefitCard}>
@@ -151,30 +154,30 @@ export default function AboutFISD() {
         {/* Featured Testimonial */}
         <View style={styles.testimonialCard}>
           <Text style={styles.testimonialText}>
-            "Using FDIS, I increased my wheat yield by 28% this season. The crop scanning helped me catch pest issues early!"
+            {t('about.testimonial')}
           </Text>
           <View style={styles.farmerInfo}>
             <View style={styles.farmerAvatar}>
               <Ionicons name="person-circle" size={40} color={Colors.primary} />
             </View>
             <View>
-              <Text style={styles.farmerName}>Rajesh Kumar</Text>
-              <Text style={styles.farmerDetails}>Haryana • Wheat Farmer • 12 yrs</Text>
+              <Text style={styles.farmerName}>{t('about.testimonialName')}</Text>
+              <Text style={styles.farmerDetails}>{t('about.testimonialDetails')}</Text>
             </View>
           </View>
         </View>
 
         {/* How It Works */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>🚀 Get Started in 3 Steps</Text>
+          <Text style={styles.sectionTitle}>🚀 {t('about.getStartedSteps')}</Text>
           <View style={styles.stepsContainer}>
             <View style={styles.stepCard}>
               <View style={styles.stepNumber}>
                 <Text style={styles.stepNumberText}>1</Text>
               </View>
               <View style={styles.stepContent}>
-                <Text style={styles.stepTitle}>Sign Up</Text>
-                <Text style={styles.stepDescription}>Create account with your phone & basic farm info</Text>
+                <Text style={styles.stepTitle}>{t('about.signUp')}</Text>
+                <Text style={styles.stepDescription}>{t('about.fillDetailsContinue')}</Text>
               </View>
             </View>
 
@@ -185,8 +188,8 @@ export default function AboutFISD() {
                 <Text style={styles.stepNumberText}>2</Text>
               </View>
               <View style={styles.stepContent}>
-                <Text style={styles.stepTitle}>Add Your Crops</Text>
-                <Text style={styles.stepDescription}>Tell us what you grow and land size</Text>
+                <Text style={styles.stepTitle}>{t('about.addCrops')}</Text>
+                <Text style={styles.stepDescription}>{t('about.fillDetailsContinue')}</Text>
               </View>
             </View>
 
@@ -197,8 +200,8 @@ export default function AboutFISD() {
                 <Text style={styles.stepNumberText}>3</Text>
               </View>
               <View style={styles.stepContent}>
-                <Text style={styles.stepTitle}>Start Farming Smart</Text>
-                <Text style={styles.stepDescription}>Get daily insights and alerts</Text>
+                <Text style={styles.stepTitle}>{t('about.startFarmingSmart')}</Text>
+                <Text style={styles.stepDescription}>{t('about.fillDetailsContinue')}</Text>
               </View>
             </View>
           </View>
@@ -208,14 +211,14 @@ export default function AboutFISD() {
         <View style={styles.ctaSection}>
           <Link href="/login" asChild>
             <TouchableOpacity style={styles.loginButton}>
-              <Text style={styles.loginButtonText}>🔑 Login</Text>
+              <Text style={styles.loginButtonText}>🔑 {t('auth.login')}</Text>
             </TouchableOpacity>
           </Link>
 
           <Link href="/signup" asChild>
             <TouchableOpacity style={styles.signupButton}>
               <Ionicons name="person-add" size={20} color="#fff" />
-              <Text style={styles.signupButtonText}>Create Account</Text>
+              <Text style={styles.signupButtonText}>{t('auth.signUp')}</Text>
             </TouchableOpacity>
           </Link>
         </View>

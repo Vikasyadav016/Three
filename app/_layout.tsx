@@ -6,19 +6,22 @@ import 'react-native-reanimated';
 import '../global.css';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { ToastProvider } from '@/components/ui/ToastProvider';
+import { LocalizationProvider } from '@/localization/LocalizationProvider';
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <ToastProvider>
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="home" />
-          <Stack.Screen name="(tabs)" />
-        </Stack>
-        <StatusBar style="auto" />
-      </ToastProvider>
+      <LocalizationProvider>
+        <ToastProvider>
+          <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="home" />
+            <Stack.Screen name="(tabs)" />
+          </Stack>
+          <StatusBar style="auto" />
+        </ToastProvider>
+      </LocalizationProvider>
     </ThemeProvider>
   );
 }

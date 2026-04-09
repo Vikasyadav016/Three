@@ -13,9 +13,11 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Colors } from '@/constants/colors';
+import { useLocalization } from '@/localization/LocalizationProvider';
 
 const ManageScreen = () => {
   const router = useRouter();
+  const { t } = useLocalization();
   const [selectedAction, setSelectedAction] = useState(null);
   const [wateringModal, setWateringModal] = useState(false);
   const [pesticideModal, setPesticideModal] = useState(false);
@@ -38,56 +40,56 @@ const ManageScreen = () => {
     {
       id: 1,
       icon: 'water',
-      title: 'Water Crop',
-      subtitle: 'Add water to crops',
+      title: t('manage.waterCrop'),
+      subtitle: t('manage.waterCrop'),
       color: Colors.sky,
       action: () => setWateringModal(true),
-      hoverText: 'Click to record watering your crops',
+      hoverText: t('manage.tapHoldForHelp'),
     },
     {
       id: 2,
       icon: 'bug',
-      title: 'Pest Control',
-      subtitle: 'Apply pesticides',
+      title: t('manage.pestControl'),
+      subtitle: t('manage.pestControl'),
       color: Colors.accent,
       action: () => setPesticideModal(true),
-      hoverText: 'Click to apply pest control measures',
+      hoverText: t('manage.tapHoldForHelp'),
     },
     {
       id: 3,
       icon: 'leaf',
-      title: 'Check Health',
-      subtitle: 'Monitor crop health',
+      title: t('manage.checkHealth'),
+      subtitle: t('manage.checkHealth'),
       color: Colors.secondary,
-      action: () => Alert.alert('Crop Health', 'Use camera to scan crop health'),
-      hoverText: 'Click to check if crops are healthy',
+      action: () => Alert.alert(t('manage.cropHealth'), t('manage.checkHealth')),
+      hoverText: t('manage.tapHoldForHelp'),
     },
     {
       id: 4,
       icon: 'sunny',
-      title: 'Weather Check',
-      subtitle: 'Current weather',
+      title: t('manage.weatherCheck'),
+      subtitle: t('manage.weatherCheck'),
       color: Colors.primary,
-      action: () => Alert.alert('Weather', 'Check weather for farming activities'),
-      hoverText: 'Click to see weather conditions',
+      action: () => Alert.alert(t('manage.weatherCheck'), t('manage.weatherCheck')),
+      hoverText: t('manage.tapHoldForHelp'),
     },
     {
       id: 5,
       icon: 'analytics',
-      title: 'Growth Track',
-      subtitle: 'Monitor growth',
+      title: t('manage.growthTrack'),
+      subtitle: t('manage.growthTrack'),
       color: Colors.earth,
-      action: () => Alert.alert('Growth Tracking', 'Track your crop growth progress'),
-      hoverText: 'Click to monitor crop growth stages',
+      action: () => Alert.alert(t('manage.growthTrack'), t('manage.growthTrack')),
+      hoverText: t('manage.tapHoldForHelp'),
     },
     {
       id: 6,
       icon: 'calendar',
-      title: 'Schedule',
-      subtitle: 'Plan activities',
+      title: t('manage.schedule'),
+      subtitle: t('manage.schedule'),
       color: Colors.primary,
-      action: () => Alert.alert('Schedule', 'Plan your farming activities'),
-      hoverText: 'Click to schedule farming tasks',
+      action: () => Alert.alert(t('manage.schedule'), t('manage.schedule')),
+      hoverText: t('manage.tapHoldForHelp'),
     },
   ];
 
@@ -100,20 +102,23 @@ const ManageScreen = () => {
 
   const handleWateringSubmit = () => {
     if (!waterAmount) {
-      Alert.alert('Error', 'Please enter water amount');
+      Alert.alert(t('common.error') || 'Error', t('manage.enterWaterAmount'));
       return;
     }
-    Alert.alert('Success', `Recorded ${waterAmount} liters of water added to crops`);
+    Alert.alert(t('common.success') || 'Success', `${t('manage.recordedWaterAmount')} ${waterAmount} ${t('manage.litersAdded')}`);
     setWateringModal(false);
     setWaterAmount('');
   };
 
   const handlePesticideSubmit = () => {
     if (!pesticideType || !pesticideAmount) {
-      Alert.alert('Error', 'Please fill all fields');
+      Alert.alert(t('common.error') || 'Error', t('manage.fillAllFields'));
       return;
     }
-    Alert.alert('Success', `Recorded ${pesticideAmount} liters of ${pesticideType} applied`);
+    Alert.alert(
+      t('common.success') || 'Success',
+      `${t('manage.recordedPesticide')} ${pesticideAmount} ${t('manage.litersOf')} ${pesticideType} ${t('manage.applied')}`
+    );
     setPesticideModal(false);
     setPesticideType('');
     setPesticideAmount('');
@@ -131,7 +136,7 @@ const ManageScreen = () => {
       </View>
       <Text style={styles.actionTitle}>{action.title}</Text>
       <Text style={styles.actionSubtitle}>{action.subtitle}</Text>
-      <Text style={styles.hoverHint}>Tap & hold for help</Text>
+      <Text style={styles.hoverHint}>{t('manage.tapHoldForHelp')}</Text>
     </TouchableOpacity>
   );
 
@@ -141,20 +146,20 @@ const ManageScreen = () => {
 
         {/* Header */}
         <View style={styles.header}>
-          <Text style={styles.headerTitle}>🌾 Manage Crops</Text>
-          <Text style={styles.headerSubtitle}>Care for your crops daily</Text>
+          <Text style={styles.headerTitle}>🌾 {t('manage.manageCrops')}</Text>
+          <Text style={styles.headerSubtitle}>{t('manage.careDaily')}</Text>
         </View>
 
         {/* Main Crops Section */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>🌱 Your Main Crops</Text>
+            <Text style={styles.sectionTitle}>🌱 {t('manage.yourMainCrops')}</Text>
             <TouchableOpacity
               style={styles.updateButton}
               onPress={() => router.navigate('/manage-crops')}
             >
               <Ionicons name="create" size={16} color="#fff" />
-              <Text style={styles.updateButtonText}>Update</Text>
+              <Text style={styles.updateButtonText}>{t('manage.update')}</Text>
             </TouchableOpacity>
           </View>
 
@@ -177,13 +182,13 @@ const ManageScreen = () => {
             style={styles.viewAllButton}
             onPress={() => router.navigate('/all-crops')}
           >
-            <Text style={styles.viewAllText}>View All Crops →</Text>
+            <Text style={styles.viewAllText}>{t('manage.viewAllCrops')}</Text>
           </TouchableOpacity>
         </View>
 
         {/* Quick Actions Grid */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>⚡ Quick Actions</Text>
+          <Text style={styles.sectionTitle}>⚡ {t('home.quickActions')}</Text>
           <View style={styles.actionsGrid}>
             {quickActions.map(renderActionCard)}
           </View>
@@ -191,27 +196,27 @@ const ManageScreen = () => {
 
         {/* Today's Tasks */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>📋 Today's Tasks</Text>
+          <Text style={styles.sectionTitle}>📋 {t('manage.todaysTasks')}</Text>
           <View style={styles.taskCard}>
             <View style={styles.taskItem}>
               <Ionicons name="water" size={24} color={Colors.sky} />
               <View style={styles.taskContent}>
-                <Text style={styles.taskTitle}>Water Wheat Field</Text>
-                <Text style={styles.taskDesc}>50 liters needed</Text>
+                <Text style={styles.taskTitle}>{t('manage.waterWheatField')}</Text>
+                <Text style={styles.taskDesc}>{t('manage.waterYourMaize')}</Text>
               </View>
               <TouchableOpacity style={styles.taskButton}>
-                <Text style={styles.taskButtonText}>Done</Text>
+                <Text style={styles.taskButtonText}>{t('manage.done')}</Text>
               </TouchableOpacity>
             </View>
 
             <View style={styles.taskItem}>
               <Ionicons name="bug" size={24} color={Colors.accent} />
               <View style={styles.taskContent}>
-                <Text style={styles.taskTitle}>Check for Pests</Text>
-                <Text style={styles.taskDesc}>Inspect cotton plants</Text>
+                <Text style={styles.taskTitle}>{t('manage.checkForPests')}</Text>
+                <Text style={styles.taskDesc}>{t('manage.checkForPests')}</Text>
               </View>
               <TouchableOpacity style={styles.taskButton}>
-                <Text style={styles.taskButtonText}>Check</Text>
+                <Text style={styles.taskButtonText}>{t('manage.check')}</Text>
               </TouchableOpacity>
             </View>
           </View>

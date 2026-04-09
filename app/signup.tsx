@@ -11,9 +11,11 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import Loader from '@/components/ui/Loader';
+import { useLocalization } from '@/localization/LocalizationProvider';
 
 const SignupScreen = () => {
   const router = useRouter();
+  const { t } = useLocalization();
 
   const [form, setForm] = useState<any>({
     name: '',
@@ -117,11 +119,11 @@ const SignupScreen = () => {
       {/* 🔥 Sticky Header */}
       <View style={styles.titleCard}>
         <TouchableOpacity onPress={() => router.navigate('/')}>
-          <Text style={styles.backButton}>← Back</Text>
+          <Text style={styles.backButton}>← {t('common.cancel')}</Text>
         </TouchableOpacity>
 
         <TouchableOpacity onPress={() => router.navigate('/login')}>
-          <Text style={styles.loginButton}>Login</Text>
+          <Text style={styles.loginButton}>{t('auth.login')}</Text>
         </TouchableOpacity>
       </View>
 
@@ -130,58 +132,58 @@ const SignupScreen = () => {
 
         <View style={styles.card}>
 
-          <Text style={styles.title}>🌾 Farmer Registration</Text>
-          <Text style={styles.subtitle}>Fill details to continue</Text>
+          <Text style={styles.title}>🌾 {t('auth.farmerRegistration')}</Text>
+          <Text style={styles.subtitle}>{t('auth.fillDetailsContinue')}</Text>
 
           {/* Name */}
-          <Text style={styles.label}>👨‍🌾 Full Name *</Text>
+          <Text style={styles.label}>👨‍🌾 {t('auth.fullName')}</Text>
           <TextInput
             style={styles.input}
-            placeholder="Enter your name"
+            placeholder={t('auth.enterYourName')}
             value={form.name}
             onChangeText={(v) => handleChange('name', v)}
           />
           {errors.name && <Text style={styles.error}>{errors.name}</Text>}
 
           {/* Phone */}
-          <Text style={styles.label}>📱 Phone Number *</Text>
+          <Text style={styles.label}>📱 {t('auth.phoneNumber')}</Text>
           <TextInput
             style={styles.input}
             keyboardType="phone-pad"
-            placeholder="10 digit number"
+            placeholder={t('auth.phoneNumber')}
             value={form.phone}
             onChangeText={(v) => handleChange('phone', v)}
           />
           {errors.phone && <Text style={styles.error}>{errors.phone}</Text>}
 
           {/* Village */}
-          <Text style={styles.label}>🏡 Village *</Text>
+          <Text style={styles.label}>🏡 {t('auth.village')}</Text>
           <TextInput
             style={styles.input}
-            placeholder="Enter village"
+            placeholder={t('auth.enterVillage')}
             value={form.village}
             onChangeText={(v) => handleChange('village', v)}
           />
           {errors.village && <Text style={styles.error}>{errors.village}</Text>}
 
           {/* Land */}
-          <Text style={styles.label}>🌾 Land Size (Acres) *</Text>
+          <Text style={styles.label}>🌾 {t('auth.landSize')}</Text>
           <TextInput
             style={styles.input}
             keyboardType="numeric"
-            placeholder="e.g. 2"
+            placeholder={t('auth.enterLandSize')}
             value={form.landSize}
             onChangeText={(v) => handleChange('landSize', v)}
           />
           {errors.landSize && <Text style={styles.error}>{errors.landSize}</Text>}
 
           {/* Crops */}
-          <Text style={styles.label}>🌱 Main Crops *</Text>
+          <Text style={styles.label}>🌱 {t('auth.mainCrops')}</Text>
 
           <TouchableOpacity style={styles.input} onPress={toggleDropdown}>
             <View style={styles.chipContainer}>
               {selectedCrops.length === 0 ? (
-                <Text style={{ color: '#999' }}>Select crops</Text>
+                <Text style={{ color: '#999' }}>{t('auth.selectCrops')}</Text>
               ) : (
                 selectedCrops.map((crop: any) => (
                   <View key={crop} style={styles.chip}>
@@ -213,11 +215,11 @@ const SignupScreen = () => {
           {errors.crops && <Text style={styles.error}>{errors.crops}</Text>}
 
           {/* Password */}
-          <Text style={styles.label}>🔒 Password *</Text>
+          <Text style={styles.label}>🔒 {t('auth.password')}</Text>
           <TextInput
             style={styles.input}
             secureTextEntry
-            placeholder="Create password"
+            placeholder={t('auth.createPassword')}
             value={form.password}
             onChangeText={(v) => handleChange('password', v)}
           />
@@ -225,7 +227,7 @@ const SignupScreen = () => {
 
           {/* Button */}
           <TouchableOpacity style={styles.button} onPress={handleSignup}>
-            <Text style={styles.buttonText}>Register</Text>
+            <Text style={styles.buttonText}>{t('auth.register')}</Text>
           </TouchableOpacity>
 
         </View>
@@ -235,7 +237,7 @@ const SignupScreen = () => {
       {/* Loader */}
       <Loader 
         visible={isLoading} 
-        text="Creating Account..." 
+        text={t('auth.creatingAccount')} 
       />
     </SafeAreaView>
   );

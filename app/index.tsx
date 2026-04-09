@@ -15,9 +15,12 @@ import Screen from "@/components/ui/Screen";
 import FadeIn from "@/components/animations/FadeIn";
 import ScalePress from "@/components/animations/ScalePress";
 import { useRouter } from "expo-router";
+import { useLocalization } from '@/localization/LocalizationProvider';
 
 export default function Landing() {
   const router = useRouter();
+  const { t } = useLocalization();
+
   const handleSectionPress = (title: string, message: string) => {
     Alert.alert(title, message);
   };
@@ -38,34 +41,34 @@ export default function Landing() {
             <TouchableOpacity
               onPress={() =>
                 handleSectionPress(
-                  "Smart Farming",
-                  "Welcome to AI-powered farming! Get crop advisory, weather insights, and market prices."
-                )
-              }
-            >
-              <View style={[styles.card, styles.heroCard]}>
-                <Text style={styles.heroTitle}>Smart Farming 🌾</Text>
-                <Text style={styles.heroSubtitle}>
-                  AI-powered crop advisory, weather insights & best market prices.
-                </Text>
+                    t('landing.smartFarming'),
+                    t('landing.heroSubtitle')
+                  )
+                }
+              >
+                <View style={[styles.card, styles.heroCard]}>
+                  <Text style={styles.heroTitle}>{t('landing.smartFarming')}</Text>
+                  <Text style={styles.heroSubtitle}>
+                    {t('landing.heroSubtitle')}
+                  </Text>
 
-                <View style={styles.heroButtons}>
-                  <ScalePress>
-                    <View style={styles.getStartedBtn}>
-                      <TouchableOpacity
-                        onPress={(e) => {
-                          e.stopPropagation();
-                          handleGetStartedPress();
-                        }}
-                      >
-                        <Text style={styles.getStartedText}>Get Started</Text>
-                      </TouchableOpacity>
-                    </View>
-                  </ScalePress>
+                  <View style={styles.heroButtons}>
+                    <ScalePress>
+                      <View style={styles.getStartedBtn}>
+                        <TouchableOpacity
+                          onPress={(e) => {
+                            e.stopPropagation();
+                            handleGetStartedPress();
+                          }}
+                        >
+                          <Text style={styles.getStartedText}>{t('landing.getStarted')}</Text>
+                        </TouchableOpacity>
+                      </View>
+                    </ScalePress>
 
-                  <VoiceButton />
+                    <VoiceButton />
+                  </View>
                 </View>
-              </View>
             </TouchableOpacity>
           </ScalePress>
         </FadeIn>
@@ -73,13 +76,13 @@ export default function Landing() {
         {/* FEATURES CARD */}
         <FadeIn delay={100}>
           <View style={[styles.card, styles.featureCard]}>
-            <Text style={styles.cardTitle}>Explore Features</Text>
+            <Text style={styles.cardTitle}>{t('landing.exploreFeatures')}</Text>
             <ScalePress>
               <View style={[styles.card, styles.featureCard]}>
                 <FeatureCard
                   icon="camera"
-                  title="Crop Doctor"
-                  desc="Detect disease instantly"
+                  title={t('landing.cropDoctor')}
+                  desc={t('landing.detectDisease')}
                 />
               </View>
             </ScalePress>
@@ -88,8 +91,8 @@ export default function Landing() {
               <View style={[styles.card, styles.featureCard]}>
                 <FeatureCard
                   icon="cloud"
-                  title="Weather AI"
-                  desc="Smart irrigation planning"
+                  title={t('landing.weatherAI')}
+                  desc={t('landing.smartIrrigation')}
                 />
               </View>
             </ScalePress>
@@ -97,8 +100,8 @@ export default function Landing() {
               <View style={[styles.card, styles.featureCard]}>
                 <FeatureCard
                   icon="bulb"
-                  title="AI Advisory"
-                  desc="Personalized guidance"
+                  title={t('landing.aiAdvisory')}
+                  desc={t('landing.personalizedGuidance')}
                 />
               </View>
             </ScalePress>
@@ -106,8 +109,8 @@ export default function Landing() {
               <View style={[styles.card, styles.featureCard]}>
                 <FeatureCard
                   icon="cash"
-                  title="Market Prices"
-                  desc="Sell at best rates"
+                  title={t('landing.marketPricesFeature')}
+                  desc={t('landing.sellBestRates')}
                 />
               </View>
             </ScalePress>
@@ -120,8 +123,8 @@ export default function Landing() {
             <TouchableOpacity
               onPress={() =>
                 handleSectionPress(
-                  "How It Works",
-                  "Simple 3-step process: Upload crop image, AI detects disease, get instant solution!"
+                  t('landing.howItWorks'),
+                  t('landing.heroSubtitle')
                 )
               }
             >
@@ -130,22 +133,22 @@ export default function Landing() {
                 style={[styles.card, styles.howItWorksCard]}
                 imageStyle={{ borderRadius: 20, opacity: 0.15 }}
               >
-                <Text style={styles.cardTitle}>How It Works</Text>
+                <Text style={styles.cardTitle}>{t('landing.howItWorks')}</Text>
 
                 <View style={styles.howItWorksContainer}>
                   <View style={styles.stepCard}>
                     <Text style={styles.stepEmoji}>📸</Text>
-                    <Text style={styles.stepText}>Upload crop image</Text>
+                    <Text style={styles.stepText}>{t('landing.uploadCropImage')}</Text>
                   </View>
 
                   <View style={styles.stepCard}>
                     <Text style={styles.stepEmoji}>🤖</Text>
-                    <Text style={styles.stepText}>AI detects disease</Text>
+                    <Text style={styles.stepText}>{t('landing.aiDetectsDisease')}</Text>
                   </View>
 
                   <View style={styles.stepCard}>
                     <Text style={styles.stepEmoji}>🌾</Text>
-                    <Text style={styles.stepText}>Get instant solution</Text>
+                    <Text style={styles.stepText}>{t('landing.getInstantSolution')}</Text>
                   </View>
                 </View>
               </ImageBackground>
@@ -165,14 +168,14 @@ export default function Landing() {
               }
             >
               <View style={[styles.card, styles.voiceCard]}>
-                <Text style={styles.voiceTitle}>🎤 Speak & Get Answers</Text>
+                <Text style={styles.cardTitle}>{t('landing.speakGetAnswers')}</Text>
                 <Text style={styles.voiceSubtitle}>
-                  Use voice in Hindi, Punjabi & more.
+                  {t('landing.useVoiceHindiPunjabi')}
                 </Text>
 
                 <ScalePress>
                   <View style={styles.voiceBtn}>
-                    <Text style={styles.voiceBtnText}>Start Voice Assistant</Text>
+                    <Text style={styles.voiceBtnText}>{t('landing.startVoiceAssistant')}</Text>
                   </View>
                 </ScalePress>
               </View>
@@ -186,13 +189,13 @@ export default function Landing() {
             <TouchableOpacity
               onPress={() =>
                 handleSectionPress(
-                  "Start Farming Smarter",
-                  "Ready to revolutionize your farming? Let's get started with AI-powered agriculture!"
+                  t('landing.startFarmingSmarter'),
+                  t('landing.heroSubtitle')
                 )
               }
             >
               <View style={[styles.card, styles.finalCTA]}>
-                <Text style={styles.finalText}>Start Farming Smarter 🚀</Text>
+                <Text style={styles.finalText}>{t('landing.startFarmingSmarter')}</Text>
               </View>
             </TouchableOpacity>
           </ScalePress>
@@ -207,7 +210,7 @@ export default function Landing() {
               }
             >
               <View style={[styles.card, styles.about]}>
-                <Text style={styles.aboutText}>About Our App</Text>
+                <Text style={styles.aboutText}>{t('landing.aboutOurApp')}</Text>
               </View>
             </TouchableOpacity>
           </ScalePress>

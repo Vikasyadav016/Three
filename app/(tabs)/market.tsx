@@ -10,8 +10,10 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
+import { useLocalization } from '@/localization/LocalizationProvider';
 
 const MarketScreen = () => {
+  const { t } = useLocalization();
   const [selectedCategory, setSelectedCategory] = useState('all');
 
   const cropPrices = [
@@ -120,22 +122,22 @@ const MarketScreen = () => {
 
       <View style={styles.priceRow}>
         <View>
-          <Text style={styles.priceLabel}>Current Price</Text>
+          <Text style={styles.priceLabel}>{t('market.currentPrice')}</Text>
           <Text style={styles.currentPrice}>₹{item.currentPrice}</Text>
         </View>
         <View>
-          <Text style={styles.priceLabel}>Previous</Text>
+          <Text style={styles.priceLabel}>{t('market.previous')}</Text>
           <Text style={styles.prevPrice}>₹{item.prevPrice}</Text>
         </View>
       </View>
 
       <View style={styles.infoRow}>
         <View style={styles.infoBadge}>
-          <Text style={styles.infoBadgeLabel}>Demand:</Text>
+          <Text style={styles.infoBadgeLabel}>{t('market.demand')}:</Text>
           <Text style={styles.infoBadgeValue}>{item.demand}</Text>
         </View>
         <View style={styles.infoBadge}>
-          <Text style={styles.infoBadgeLabel}>Best Market:</Text>
+          <Text style={styles.infoBadgeLabel}>{t('market.bestMarket')}:</Text>
           <Text style={styles.infoBadgeValue}>{item.bestMarket}</Text>
         </View>
       </View>
@@ -200,8 +202,8 @@ const MarketScreen = () => {
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         {/* Header */}
         <View style={styles.header}>
-          <Text style={styles.headerTitle}>📈 Market Prices</Text>
-          <Text style={styles.headerSubtitle}>Real-time crop prices & trends</Text>
+          <Text style={styles.headerTitle}>📈 {t('market.marketPrices')}</Text>
+          <Text style={styles.headerSubtitle}>{t('market.marketSubtitle')}</Text>
         </View>
 
         {/* Category Filter */}
@@ -216,7 +218,7 @@ const MarketScreen = () => {
                 selectedCategory === 'all' && styles.filterButtonTextActive,
               ]}
             >
-              All
+              {t('market.all')}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -229,7 +231,7 @@ const MarketScreen = () => {
                 selectedCategory === 'wheat' && styles.filterButtonTextActive,
               ]}
             >
-              Wheat
+              {t('market.wheat')}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -242,7 +244,7 @@ const MarketScreen = () => {
                 selectedCategory === 'maize' && styles.filterButtonTextActive,
               ]}
             >
-              Maize
+              {t('market.maize')}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -255,7 +257,7 @@ const MarketScreen = () => {
                 selectedCategory === 'cotton' && styles.filterButtonTextActive,
               ]}
             >
-              Cotton
+              {t('market.cotton')}
             </Text>
           </TouchableOpacity>
         </View>

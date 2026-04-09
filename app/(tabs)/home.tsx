@@ -12,10 +12,12 @@ import {
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
+import { useLocalization } from '@/localization/LocalizationProvider';
 import BackCTA from '@/components/ui/BackCTA';
 
 const HomeScreen = () => {
   const router = useRouter();
+  const { t } = useLocalization();
   const [farmerName, setFarmerName] = useState('Default Farmer');
   const [weather, setWeather] = useState({
     temperature: 28,
@@ -48,7 +50,7 @@ const HomeScreen = () => {
         {/* Header */}
         <View style={styles.header}>
           <View>
-            <Text style={styles.greeting}>🙏 Welcome Back</Text>
+            <Text style={styles.greeting}>🙏 {t('home.welcomeBack')}</Text>
             <Text style={styles.farmerName}>{farmerName}</Text>
           </View>
           <TouchableOpacity
@@ -62,7 +64,7 @@ const HomeScreen = () => {
         {/* Weather Card */}
         <View style={styles.weatherCard}>
           <View style={styles.weatherHeader}>
-            <Text style={styles.weatherTitle}>Today's Weather</Text>
+            <Text style={styles.weatherTitle}>{t('home.todayWeather')}</Text>
             <Ionicons name="cloud-outline" size={24} color={Colors.primary} />
           </View>
           
@@ -75,11 +77,11 @@ const HomeScreen = () => {
             <View style={styles.weatherDetails}>
               <View style={styles.weatherDetail}>
                 <Ionicons name="water" color={Colors.sky} size={18} />
-                <Text style={styles.detailText}>{weather.humidity}% Humidity</Text>
+                <Text style={styles.detailText}>{weather.humidity}% {t('home.humidity')}</Text>
               </View>
               <View style={styles.weatherDetail}>
                 <Ionicons name="speedometer-outline" color={Colors.secondary} size={18} />
-                <Text style={styles.detailText}>{weather.windSpeed} km/h Wind</Text>
+                <Text style={styles.detailText}>{weather.windSpeed} km/h {t('home.wind')}</Text>
               </View>
             </View>
           </View>
@@ -88,9 +90,9 @@ const HomeScreen = () => {
         {/* Crop Status Section */}
         <View style={styles.sectionContainer}>
           <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>📊 Your Crops</Text>
+            <Text style={styles.sectionTitle}>📊 {t('home.yourCrops')}</Text>
             <TouchableOpacity onPress={() => router.navigate('/all-crops')}>
-              <Text style={styles.viewAll}>View All</Text>
+              <Text style={styles.viewAll}>{t('home.viewAll')}</Text>
             </TouchableOpacity>
           </View>
 
@@ -116,7 +118,7 @@ const HomeScreen = () => {
 
         {/* Quick Actions */}
         <View style={styles.sectionContainer}>
-          <Text style={styles.sectionTitle}>⚡ Quick Actions</Text>
+          <Text style={styles.sectionTitle}>⚡ {t('home.quickActions')}</Text>
           <View style={styles.actionsGrid}>
             {quickActions.map((action) => (
               <TouchableOpacity
@@ -135,13 +137,13 @@ const HomeScreen = () => {
 
         {/* Alerts/Tips */}
         <View style={styles.sectionContainer}>
-          <Text style={styles.sectionTitle}>⚠️ Important Alerts</Text>
+          <Text style={styles.sectionTitle}>⚠️ {t('home.alerts')}</Text>
           <View style={styles.alertCard}>
             <View style={styles.alertIconContainer}>
               <Ionicons name="alert-circle" color="#fff" size={24} />
             </View>
             <View style={styles.alertContent}>
-              <Text style={styles.alertTitle}>Water Your Maize</Text>
+              <Text style={styles.alertTitle}>{t('home.waterYourMaize')}</Text>
               <Text style={styles.alertDescription}>
                 Your maize crop needs water. Next irrigation recommended today.
               </Text>
@@ -153,7 +155,7 @@ const HomeScreen = () => {
               <Ionicons name="bug" color="#fff" size={24} />
             </View>
             <View style={styles.alertContent}>
-              <Text style={styles.alertTitle}>Pest Detected in Cotton</Text>
+              <Text style={styles.alertTitle}>{t('home.pestDetectedCotton')}</Text>
               <Text style={styles.alertDescription}>
                 Minor pest activity detected. Apply preventive measures.
               </Text>
@@ -165,15 +167,15 @@ const HomeScreen = () => {
         <View style={styles.statsContainer}>
           <View style={styles.statBox}>
             <Text style={styles.statNumber}>15</Text>
-            <Text style={styles.statLabel}>Acres</Text>
+            <Text style={styles.statLabel}>{t('home.acres')}</Text>
           </View>
           <View style={[styles.statBox, { borderLeftWidth: 1, borderRightWidth: 1, borderColor: '#e0e0e0' }]}>
             <Text style={styles.statNumber}>3</Text>
-            <Text style={styles.statLabel}>Crops</Text>
+            <Text style={styles.statLabel}>{t('home.crops')}</Text>
           </View>
           <View style={styles.statBox}>
             <Text style={styles.statNumber}>85%</Text>
-            <Text style={styles.statLabel}>Healthy</Text>
+            <Text style={styles.statLabel}>{t('home.healthy')}</Text>
           </View>
         </View>
 
