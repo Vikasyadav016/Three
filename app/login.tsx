@@ -12,11 +12,13 @@ import { useRouter } from 'expo-router';
 import Loader from '@/components/ui/Loader';
 import { useToast } from '@/components/ui/ToastProvider';
 import { useLocalization } from '@/localization/LocalizationProvider';
+import { useAuth } from '@/contexts/AuthContext';
 
 const LoginScreen = () => {
   const router = useRouter();
   const { showToast } = useToast();
   const { t } = useLocalization();
+  const { login, loginWithOtp, isLoading } = useAuth();
 
   const [isOtpLogin, setIsOtpLogin] = useState(false);
   const [phone, setPhone] = useState('');
@@ -24,29 +26,25 @@ const LoginScreen = () => {
   const [otp, setOtp] = useState('');
   const [secureText, setSecureText] = useState(true);
   const [otpSent, setOtpSent] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
 
   const handleSendOtp = () => {
+    // TODO: Implement send OTP API
     console.log('Sending OTP to:', phone);
     setOtpSent(true);
   };
 
-  const handleLogin = () => {
-    if (isOtpLogin) {
-      console.log('Login with OTP:', phone, otp);
-    } else {
-      console.log('Login with Password:', phone, password);
-    }
-
-    // Show loader for 5-6 seconds then show toast and navigate
-    setIsLoading(true);
-    setTimeout(() => {
-      setIsLoading(false);
+  const handleLogin = async () => {
+    try {
+      if (isOtpLogin) {
+        await loginWithOtp(phone, otp);
+      } else {
+        await login(phone, password);
+      }
+      showToast(t('auth.loginSuccess'), 'success');
       router.replace('/(tabs)/home');
-      showToast(t('auth.loginSuccess'), 'success', () => {
-        
-      });
-    }, 5500); // 5.5 seconds
+    } catch (error: any) {
+      showToast(error.message || t('auth.loginFailed'), 'error');
+    }
   };
 
   return (

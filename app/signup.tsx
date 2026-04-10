@@ -12,10 +12,14 @@ import {
 import { useRouter } from 'expo-router';
 import Loader from '@/components/ui/Loader';
 import { useLocalization } from '@/localization/LocalizationProvider';
+import { useAuth } from '@/contexts/AuthContext';
+import { useToast } from '@/components/ui/ToastProvider';
 
 const SignupScreen = () => {
   const router = useRouter();
   const { t } = useLocalization();
+  const { signup, isLoading } = useAuth();
+  const { showToast } = useToast();
 
   const [form, setForm] = useState<any>({
     name: '',
@@ -28,7 +32,6 @@ const SignupScreen = () => {
   const [errors, setErrors] = useState<any>({});
   const [selectedCrops, setSelectedCrops] = useState<any[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
 
   // ✅ Animation
   const dropdownAnim = useRef(new Animated.Value(0)).current;
@@ -89,7 +92,7 @@ const SignupScreen = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSignup = () => {
+  const handleSignup = async () => {
     if (!validate()) return;
 
     const finalData = {
@@ -97,14 +100,13 @@ const SignupScreen = () => {
       crops: selectedCrops,
     };
 
-    console.log('Farmer Registered:', finalData);
-    
-    // Show loader for 5-6 seconds then navigate
-    setIsLoading(true);
-    setTimeout(() => {
-      setIsLoading(false);
+    try {
+      await signup(finalData);
+      showToast(t('auth.signupSuccess'), 'success');
       router.replace('/(tabs)/home');
-    }, 5500); // 5.5 seconds
+    } catch (error: any) {
+      showToast(error.message || t('auth.signupFailed'), 'error');
+    }
   };
 
   // ✅ Animate dropdown height

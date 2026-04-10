@@ -15,11 +15,13 @@ import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
 import { useToast } from '@/components/ui/ToastProvider';
 import { useLocalization } from '@/localization/LocalizationProvider';
+import { useAuth } from '@/contexts/AuthContext';
 
 const ProfileScreen = () => {
   const router = useRouter();
   const { showToast } = useToast();
   const { t, languages, language, setLanguage, currentLanguageLabel } = useLocalization();
+  const { logout, user } = useAuth();
   const [notifications, setNotifications] = useState(true);
   const [languageModalVisible, setLanguageModalVisible] = useState(false);
   const [farmerData, setFarmerData] = useState({
@@ -38,10 +40,14 @@ const ProfileScreen = () => {
   const handleLogout = () => {
     Alert.alert(t('profile.logout'), t('profile.logoutConfirmation'), [
       { text: t('common.cancel') },
-      { text: t('profile.logout'), onPress: () => {
-        showToast(t('profile.loggedOutSuccess'), 'success', () => {
+      { text: t('profile.logout'), onPress: async () => {
+        try {
+          await logout();
+          showToast(t('profile.loggedOutSuccess'), 'success');
           router.replace('/');
-        });
+        } catch (error: any) {
+          showToast(error.message || t('profile.logoutFailed'), 'error');
+        }
       }},
     ]);
   };

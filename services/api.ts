@@ -1,6 +1,54 @@
-const BASE_URL = "https://your-api.com";
+import * as SecureStore from 'expo-secure-store';
 
-export async function apiRequest(endpoint: string, options?: any) {
-  const res = await fetch(`${BASE_URL}${endpoint}`, options);
+const BASE_URL = "http://localhost:3000"; // Update to your backend URL
+
+async function getAuthToken(): Promise<string | null> {
+  return await SecureStore.getItemAsync('authToken');
+}
+
+async function apiRequest(endpoint: string, options: RequestInit = {}): Promise<any> {
+  const token = await getAuthToken();
+  const headers: HeadersInit = {
+    'Content-Type': 'application/json',
+    ...options.headers,
+  };
+
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  const res = await fetch(`${BASE_URL}${endpoint}`, {
+    ...options,
+    headers,
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({ message: 'Network error' }));
+    throw new Error(errorData.message || `HTTP ${res.status}`);
+  }
+
   return res.json();
 }
+
+export async function apiLogin(phone: string, credential: string, isOtp: boolean = false): Promise<{ token: string; user: any }> {
+  const body = isOtp ? { phone, otp: credential } : { phone, password: credential };
+  return apiRequest('/auth/login', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+}
+
+export async function apiSignup(userData: any): Promise<{ token: string; user: any }> {
+  return apiRequest('/auth/register', {
+    method: 'POST',
+    body: JSON.stringify(userData),
+  });
+}
+
+export async function apiLogout(): Promise<void> {
+  // If backend has logout endpoint, call it
+  // For now, just clear local token
+  await SecureStore.deleteItemAsync('authToken');
+}
+
+export { apiRequest };
