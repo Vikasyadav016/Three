@@ -8,8 +8,7 @@ import {
   SafeAreaView,
   ScrollView,
   Animated,
-  Alert,
-  TouchableWithoutFeedback,
+  Pressable,
   Image,
 } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -36,6 +35,7 @@ const SignupScreen = () => {
   const [errors, setErrors] = useState<any>({});
   const [selectedCrops, setSelectedCrops] = useState<any[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
+  const [showImageOptions, setShowImageOptions] = useState(false);
   const [imageUri, setImageUri] = useState<string | null>(null);
 
   // ✅ Animation
@@ -79,19 +79,18 @@ const SignupScreen = () => {
     setSelectedCrops(selectedCrops.filter(c => c !== crop));
   };
 
-  const pickImage = async () => {
-    Alert.alert(
-      t('auth.selectImage'),
-      t('auth.chooseImageSource'),
-      [
-        { text: t('auth.camera'), onPress: openCamera },
-        { text: t('auth.gallery'), onPress: openGallery },
-        { text: t('common.cancel'), style: 'cancel' },
-      ]
-    );
+  const closePopups = () => {
+    setShowDropdown(false);
+    setShowImageOptions(false);
+  };
+
+  const pickImage = () => {
+    setShowImageOptions(true);
+    setShowDropdown(false);
   };
 
   const openCamera = async () => {
+    setShowImageOptions(false);
     const permissionResult = await ImagePicker.requestCameraPermissionsAsync();
     if (permissionResult.granted === false) {
       alert(t('auth.cameraPermissionRequired'));
@@ -111,6 +110,7 @@ const SignupScreen = () => {
   };
 
   const openGallery = async () => {
+    setShowImageOptions(false);
     const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (permissionResult.granted === false) {
       alert(t('auth.galleryPermissionRequired'));
@@ -133,6 +133,7 @@ const SignupScreen = () => {
   const validate = () => {
     let newErrors: any = {};
 
+    if (!imageUri) newErrors.image = 'Please add a farmer image';
     if (!form.name) newErrors.name = 'Enter your name';
     if (!form.phone || form.phone.length !== 10)
       newErrors.phone = 'Enter valid phone number';
@@ -185,17 +186,26 @@ const SignupScreen = () => {
       </View>
 
       {/* 🔥 Scrollable Form */}
-      <TouchableWithoutFeedback onPress={() => setShowDropdown(false)}>
+      <View style={styles.scrollWrapper}>
+        {(showDropdown || showImageOptions) && (
+          <Pressable style={styles.overlay} onPress={closePopups} />
+        )}
+
         <ScrollView contentContainerStyle={styles.scrollContent}>
 
-          <View style={styles.card}>
+          <View style={[styles.card, (showDropdown || showImageOptions) ? styles.cardWithZIndex : null]}>
 
             <Text style={styles.title}>🌾 {t('auth.farmerRegistration')}</Text>
             <Text style={styles.subtitle}>{t('auth.fillDetailsContinue')}</Text>
 
             {/* Farmer Image */}
             <Text style={styles.label}>📸 {t('auth.farmerImage')}</Text>
-            <TouchableOpacity style={styles.imageContainer} onPress={pickImage}>
+            <Pressable
+              style={styles.imageContainer}
+              onPress={pickImage}
+              android_ripple={{ color: '#e0e0e0' }}
+              hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+            >
               {imageUri ? (
                 <Image source={{ uri: imageUri }} style={styles.image} />
               ) : (
@@ -203,7 +213,21 @@ const SignupScreen = () => {
                   <Text style={styles.imagePlaceholderText}>{t('auth.tapToAddImage')}</Text>
                 </View>
               )}
-            </TouchableOpacity>
+            </Pressable>
+            {errors.image && <Text style={styles.error}>{errors.image}</Text>}
+            {showImageOptions && (
+              <View style={styles.imageOptions}>
+                <TouchableOpacity style={styles.optionButton} onPress={openCamera}>
+                  <Text style={styles.optionText}>{t('auth.camera')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.optionButton} onPress={openGallery}>
+                  <Text style={styles.optionText}>{t('auth.gallery')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.cancelButton} onPress={() => setShowImageOptions(false)}>
+                  <Text style={styles.cancelText}>{t('common.cancel')}</Text>
+                </TouchableOpacity>
+              </View>
+            )}
 
           {/* Name */}
           <Text style={styles.label}>👨‍🌾 {t('auth.fullName')}</Text>
@@ -303,7 +327,7 @@ const SignupScreen = () => {
         </View>
 
       </ScrollView>
-      </TouchableWithoutFeedback>
+      </View>
 
       {/* Loader */}
       <Loader 
@@ -348,6 +372,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     padding: 20,
     elevation: 6,
+    position: 'relative',
   },
 
   title: {
@@ -447,9 +472,61 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 
+  scrollWrapper: {
+    flex: 1,
+    width: '100%',
+    position: 'relative',
+  },
+
+  overlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    zIndex: 1,
+  },
+
+  cardWithZIndex: {
+    zIndex: 2,
+  },
+
   imageContainer: {
     alignItems: 'center',
     marginBottom: 15,
+  },
+
+  imageOptions: {
+    marginBottom: 15,
+    width: '100%',
+  },
+
+  optionButton: {
+    flex: 1,
+    backgroundColor: '#e8f5e9',
+    padding: 12,
+    borderRadius: 10,
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+
+  optionText: {
+    color: '#2e7d32',
+    fontWeight: 'bold',
+  },
+
+  cancelButton: {
+    alignItems: 'center',
+    padding: 12,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    backgroundColor: '#fff',
+  },
+
+  cancelText: {
+    color: '#444',
+    fontWeight: '600',
   },
 
   image: {
