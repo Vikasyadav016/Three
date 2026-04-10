@@ -14,7 +14,7 @@ interface AuthContextType {
   isLoading: boolean;
   login: (phone: string, password: string) => Promise<void>;
   loginWithOtp: (phone: string, otp: string) => Promise<void>;
-  signup: (userData: any) => Promise<void>;
+  signup: (userData: any, imageUri?: string) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -89,10 +89,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
   };
 
-  const signup = async (userData: any) => {
+  const signup = async (userData: any, imageUri?: string) => {
     setIsLoading(true);
     try {
-      const response = await apiSignup(userData);
+      const response = await apiSignup(userData, imageUri);
       const { token, user: newUser } = response;
       await SecureStore.setItemAsync('authToken', token);
       await SecureStore.setItemAsync('userData', JSON.stringify(newUser));

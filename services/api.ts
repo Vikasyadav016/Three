@@ -38,10 +38,37 @@ export async function apiLogin(phone: string, credential: string, isOtp: boolean
   });
 }
 
-export async function apiSignup(userData: any): Promise<{ token: string; user: any }> {
+export async function apiSignup(userData: any, imageUri?: string): Promise<{ token: string; user: any }> {
+  const formData = new FormData();
+  
+  // Append text fields
+  Object.keys(userData).forEach(key => {
+    if (key === 'crops') {
+      formData.append(key, JSON.stringify(userData[key]));
+    } else {
+      formData.append(key, userData[key]);
+    }
+  });
+
+  // Append image if provided
+  if (imageUri) {
+    const filename = imageUri.split('/').pop();
+    const match = /\.(\w+)$/.exec(filename || '');
+    const type = match ? `image/${match[1]}` : 'image';
+    
+    formData.append('image', {
+      uri: imageUri,
+      name: filename,
+      type,
+    } as any);
+  }
+
   return apiRequest('/auth/register', {
     method: 'POST',
-    body: JSON.stringify(userData),
+    body: formData,
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
   });
 }
 

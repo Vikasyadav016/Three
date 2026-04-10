@@ -7,13 +7,17 @@ import {
   StyleSheet,
   SafeAreaView,
   ScrollView,
-  Animated
+  Animated,
+  Alert,
+  TouchableWithoutFeedback,
+  Image,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import Loader from '@/components/ui/Loader';
 import { useLocalization } from '@/localization/LocalizationProvider';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/components/ui/ToastProvider';
+import * as ImagePicker from 'expo-image-picker';
 
 const SignupScreen = () => {
   const router = useRouter();
@@ -32,6 +36,7 @@ const SignupScreen = () => {
   const [errors, setErrors] = useState<any>({});
   const [selectedCrops, setSelectedCrops] = useState<any[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
+  const [imageUri, setImageUri] = useState<string | null>(null);
 
   // ✅ Animation
   const dropdownAnim = useRef(new Animated.Value(0)).current;
@@ -74,6 +79,56 @@ const SignupScreen = () => {
     setSelectedCrops(selectedCrops.filter(c => c !== crop));
   };
 
+  const pickImage = async () => {
+    Alert.alert(
+      t('auth.selectImage'),
+      t('auth.chooseImageSource'),
+      [
+        { text: t('auth.camera'), onPress: openCamera },
+        { text: t('auth.gallery'), onPress: openGallery },
+        { text: t('common.cancel'), style: 'cancel' },
+      ]
+    );
+  };
+
+  const openCamera = async () => {
+    const permissionResult = await ImagePicker.requestCameraPermissionsAsync();
+    if (permissionResult.granted === false) {
+      alert(t('auth.cameraPermissionRequired'));
+      return;
+    }
+
+    const result = await ImagePicker.launchCameraAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.8,
+    });
+
+    if (!result.canceled) {
+      setImageUri(result.assets[0].uri);
+    }
+  };
+
+  const openGallery = async () => {
+    const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (permissionResult.granted === false) {
+      alert(t('auth.galleryPermissionRequired'));
+      return;
+    }
+
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.8,
+    });
+
+    if (!result.canceled) {
+      setImageUri(result.assets[0].uri);
+    }
+  };
+
   // ✅ Validation
   const validate = () => {
     let newErrors: any = {};
@@ -101,7 +156,7 @@ const SignupScreen = () => {
     };
 
     try {
-      await signup(finalData);
+      await signup(finalData, imageUri || undefined);
       showToast(t('auth.signupSuccess'), 'success');
       router.replace('/(tabs)/home');
     } catch (error: any) {
@@ -130,12 +185,25 @@ const SignupScreen = () => {
       </View>
 
       {/* 🔥 Scrollable Form */}
-      <ScrollView contentContainerStyle={styles.scrollContent}>
+      <TouchableWithoutFeedback onPress={() => setShowDropdown(false)}>
+        <ScrollView contentContainerStyle={styles.scrollContent}>
 
-        <View style={styles.card}>
+          <View style={styles.card}>
 
-          <Text style={styles.title}>🌾 {t('auth.farmerRegistration')}</Text>
-          <Text style={styles.subtitle}>{t('auth.fillDetailsContinue')}</Text>
+            <Text style={styles.title}>🌾 {t('auth.farmerRegistration')}</Text>
+            <Text style={styles.subtitle}>{t('auth.fillDetailsContinue')}</Text>
+
+            {/* Farmer Image */}
+            <Text style={styles.label}>📸 {t('auth.farmerImage')}</Text>
+            <TouchableOpacity style={styles.imageContainer} onPress={pickImage}>
+              {imageUri ? (
+                <Image source={{ uri: imageUri }} style={styles.image} />
+              ) : (
+                <View style={styles.imagePlaceholder}>
+                  <Text style={styles.imagePlaceholderText}>{t('auth.tapToAddImage')}</Text>
+                </View>
+              )}
+            </TouchableOpacity>
 
           {/* Name */}
           <Text style={styles.label}>👨‍🌾 {t('auth.fullName')}</Text>
@@ -235,6 +303,7 @@ const SignupScreen = () => {
         </View>
 
       </ScrollView>
+      </TouchableWithoutFeedback>
 
       {/* Loader */}
       <Loader 
@@ -376,5 +445,36 @@ const styles = StyleSheet.create({
     fontSize: 18,
     color: '#2e7d32',
     fontWeight: 'bold',
+  },
+
+  imageContainer: {
+    alignItems: 'center',
+    marginBottom: 15,
+  },
+
+  image: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    borderWidth: 2,
+    borderColor: '#2e7d32',
+  },
+
+  imagePlaceholder: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    borderWidth: 2,
+    borderColor: '#ddd',
+    borderStyle: 'dashed',
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#f9f9f9',
+  },
+
+  imagePlaceholderText: {
+    color: '#999',
+    fontSize: 12,
+    textAlign: 'center',
   },
 });
