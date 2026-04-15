@@ -1,8 +1,23 @@
-import { Tabs } from "expo-router";
+import { Tabs, useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { Colors } from "@/constants/colors";
+import { useEffect } from "react";
+import { useAuth } from '@/contexts/AuthContext';
+import Loader from '@/components/ui/Loader';
 
 export default function TabLayout() {
+  const router = useRouter();
+  const { user, isLoading } = useAuth();
+
+  useEffect(() => {
+    if (!isLoading && !user) {
+      router.replace('/login');
+    }
+  }, [isLoading, user, router]);
+
+  if (isLoading || !user) {
+    return <Loader visible={true} text="Checking authentication..." />;
+  }
+
   return (
     <Tabs screenOptions={{
       headerShown: false,

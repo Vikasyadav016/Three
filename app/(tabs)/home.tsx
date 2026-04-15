@@ -14,11 +14,13 @@ import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
 import { useLocalization } from '@/localization/LocalizationProvider';
 import BackCTA from '@/components/ui/BackCTA';
+import { useAuth } from '@/contexts/AuthContext';
 
 const HomeScreen = () => {
   const router = useRouter();
   const { t } = useLocalization();
-  const [farmerName, setFarmerName] = useState('Default Farmer');
+  const { user } = useAuth();
+  const [farmerName, setFarmerName] = useState(user?.name);
   const [weather, setWeather] = useState({
     temperature: 28,
     condition: 'Sunny',
@@ -46,7 +48,7 @@ const HomeScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        
+
         {/* Header */}
         <View style={styles.header}>
           <View>
@@ -55,7 +57,7 @@ const HomeScreen = () => {
           </View>
           <TouchableOpacity
             style={styles.logoutButton}
-           onPress={() => router.navigate('/')}
+            onPress={() => router.navigate('/')}
           >
             <Ionicons name="log-out" color="#fff" size={20} />
           </TouchableOpacity>
@@ -67,7 +69,7 @@ const HomeScreen = () => {
             <Text style={styles.weatherTitle}>{t('home.todayWeather')}</Text>
             <Ionicons name="cloud-outline" size={24} color={Colors.primary} />
           </View>
-          
+
           <View style={styles.weatherContent}>
             <View style={styles.tempSection}>
               <Text style={styles.temperature}>{weather.temperature}°C</Text>

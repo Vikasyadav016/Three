@@ -16,6 +16,7 @@ import { Colors } from '@/constants/colors';
 import { useToast } from '@/components/ui/ToastProvider';
 import { useLocalization } from '@/localization/LocalizationProvider';
 import { useAuth } from '@/contexts/AuthContext';
+import { TextInput } from 'react-native';
 
 const ProfileScreen = () => {
   const router = useRouter();
@@ -24,7 +25,8 @@ const ProfileScreen = () => {
   const { logout, user } = useAuth();
   const [notifications, setNotifications] = useState(true);
   const [languageModalVisible, setLanguageModalVisible] = useState(false);
-  const [farmerData, setFarmerData] = useState({
+  const [farmerData, setFarmerData] = useState<any>(user ||
+  {
     name: 'Rajesh Kumar',
     phone: '9876543210',
     village: 'Haryana',
@@ -40,16 +42,38 @@ const ProfileScreen = () => {
   const handleLogout = () => {
     Alert.alert(t('profile.logout'), t('profile.logoutConfirmation'), [
       { text: t('common.cancel') },
-      { text: t('profile.logout'), onPress: async () => {
-        try {
-          await logout();
-          showToast(t('profile.loggedOutSuccess'), 'success');
-          router.replace('/');
-        } catch (error: any) {
-          showToast(error.message || t('profile.logoutFailed'), 'error');
+      {
+        text: t('profile.logout'), onPress: async () => {
+          try {
+            await logout();
+            showToast(t('profile.loggedOutSuccess'), 'success');
+            router.replace('/');
+          } catch (error: any) {
+            showToast(error.message || t('profile.logoutFailed'), 'error');
+          }
         }
-      }},
+      },
     ]);
+  };
+
+  const [editModalVisible, setEditModalVisible] = useState(false);
+  const [editingField, setEditingField] = useState<string | null>(null);
+  const [editValue, setEditValue] = useState('');
+
+  const openEditModal = (field: string, currentValue: string) => {
+    setEditingField(field);
+    setEditValue(currentValue);
+    setEditModalVisible(true);
+  };
+
+  const handleSave = () => {
+    setFarmerData((prev: any) => ({
+      ...prev,
+      [editingField!]: editValue,
+    }));
+
+    setEditModalVisible(false);
+    setEditingField(null);
   };
 
   const handleEditProfile = () => {
@@ -59,7 +83,65 @@ const ProfileScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        
+        <Modal
+          visible={editModalVisible}
+          transparent
+          animationType="slide"
+        >
+          <View style={styles.modalOverlay}>
+            <View style={styles.editModalCard}>
+
+              {/* Header */}
+              <View style={styles.modalHeader}>
+                <Ionicons
+                  name={
+                    editingField === 'landSize'
+                      ? 'map'
+                      : editingField === 'crops'
+                        ? 'leaf'
+                        : 'briefcase'
+                  }
+                  size={24}
+                  color={Colors.primary}
+                />
+                <Text style={styles.modalTitle}>
+                  Update {editingField === 'landSize'
+                    ? 'Land Size'
+                    : editingField === 'crops'
+                      ? 'Crops'
+                      : 'Experience'}
+                </Text>
+              </View>
+
+              {/* Input */}
+              <TextInput
+                value={editValue}
+                onChangeText={setEditValue}
+                style={styles.input}
+                placeholder="Enter value"
+                placeholderTextColor="#999"
+              />
+
+              {/* Buttons */}
+              <View style={styles.modalActions}>
+                <TouchableOpacity
+                  style={styles.cancelBtn}
+                  onPress={() => setEditModalVisible(false)}
+                >
+                  <Text style={styles.cancelText}>Cancel</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.saveBtn}
+                  onPress={handleSave}
+                >
+                  <Text style={styles.saveText}>Save</Text>
+                </TouchableOpacity>
+              </View>
+
+            </View>
+          </View>
+        </Modal>
         {/* Header */}
         <View style={styles.headerContainer}>
           <View style={styles.profileImageContainer}>
@@ -76,7 +158,7 @@ const ProfileScreen = () => {
         {/* Farm Details Card */}
         <View style={styles.cardContainer}>
           <Text style={styles.cardTitle}>🌾 {t('profile.farmDetails')}</Text>
-          
+
           <View style={styles.detailRow}>
             <View style={styles.detailIcon}>
               <Ionicons name="map" color={Colors.primary} size={20} />
@@ -85,6 +167,12 @@ const ProfileScreen = () => {
               <Text style={styles.detailLabel}>{t('profile.totalLandSize')}</Text>
               <Text style={styles.detailValue}>{farmerData.landSize}</Text>
             </View>
+            <TouchableOpacity
+              style={styles.updateButton}
+              onPress={() => openEditModal('landSize', farmerData.landSize)}
+            >
+              <Text style={styles.updateText}>Update</Text>
+            </TouchableOpacity>
           </View>
 
           <View style={styles.detailRow}>
@@ -95,23 +183,40 @@ const ProfileScreen = () => {
               <Text style={styles.detailLabel}>{t('profile.mainCrops')}</Text>
               <Text style={styles.detailValue}>{farmerData.crops.join(', ')}</Text>
             </View>
+            <TouchableOpacity
+              style={styles.updateButton}
+              onPress={() => openEditModal('crops', farmerData.crops.join(', '))}
+            >
+              <Text style={styles.updateText}>Update</Text>
+            </TouchableOpacity>
           </View>
 
           <View style={styles.detailRow}>
-            <View style={styles.detailIcon}>
-              <Ionicons name="briefcase" color={Colors.earth} size={20} />
+            <View style={styles.detailLeft}>
+              <View style={styles.detailIcon}>
+                <Ionicons name="briefcase" color={Colors.earth} size={20} />
+              </View>
+
+              <View style={styles.detailContent}>
+                <Text style={styles.detailLabel}>{t('profile.experience')}</Text>
+                <Text style={styles.detailValue}>{farmerData.experience}</Text>
+              </View>
             </View>
-            <View style={styles.detailContent}>
-              <Text style={styles.detailLabel}>{t('profile.experience')}</Text>
-              <Text style={styles.detailValue}>{farmerData.experience}</Text>
-            </View>
+
+            <TouchableOpacity
+              style={styles.updateButton}
+              onPress={() => openEditModal('experience', farmerData.experience)}
+            >
+              <Text style={styles.updateText}>Update</Text>
+            </TouchableOpacity>
+
           </View>
         </View>
 
         {/* Settings Card */}
         <View style={styles.cardContainer}>
           <Text style={styles.cardTitle}>⚙️ {t('profile.settings')}</Text>
-          
+
           <View style={styles.settingRow}>
             <View style={styles.settingLeft}>
               <Ionicons name="notifications" color={Colors.primary} size={20} />
@@ -189,17 +294,17 @@ const ProfileScreen = () => {
         {/* Statistics Card */}
         <View style={styles.cardContainer}>
           <Text style={styles.cardTitle}>📈 {t('profile.yourStatistics')}</Text>
-          
+
           <View style={styles.statsGrid}>
             <View style={styles.statItem}>
               <Text style={styles.statValue}>95%</Text>
               <Text style={styles.statLabel}>{t('profile.soilHealth')}</Text>
             </View>
-            <View style={[styles.statItem, { borderLeftWidth: 1, borderLeftColor: '#e0e0e0' }]}> 
+            <View style={[styles.statItem, { borderLeftWidth: 1, borderLeftColor: '#e0e0e0' }]}>
               <Text style={styles.statValue}>12.5k</Text>
               <Text style={styles.statLabel}>{t('profile.harvestYield')}</Text>
             </View>
-            <View style={[styles.statItem, { borderLeftWidth: 1, borderLeftColor: '#e0e0e0' }]}> 
+            <View style={[styles.statItem, { borderLeftWidth: 1, borderLeftColor: '#e0e0e0' }]}>
               <Text style={styles.statValue}>18</Text>
               <Text style={styles.statLabel}>{t('profile.bestPractices')}</Text>
             </View>
@@ -301,9 +406,19 @@ const styles = StyleSheet.create({
   },
 
   // Detail Row
+  // detailRow: {
+  //   flexDirection: 'row',
+  //   alignItems: 'flex-start',
+  //   marginBottom: 14,
+  //   paddingBottom: 12,
+  //   borderBottomWidth: 1,
+  //   borderBottomColor: '#f0f0f0',
+  // },
+
   detailRow: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: 14,
     paddingBottom: 12,
     borderBottomWidth: 1,
@@ -415,13 +530,6 @@ const styles = StyleSheet.create({
     padding: 20,
   },
 
-  modalTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: Colors.primary,
-    marginBottom: 16,
-  },
-
   languageOption: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -457,5 +565,89 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
     marginLeft: 8,
+  },
+
+
+  detailLeft: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    flex: 1,
+  },
+
+  updateButton: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    backgroundColor: Colors.primary + '15',
+    borderRadius: 8,
+  },
+
+  updateText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: Colors.primary,
+  },
+  editModalCard: {
+    backgroundColor: '#f8fdf8',
+    margin: 20,
+    borderRadius: 18,
+    padding: 20,
+    borderTopWidth: 5,
+    borderTopColor: Colors.primary,
+  },
+
+  modalHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 15,
+  },
+
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: Colors.primary,
+    marginLeft: 10,
+  },
+
+  input: {
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: '#e0e0e0',
+    marginBottom: 20,
+    fontSize: 15,
+  },
+
+  modalActions: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+
+  cancelBtn: {
+    flex: 1,
+    marginRight: 10,
+    padding: 12,
+    backgroundColor: '#eee',
+    borderRadius: 10,
+    alignItems: 'center',
+  },
+
+  saveBtn: {
+    flex: 1,
+    marginLeft: 10,
+    padding: 12,
+    backgroundColor: Colors.primary,
+    borderRadius: 10,
+    alignItems: 'center',
+  },
+
+  cancelText: {
+    color: '#333',
+    fontWeight: '600',
+  },
+
+  saveText: {
+    color: '#fff',
+    fontWeight: '700',
   },
 });

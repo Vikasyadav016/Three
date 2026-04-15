@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -18,7 +18,13 @@ const LoginScreen = () => {
   const router = useRouter();
   const { showToast } = useToast();
   const { t } = useLocalization();
-  const { login, loginWithOtp, isLoading } = useAuth();
+  const { login, loginWithOtp, isLoading, user } = useAuth();
+
+  useEffect(() => {
+    if (!isLoading && user) {
+      router.replace('/(tabs)/home');
+    }
+  }, [isLoading, user, router]);
 
   const [isOtpLogin, setIsOtpLogin] = useState(false);
   const [phone, setPhone] = useState('');

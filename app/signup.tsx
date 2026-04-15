@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   View,
   Text,
@@ -22,7 +22,13 @@ import * as ImagePicker from 'expo-image-picker';
 const SignupScreen = () => {
   const router = useRouter();
   const { t } = useLocalization();
-  const { signup, isLoading } = useAuth();
+  const { signup, isLoading, user } = useAuth();
+
+  useEffect(() => {
+    if (!isLoading && user) {
+      router.replace('/(tabs)/home');
+    }
+  }, [isLoading, user, router]);
   const { showToast } = useToast();
 
   const [form, setForm] = useState<any>({
