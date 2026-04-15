@@ -1,81 +1,141 @@
-import * as SecureStore from 'expo-secure-store';
+import { storage } from './storage';
 
-const BASE_URL = "http://localhost:3000"; // Update to your backend URL
+const BASE_URL = "https://humble-pancake-p6g999wxgqg2jrp-4000.app.github.dev";
 
+const DEBUG = true;
+
+const log = (...args: any[]) => {
+  if (DEBUG) console.log('[API]', ...args);
+};
+
+// ---------------- TOKEN ----------------
 async function getAuthToken(): Promise<string | null> {
-  return await SecureStore.getItemAsync('authToken');
+  return await storage.getItem('authToken');
 }
 
-async function apiRequest(endpoint: string, options: RequestInit = {}): Promise<any> {
-  const token = await getAuthToken();
-  const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
-    ...options.headers as Record<string, string>,
+// ---------------- CORE REQUEST ----------------
+async function apiRequest(
+  endpoint: string,
+  options: RequestInit = {},
+  requireAuth: boolean = true
+) {
+  const headers: any = {
+    ...(options.headers || {}),
   };
 
-  if (token) {
-    headers.Authorization = `Bearer ${token}`;
+  // Add JSON header only if not FormData
+  if (!(options.body instanceof FormData)) {
+    headers['Content-Type'] = 'application/json';
   }
+
+  // Attach token
+  if (requireAuth) {
+    const token = await getAuthToken();
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+  }
+
+  log('➡️ Request:', endpoint, options);
 
   const res = await fetch(`${BASE_URL}${endpoint}`, {
     ...options,
     headers,
   });
 
-  if (!res.ok) {
-    const errorData = await res.json().catch(() => ({ message: 'Network error' }));
-    throw new Error(errorData.message || `HTTP ${res.status}`);
+  let data: any = null;
+
+  try {
+    data = await res.json();
+  } catch {
+    // ignore parse error
   }
 
-  return res.json();
+  log('⬅️ Response:', res.status, data);
+
+  if (!res.ok) {
+    throw new Error(data?.message || `HTTP ${res.status}`);
+  }
+
+  return data;
 }
 
-export async function apiLogin(phone: string, credential: string, isOtp: boolean = false): Promise<{ token: string; user: any }> {
-  const body = isOtp ? { phone, otp: credential } : { phone, password: credential };
-  return apiRequest('/auth/login', {
-    method: 'POST',
-    body: JSON.stringify(body),
-  });
+// ---------------- REST METHODS ----------------
+export const apiGet = (endpoint: string, requireAuth = true) =>
+  apiRequest(endpoint, { method: 'GET' }, requireAuth);
+
+export const apiPost = (endpoint: string, data: any, requireAuth = true) =>
+  apiRequest(
+    endpoint,
+    {
+      method: 'POST',
+      body: JSON.stringify(data),
+    },
+    requireAuth
+  );
+
+export const apiPut = (endpoint: string, data: any, requireAuth = true) =>
+  apiRequest(
+    endpoint,
+    {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    },
+    requireAuth
+  );
+
+export const apiDelete = (endpoint: string, requireAuth = true) =>
+  apiRequest(endpoint, { method: 'DELETE' }, requireAuth);
+
+// ---------------- AUTH ----------------
+export async function apiLogin(
+  phone: string,
+  credential: string,
+  isOtp = false
+) {
+  const body = isOtp
+    ? { phone, otp: credential }
+    : { phone, password: credential };
+
+  return apiPost('/auth/farmer/login', body, false);
 }
 
-export async function apiSignup(userData: any, imageUri?: string): Promise<{ token: string; user: any }> {
+export async function apiSignup(userData: any, imageUri?: string) {
   const formData = new FormData();
-  
-  // Append text fields
-  Object.keys(userData).forEach(key => {
-    if (key === 'crops') {
-      formData.append(key, JSON.stringify(userData[key]));
-    } else {
-      formData.append(key, userData[key]);
-    }
+
+  // Append fields
+  Object.keys(userData).forEach((key) => {
+    const value =
+      key === 'crops' ? JSON.stringify(userData[key]) : userData[key];
+
+    formData.append(key, value);
   });
 
-  // Append image if provided
+  // Append image
   if (imageUri) {
-    const filename = imageUri.split('/').pop();
-    const match = /\.(\w+)$/.exec(filename || '');
-    const type = match ? `image/${match[1]}` : 'image';
-    
+    const filename = imageUri.split('/').pop() || 'image.jpg';
+    const ext = filename.split('.').pop();
+
     formData.append('image', {
       uri: imageUri,
       name: filename,
-      type,
+      type: `image/${ext}`,
     } as any);
   }
 
-  return apiRequest('/auth/register', {
-    method: 'POST',
-    body: formData,
-    headers: {
-      'Content-Type': 'multipart/form-data',
+  return apiRequest(
+    '/auth/farmer/signup',
+    {
+      method: 'POST',
+      body: formData,
     },
-  });
+    false
+  );
 }
 
-export async function apiLogout(): Promise<void> {
-  // If backend has logout endpoint, call it
-  // For now, just clear local token
-  await SecureStore.deleteItemAsync('authToken');
+// ---------------- LOGOUT ----------------
+export async function apiLogout() {
+  await storage.removeItem('authToken');
+  await storage.removeItem('userData');
 }
 
-export { apiRequest };

@@ -10,6 +10,7 @@ import {
   Animated,
   Pressable,
   Image,
+  Modal,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import Loader from '@/components/ui/Loader';
@@ -35,7 +36,10 @@ const SignupScreen = () => {
   const [errors, setErrors] = useState<any>({});
   const [selectedCrops, setSelectedCrops] = useState<any[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
-  const [showImageOptions, setShowImageOptions] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [modalType, setModalType] = useState<'options' | 'permission'>('options');
+  const [permissionMessage, setPermissionMessage] = useState('');
+  const [retryAction, setRetryAction] = useState<() => void>(() => { });
   const [imageUri, setImageUri] = useState<string | null>(null);
 
   // ✅ Animation
@@ -50,7 +54,7 @@ const SignupScreen = () => {
     '🌼 Mustard',
   ];
 
-  const handleChange = (key:any, value:any) => {
+  const handleChange = (key: any, value: any) => {
     setForm({ ...form, [key]: value });
   };
 
@@ -67,7 +71,7 @@ const SignupScreen = () => {
     setShowDropdown(!showDropdown);
   };
 
-  const toggleCrop = (crop:any) => {
+  const toggleCrop = (crop: any) => {
     if (selectedCrops.includes(crop)) {
       setSelectedCrops(selectedCrops.filter(c => c !== crop));
     } else {
@@ -75,25 +79,29 @@ const SignupScreen = () => {
     }
   };
 
-  const removeCrop = (crop:any) => {
+  const removeCrop = (crop: any) => {
     setSelectedCrops(selectedCrops.filter(c => c !== crop));
   };
 
   const closePopups = () => {
     setShowDropdown(false);
-    setShowImageOptions(false);
+    setShowModal(false);
   };
 
   const pickImage = () => {
-    setShowImageOptions(true);
+    setModalType('options');
+    setShowModal(true);
     setShowDropdown(false);
   };
 
   const openCamera = async () => {
-    setShowImageOptions(false);
+    setShowModal(false);
     const permissionResult = await ImagePicker.requestCameraPermissionsAsync();
     if (permissionResult.granted === false) {
-      alert(t('auth.cameraPermissionRequired'));
+      setPermissionMessage(t('auth.cameraPermissionRequired'));
+      setModalType('permission');
+      setRetryAction(() => openCamera);
+      setShowModal(true);
       return;
     }
 
@@ -110,10 +118,13 @@ const SignupScreen = () => {
   };
 
   const openGallery = async () => {
-    setShowImageOptions(false);
+    setShowModal(false);
     const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (permissionResult.granted === false) {
-      alert(t('auth.galleryPermissionRequired'));
+      setPermissionMessage(t('auth.galleryPermissionRequired'));
+      setModalType('permission');
+      setRetryAction(() => openGallery);
+      setShowModal(true);
       return;
     }
 
@@ -155,12 +166,16 @@ const SignupScreen = () => {
       ...form,
       crops: selectedCrops,
     };
-
+    console.log('Signup data:', finalData, 'Image URI:', imageUri);
+    debugger; // Enable debugger
     try {
+      console.log('Calling signup API...');
       await signup(finalData, imageUri || undefined);
+      console.log('Signup API success');
       showToast(t('auth.signupSuccess'), 'success');
       router.replace('/(tabs)/home');
     } catch (error: any) {
+      console.log('Signup API error:', error);
       showToast(error.message || t('auth.signupFailed'), 'error');
     }
   };
@@ -187,13 +202,13 @@ const SignupScreen = () => {
 
       {/* 🔥 Scrollable Form */}
       <View style={styles.scrollWrapper}>
-        {(showDropdown || showImageOptions) && (
+        {(showDropdown || showModal) && (
           <Pressable style={styles.overlay} onPress={closePopups} />
         )}
 
         <ScrollView contentContainerStyle={styles.scrollContent}>
 
-          <View style={[styles.card, (showDropdown || showImageOptions) ? styles.cardWithZIndex : null]}>
+          <View style={[styles.card, showModal ? styles.cardWithZIndex : null]}>
 
             <Text style={styles.title}>🌾 {t('auth.farmerRegistration')}</Text>
             <Text style={styles.subtitle}>{t('auth.fillDetailsContinue')}</Text>
@@ -215,124 +230,147 @@ const SignupScreen = () => {
               )}
             </Pressable>
             {errors.image && <Text style={styles.error}>{errors.image}</Text>}
-            {showImageOptions && (
-              <View style={styles.imageOptions}>
-                <TouchableOpacity style={styles.optionButton} onPress={openCamera}>
-                  <Text style={styles.optionText}>{t('auth.camera')}</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.optionButton} onPress={openGallery}>
-                  <Text style={styles.optionText}>{t('auth.gallery')}</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.cancelButton} onPress={() => setShowImageOptions(false)}>
-                  <Text style={styles.cancelText}>{t('common.cancel')}</Text>
-                </TouchableOpacity>
+
+            {/* Modal for image options and permissions */}
+            <Modal
+              visible={showModal}
+              transparent
+              animationType="slide"
+              onRequestClose={closePopups}
+            >
+              <Pressable style={styles.modalOverlay} onPress={closePopups}>
+                <View style={styles.modalContent}>
+                  {modalType === 'options' ? (
+                    <>
+                      <TouchableOpacity style={styles.modalButton} onPress={openCamera}>
+                        <Text style={styles.modalButtonText}>{t('auth.camera')}</Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity style={styles.modalButton} onPress={openGallery}>
+                        <Text style={styles.modalButtonText}>{t('auth.gallery')}</Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity style={styles.cancelButton} onPress={closePopups}>
+                        <Text style={styles.cancelText}>{t('common.cancel')}</Text>
+                      </TouchableOpacity>
+                    </>
+                  ) : (
+                    <>
+                      <Text style={styles.modalMessage}>{permissionMessage}</Text>
+                      <TouchableOpacity style={styles.modalButton} onPress={() => { setShowModal(false); retryAction(); }}>
+                        <Text style={styles.modalButtonText}>Retry</Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity style={styles.cancelButton} onPress={closePopups}>
+                        <Text style={styles.cancelText}>{t('common.cancel')}</Text>
+                      </TouchableOpacity>
+                    </>
+                  )}
+                </View>
+              </Pressable>
+            </Modal>
+
+            {/* Name */}
+            <Text style={styles.label}>👨‍🌾 {t('auth.fullName')}</Text>
+            <TextInput
+              style={styles.input}
+              placeholder={t('auth.enterYourName')}
+              value={form.name}
+              onChangeText={(v) => handleChange('name', v)}
+            />
+            {errors.name && <Text style={styles.error}>{errors.name}</Text>}
+
+            {/* Phone */}
+            <Text style={styles.label}>📱 {t('auth.phoneNumber')}</Text>
+            <TextInput
+              style={styles.input}
+              keyboardType="phone-pad"
+              placeholder={t('auth.phoneNumber')}
+              value={form.phone}
+              onChangeText={(v) => handleChange('phone', v)}
+            />
+            {errors.phone && <Text style={styles.error}>{errors.phone}</Text>}
+
+            {/* Village */}
+            <Text style={styles.label}>🏡 {t('auth.village')}</Text>
+            <TextInput
+              style={styles.input}
+              placeholder={t('auth.enterVillage')}
+              value={form.village}
+              onChangeText={(v) => handleChange('village', v)}
+            />
+            {errors.village && <Text style={styles.error}>{errors.village}</Text>}
+
+            {/* Land */}
+            <Text style={styles.label}>🌾 {t('auth.landSize')}</Text>
+            <TextInput
+              style={styles.input}
+              keyboardType="numeric"
+              placeholder={t('auth.enterLandSize')}
+              value={form.landSize}
+              onChangeText={(v) => handleChange('landSize', v)}
+            />
+            {errors.landSize && <Text style={styles.error}>{errors.landSize}</Text>}
+
+            {/* Crops */}
+            <Text style={styles.label}>🌱 {t('auth.mainCrops')}</Text>
+
+            <TouchableOpacity style={styles.input} onPress={toggleDropdown}>
+              <View style={styles.chipContainer}>
+                {selectedCrops.length === 0 ? (
+                  <Text style={{ color: '#999' }}>{t('auth.selectCrops')}</Text>
+                ) : (
+                  selectedCrops.map((crop: any) => (
+                    <View key={crop} style={styles.chip}>
+                      <Text style={styles.chipText}>{crop}</Text>
+                      <TouchableOpacity onPress={() => removeCrop(crop)}>
+                        <Text style={styles.remove}>✕</Text>
+                      </TouchableOpacity>
+                    </View>
+                  ))
+                )}
               </View>
-            )}
+            </TouchableOpacity>
 
-          {/* Name */}
-          <Text style={styles.label}>👨‍🌾 {t('auth.fullName')}</Text>
-          <TextInput
-            style={styles.input}
-            placeholder={t('auth.enterYourName')}
-            value={form.name}
-            onChangeText={(v) => handleChange('name', v)}
-          />
-          {errors.name && <Text style={styles.error}>{errors.name}</Text>}
+            {/* Animated Dropdown */}
+            <Animated.View style={[styles.dropdown, { height: dropdownHeight }]}>
+              <ScrollView nestedScrollEnabled>
+                {cropOptions.map((crop) => (
+                  <TouchableOpacity
+                    key={crop}
+                    style={styles.dropdownItem}
+                    onPress={() => toggleCrop(crop)}
+                  >
+                    <Text>{crop}</Text>
+                  </TouchableOpacity>
+                ))}
+              </ScrollView>
+            </Animated.View>
 
-          {/* Phone */}
-          <Text style={styles.label}>📱 {t('auth.phoneNumber')}</Text>
-          <TextInput
-            style={styles.input}
-            keyboardType="phone-pad"
-            placeholder={t('auth.phoneNumber')}
-            value={form.phone}
-            onChangeText={(v) => handleChange('phone', v)}
-          />
-          {errors.phone && <Text style={styles.error}>{errors.phone}</Text>}
+            {errors.crops && <Text style={styles.error}>{errors.crops}</Text>}
 
-          {/* Village */}
-          <Text style={styles.label}>🏡 {t('auth.village')}</Text>
-          <TextInput
-            style={styles.input}
-            placeholder={t('auth.enterVillage')}
-            value={form.village}
-            onChangeText={(v) => handleChange('village', v)}
-          />
-          {errors.village && <Text style={styles.error}>{errors.village}</Text>}
+            {/* Password */}
+            <Text style={styles.label}>🔒 {t('auth.password')}</Text>
+            <TextInput
+              style={styles.input}
+              secureTextEntry
+              placeholder={t('auth.createPassword')}
+              value={form.password}
+              onChangeText={(v) => handleChange('password', v)}
+            />
+            {errors.password && <Text style={styles.error}>{errors.password}</Text>}
 
-          {/* Land */}
-          <Text style={styles.label}>🌾 {t('auth.landSize')}</Text>
-          <TextInput
-            style={styles.input}
-            keyboardType="numeric"
-            placeholder={t('auth.enterLandSize')}
-            value={form.landSize}
-            onChangeText={(v) => handleChange('landSize', v)}
-          />
-          {errors.landSize && <Text style={styles.error}>{errors.landSize}</Text>}
+            {/* Button */}
+            <TouchableOpacity style={styles.button} onPress={handleSignup}>
+              <Text style={styles.buttonText}>{t('auth.register')}</Text>
+            </TouchableOpacity>
 
-          {/* Crops */}
-          <Text style={styles.label}>🌱 {t('auth.mainCrops')}</Text>
+          </View>
 
-          <TouchableOpacity style={styles.input} onPress={toggleDropdown}>
-            <View style={styles.chipContainer}>
-              {selectedCrops.length === 0 ? (
-                <Text style={{ color: '#999' }}>{t('auth.selectCrops')}</Text>
-              ) : (
-                selectedCrops.map((crop: any) => (
-                  <View key={crop} style={styles.chip}>
-                    <Text style={styles.chipText}>{crop}</Text>
-                    <TouchableOpacity onPress={() => removeCrop(crop)}>
-                      <Text style={styles.remove}>✕</Text>
-                    </TouchableOpacity>
-                  </View>
-                ))
-              )}
-            </View>
-          </TouchableOpacity>
-
-          {/* Animated Dropdown */}
-          <Animated.View style={[styles.dropdown, { height: dropdownHeight }]}>
-            <ScrollView nestedScrollEnabled>
-              {cropOptions.map((crop) => (
-                <TouchableOpacity
-                  key={crop}
-                  style={styles.dropdownItem}
-                  onPress={() => toggleCrop(crop)}
-                >
-                  <Text>{crop}</Text>
-                </TouchableOpacity>
-              ))}
-            </ScrollView>
-          </Animated.View>
-
-          {errors.crops && <Text style={styles.error}>{errors.crops}</Text>}
-
-          {/* Password */}
-          <Text style={styles.label}>🔒 {t('auth.password')}</Text>
-          <TextInput
-            style={styles.input}
-            secureTextEntry
-            placeholder={t('auth.createPassword')}
-            value={form.password}
-            onChangeText={(v) => handleChange('password', v)}
-          />
-          {errors.password && <Text style={styles.error}>{errors.password}</Text>}
-
-          {/* Button */}
-          <TouchableOpacity style={styles.button} onPress={handleSignup}>
-            <Text style={styles.buttonText}>{t('auth.register')}</Text>
-          </TouchableOpacity>
-
-        </View>
-
-      </ScrollView>
+        </ScrollView>
       </View>
 
       {/* Loader */}
-      <Loader 
-        visible={isLoading} 
-        text={t('auth.creatingAccount')} 
+      <Loader
+        visible={isLoading}
+        text={t('auth.creatingAccount')}
       />
     </SafeAreaView>
   );
@@ -484,7 +522,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    zIndex: 1,
+    zIndex: 10,
   },
 
   cardWithZIndex: {
@@ -494,25 +532,6 @@ const styles = StyleSheet.create({
   imageContainer: {
     alignItems: 'center',
     marginBottom: 15,
-  },
-
-  imageOptions: {
-    marginBottom: 15,
-    width: '100%',
-  },
-
-  optionButton: {
-    flex: 1,
-    backgroundColor: '#e8f5e9',
-    padding: 12,
-    borderRadius: 10,
-    alignItems: 'center',
-    marginBottom: 8,
-  },
-
-  optionText: {
-    color: '#2e7d32',
-    fontWeight: 'bold',
   },
 
   cancelButton: {
@@ -553,5 +572,42 @@ const styles = StyleSheet.create({
     color: '#999',
     fontSize: 12,
     textAlign: 'center',
+  },
+
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  modalContent: {
+    backgroundColor: '#fff',
+    borderRadius: 20,
+    padding: 20,
+    width: '80%',
+    maxWidth: 300,
+    alignItems: 'center',
+  },
+
+  modalButton: {
+    backgroundColor: '#e8f5e9',
+    padding: 12,
+    borderRadius: 10,
+    alignItems: 'center',
+    marginBottom: 8,
+    width: '100%',
+  },
+
+  modalButtonText: {
+    color: '#2e7d32',
+    fontWeight: 'bold',
+  },
+
+  modalMessage: {
+    fontSize: 16,
+    color: '#333',
+    textAlign: 'center',
+    marginBottom: 20,
   },
 });

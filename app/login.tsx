@@ -34,15 +34,19 @@ const LoginScreen = () => {
   };
 
   const handleLogin = async () => {
+    console.log('Login attempt:', { phone, password: isOtpLogin ? 'OTP' : password, isOtpLogin });
+    debugger; // Enable debugger
     try {
       if (isOtpLogin) {
         await loginWithOtp(phone, otp);
       } else {
         await login(phone, password);
       }
+      console.log('Login success');
       showToast(t('auth.loginSuccess'), 'success');
       router.replace('/(tabs)/home');
     } catch (error: any) {
+      console.log('Login error:', error);
       showToast(error.message || t('auth.loginFailed'), 'error');
     }
   };
