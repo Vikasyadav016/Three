@@ -19,7 +19,7 @@ import { useAuth } from '@/contexts/AuthContext';
 const HomeScreen = () => {
   const router = useRouter();
   const { t } = useLocalization();
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const [farmerName, setFarmerName] = useState(user?.name);
   const [weather, setWeather] = useState({
     temperature: 28,
@@ -57,7 +57,9 @@ const HomeScreen = () => {
           </View>
           <TouchableOpacity
             style={styles.logoutButton}
-            onPress={() => router.navigate('/')}
+            onPress={logout}
+          // router.navigate('/')
+          // }
           >
             <Ionicons name="log-out" color="#fff" size={20} />
           </TouchableOpacity>

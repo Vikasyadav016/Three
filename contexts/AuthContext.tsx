@@ -1,6 +1,9 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { apiLogin, apiSignup, apiLogout } from '@/services/api';
 import { storage } from '@/services/storage';
+import { useRouter } from 'expo-router';
+import { useToast } from '@/components/ui/ToastProvider';
+import { useLocalization } from '@/localization/LocalizationProvider';
 
 interface User {
   id: string;
@@ -32,6 +35,9 @@ interface AuthProviderProps {
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const router = useRouter();
+   const { showToast } = useToast();
+   const { t} = useLocalization();
 
   useEffect(() => {
     checkAuth();
@@ -119,6 +125,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       await storage.removeItem('userData');
 
       setUser(null);
+      router.replace('/')
+      showToast(t('profile.loggedOutSuccess'), 'error');
     } catch (error) {
       console.error('Logout error:', error);
     } finally {
