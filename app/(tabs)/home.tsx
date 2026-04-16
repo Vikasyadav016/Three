@@ -55,14 +55,22 @@ const HomeScreen = () => {
             <Text style={styles.greeting}>🙏 {t('home.welcomeBack')}</Text>
             <Text style={styles.farmerName}>{farmerName}</Text>
           </View>
-          <TouchableOpacity
-            style={styles.logoutButton}
-            onPress={logout}
-          // router.navigate('/')
-          // }
-          >
-            <Ionicons name="log-out" color="#fff" size={20} />
-          </TouchableOpacity>
+          <View style={styles.headerRight}>
+
+            <TouchableOpacity style={styles.iconButton} onPress={() => router.navigate('/notificationScreen')}>
+              <Ionicons name="notifications-outline" color="#fff" size={20} />
+
+              {/* Badge */}
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>3</Text>
+              </View>
+            </TouchableOpacity>
+
+            <TouchableOpacity style={styles.logoutButton} onPress={logout}>
+              <Ionicons name="log-out" color="#fff" size={20} />
+            </TouchableOpacity>
+
+          </View>
         </View>
 
         {/* Weather Card */}
@@ -200,6 +208,46 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 10,
     paddingBottom: 20,
+  },
+  headerRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10, // if RN version doesn't support, use marginLeft below
+  },
+
+  iconButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: Colors.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 10,
+    elevation: 4,
+    shadowColor: '#000',
+    shadowOpacity: 0.15,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 4 },
+    position: 'relative',
+  },
+
+  badge: {
+    position: 'absolute',
+    top: 4,
+    right: 4,
+    minWidth: 16,
+    height: 16,
+    borderRadius: 8,
+    backgroundColor: '#eb8c87', // red badge
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 3,
+  },
+
+  badgeText: {
+    color: '#fff',
+    fontSize: 10,
+    fontWeight: 'bold',
   },
 
   // Header
