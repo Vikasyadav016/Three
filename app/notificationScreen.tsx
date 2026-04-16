@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -7,13 +7,13 @@ import {
   SafeAreaView,
   Modal,
 } from 'react-native';
-import { FlatList, Swipeable } from 'react-native-gesture-handler';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import { FlatList, Swipeable, ScrollView } from 'react-native-gesture-handler';
+import AnimatedReanimated, { FadeInDown } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import BackCTA from '@/components/ui/BackCTA';
 import { Colors } from '@/constants/colors';
 
-type TabType = 'all' | 'read' | 'unread' | 'deleted';
+type TabType = 'all' | 'read' | 'unread' | 'deleted' | 'flagged';
 
 type Notification = {
   id: string;
@@ -22,10 +22,10 @@ type Notification = {
   relatedTo: string;
   time: string;
   status: 'read' | 'unread' | 'deleted';
+  flagged?: boolean;
   details: string;
   pendingFrom: string;
 };
-
 const initialData: Notification[] = [
   {
     id: '1',
@@ -57,6 +57,126 @@ const initialData: Notification[] = [
     pendingFrom: 'Today',
     details: 'Heavy rain expected in 24 hours.',
   },
+  {
+    id: '4',
+    title: 'Weather Warning',
+    sender: 'Weather Dept',
+    relatedTo: 'All Crops',
+    time: '3h ago',
+    status: 'unread',
+    pendingFrom: 'Today',
+    details: 'Heavy rain expected in 24 hours.',
+  },
+  {
+    id: '5',
+    title: 'Weather Warning',
+    sender: 'Weather Dept',
+    relatedTo: 'All Crops',
+    time: '3h ago',
+    status: 'unread',
+    pendingFrom: 'Today',
+    details: 'Heavy rain expected in 24 hours.',
+  },
+  {
+    id: '6',
+    title: 'Weather Warning',
+    sender: 'Weather Dept',
+    relatedTo: 'All Crops',
+    time: '3h ago',
+    status: 'unread',
+    pendingFrom: 'Today',
+    details: 'Heavy rain expected in 24 hours.',
+  },
+  {
+    id: '7',
+    title: 'Weather Warning',
+    sender: 'Weather Dept',
+    relatedTo: 'All Crops',
+    time: '3h ago',
+    status: 'unread',
+    pendingFrom: 'Today',
+    details: 'Heavy rain expected in 24 hours.',
+  },
+  {
+    id: '8',
+    title: 'Weather Warning',
+    sender: 'Weather Dept',
+    relatedTo: 'All Crops',
+    time: '3h ago',
+    status: 'unread',
+    pendingFrom: 'Today',
+    details: 'Heavy rain expected in 24 hours.',
+  },
+  {
+    id: '9',
+    title: 'Weather Warning',
+    sender: 'Weather Dept',
+    relatedTo: 'All Crops',
+    time: '3h ago',
+    status: 'unread',
+    pendingFrom: 'Today',
+    details: 'Heavy rain expected in 24 hours.',
+  },
+  {
+    id: '10',
+    title: 'Weather Warning',
+    sender: 'Weather Dept',
+    relatedTo: 'All Crops',
+    time: '3h ago',
+    status: 'unread',
+    pendingFrom: 'Today',
+    details: 'Heavy rain expected in 24 hours.',
+  },
+  {
+    id: '11',
+    title: 'Weather Warning',
+    sender: 'Weather Dept',
+    relatedTo: 'All Crops',
+    time: '3h ago',
+    status: 'unread',
+    pendingFrom: 'Today',
+    details: 'Heavy rain expected in 24 hours.',
+  },
+  {
+    id: '12',
+    title: 'Weather Warning',
+    sender: 'Weather Dept',
+    relatedTo: 'All Crops',
+    time: '3h ago',
+    status: 'unread',
+    pendingFrom: 'Today',
+    details: 'Heavy rain expected in 24 hours.',
+  },
+  {
+    id: '13',
+    title: 'Weather Warning',
+    sender: 'Weather Dept',
+    relatedTo: 'All Crops',
+    time: '3h ago',
+    status: 'unread',
+    pendingFrom: 'Today',
+    details: 'Heavy rain expected in 24 hours.',
+  },
+  {
+    id: '14',
+    title: 'Weather Warning',
+    sender: 'Weather Dept',
+    relatedTo: 'All Crops',
+    time: '3h ago',
+    status: 'unread',
+    pendingFrom: 'Today',
+    details: 'Heavy rain expected in 24 hours.',
+  },
+  {
+    id: '15',
+    title: 'Weather Warning',
+    sender: 'Weather Dept',
+    relatedTo: 'All Crops',
+    time: '3h ago',
+    status: 'unread',
+    pendingFrom: 'Today',
+    details: 'Heavy rain expected in 24 hours.',
+  },
 ];
 
 export default function NotificationScreen() {
@@ -64,10 +184,12 @@ export default function NotificationScreen() {
   const [tab, setTab] = useState<TabType>('all');
   const [modalVisible, setModalVisible] = useState(false);
   const [selected, setSelected] = useState<Notification | null>(null);
+  const [showTopBtn, setShowTopBtn] = useState(false);
+
+  const flatListRef = useRef<FlatList>(null);
 
   const notificationCount = data.filter(i => i.status === 'unread').length;
 
-  // MARK ALL AS READ
   const markAllRead = () => {
     setData(prev =>
       prev.map(item =>
@@ -76,7 +198,14 @@ export default function NotificationScreen() {
     );
   };
 
-  // DELETE
+  const toggleFlag = (id: string) => {
+    setData(prev =>
+      prev.map(item =>
+        item.id === id ? { ...item, flagged: !item.flagged } : item
+      )
+    );
+  };
+
   const handleDelete = (id: string) => {
     setData(prev =>
       prev.map(item =>
@@ -85,19 +214,21 @@ export default function NotificationScreen() {
     );
   };
 
-  // FILTER DATA
   const filteredData = data.filter(item => {
     if (tab === 'all') return item.status !== 'deleted';
+    if (tab === 'flagged') return item.flagged;
     return item.status === tab;
   });
 
-  // MODAL OPEN
   const openModal = (item: Notification) => {
     setSelected(item);
     setModalVisible(true);
   };
+  // SCROLL TOP
+  const scrollToTop = () => {
+    flatListRef.current?.scrollToOffset({ offset: 0, animated: true });
+  };
 
-  // SWIPE DELETE UI
   const renderRightActions = (id: string) => (
     <TouchableOpacity
       onPress={() => handleDelete(id)}
@@ -108,109 +239,141 @@ export default function NotificationScreen() {
     </TouchableOpacity>
   );
 
-  // RENDER ITEM
-  const renderItem = ({ item, index }: any) => (
-    <Animated.View entering={FadeInDown.delay(index * 80)}>
-      <Swipeable renderRightActions={() => renderRightActions(item.id)}>
-        <View style={styles.card}>
-          
-          {/* LEFT */}
-          <View style={{ flex: 1 }}>
-            <Text style={styles.title}>{item.title}</Text>
-            <Text style={styles.sub}>
-              {item.relatedTo} • {item.time}
-            </Text>
-          </View>
-
-          {/* ACTIONS */}
-          <View style={styles.actions}>
-            <TouchableOpacity
-              onPress={() => openModal(item)}
-              style={styles.actionBtn}
-            >
-              <Ionicons name="eye-outline" size={18} color={Colors.primary} />
-              <Text style={styles.actionText}>Show</Text>
-            </TouchableOpacity>
-          </View>
-
-        </View>
-      </Swipeable>
-    </Animated.View>
-  );
-
   return (
     <SafeAreaView style={styles.container}>
 
-      {/* HEADER */}
-      <View style={styles.header}>
-        <BackCTA />
+      {/* TOP SECTION */}
+      <View style={styles.topSection}>
 
-        <Text style={styles.headerTitle}>All Notifications</Text>
+        {/* HEADER */}
+        <View style={styles.header}>
+          <BackCTA />
 
-        <View style={styles.badgeWrapper}>
-          <Ionicons name="notifications-outline" size={22} color="#fff" />
-          {notificationCount > 0 && (
-            <View style={styles.badge}>
-              <Text style={styles.badgeText}>{notificationCount}</Text>
-            </View>
-          )}
+          <Text style={styles.headerTitle}>All Notifications</Text>
+
+          <View style={styles.badgeWrapper}>
+            <Ionicons name="notifications-outline" size={22} color="#fff" />
+            {notificationCount > 0 && (
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>{notificationCount}</Text>
+              </View>
+            )}
+          </View>
         </View>
-      </View>
 
-      {/* MARK ALL READ */}
-      <TouchableOpacity onPress={markAllRead} style={styles.markAll}>
-        <Text style={{ color: '#2563EB', fontSize: 12 }}>
-          Mark all as read
-        </Text>
-      </TouchableOpacity>
+        {/* MARK ALL */}
+        <TouchableOpacity onPress={markAllRead} style={styles.markAll}>
+          <Text style={{ color: Colors.earth, fontSize: 12 }}>
+            Mark all as read
+          </Text>
+        </TouchableOpacity>
 
-      {/* TABS */}
-      <View style={styles.tabs}>
-        {['all', 'read', 'unread', 'deleted'].map((t: any) => (
-          <TouchableOpacity
-            key={t}
-            onPress={() => setTab(t)}
-            style={[
-              styles.tab,
-              tab === t && { backgroundColor: '#2563EB' },
-            ]}
-          >
-            <Text style={{ color: tab === t ? '#fff' : '#333' }}>
-              {t.toUpperCase()}
-            </Text>
-          </TouchableOpacity>
-        ))}
+        {/* TABS */}
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.tabsContainer}
+        >
+          {[
+            { key: 'all', color: '#2563EB' },
+            { key: 'read', color: '#16A34A' },
+            { key: 'unread', color: '#F59E0B' },
+            { key: 'deleted', color: '#EF4444' },
+            { key: 'flagged', color: '#8B5CF6' },
+          ].map(t => (
+            <TouchableOpacity
+              key={t.key}
+              onPress={() => setTab(t.key as TabType)}
+              style={[
+                styles.tab,
+                tab === t.key && { backgroundColor: t.color },
+              ]}
+            >
+              <Text style={{ color: tab === t.key ? '#fff' : '#333', fontSize: 12 }}>
+                {t.key.toUpperCase()}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+
       </View>
 
       {/* LIST */}
       <FlatList
+        ref={flatListRef}
         data={filteredData}
         keyExtractor={item => item.id}
-        renderItem={renderItem}
-        contentContainerStyle={{ padding: 12 }}
+        onScroll={(e) => {
+          setShowTopBtn(e.nativeEvent.contentOffset.y > 200);
+        }}
+        contentContainerStyle={{
+          paddingHorizontal: 10,
+          paddingBottom: 80,
+        }}
+        ListEmptyComponent={
+          <View style={styles.emptyContainer}>
+            <Ionicons name="notifications-off-outline" size={40} color="#9CA3AF" />
+            <Text style={styles.emptyText}>No notifications found</Text>
+          </View>
+        }
+        renderItem={({ item, index }) => (
+          <AnimatedReanimated.View entering={FadeInDown.delay(index * 60)}>
+            <Swipeable renderRightActions={() => renderRightActions(item.id)}>
+
+              <View style={styles.card}>
+
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.title}>{item.title}</Text>
+                  <Text style={styles.sub}>
+                    {item.relatedTo} • {item.time}
+                  </Text>
+                </View>
+
+                <View style={styles.actionsRow}>
+
+                  <TouchableOpacity
+                    onPress={() => openModal(item)}
+                    style={styles.actionItem}
+                  >
+                    <Ionicons name="eye-outline" size={18} color={Colors.primary} />
+                    <Text style={styles.actionText}>Show</Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    onPress={() => toggleFlag(item.id)}
+                    style={styles.actionItem}
+                  >
+                    <Ionicons
+                      name={item.flagged ? "flag" : "flag-outline"}
+                      size={18}
+                      color="#8B5CF6"
+                    />
+                    <Text style={styles.actionText}>Flag</Text>
+                  </TouchableOpacity>
+
+                </View>
+
+              </View>
+
+            </Swipeable>
+          </AnimatedReanimated.View>
+        )}
       />
+
+      {/* SCROLL TO TOP BUTTON */}
+      {showTopBtn && (
+        <TouchableOpacity style={styles.topBtn} onPress={scrollToTop}>
+          <Ionicons name="arrow-up" size={20} color="#fff" />
+        </TouchableOpacity>
+      )}
 
       {/* MODAL */}
       <Modal visible={modalVisible} transparent animationType="slide">
         <View style={styles.modalBg}>
           <View style={styles.modal}>
-
-            <Text style={styles.modalTitle}>
-              {selected?.title}
-            </Text>
-
-            <Text style={styles.modalText}>
-              Sender: {selected?.sender}
-            </Text>
-            <Text style={styles.modalText}>
-              Related: {selected?.relatedTo}
-            </Text>
-            <Text style={styles.modalText}>
-              Pending: {selected?.pendingFrom}
-            </Text>
-            <Text style={styles.modalText}>
-              Details: {selected?.details}
-            </Text>
+            <Text style={styles.modalTitle}>{selected?.title}</Text>
+            <Text>Sender: {selected?.sender}</Text>
+            <Text>Details: {selected?.details}</Text>
 
             <TouchableOpacity
               onPress={() => setModalVisible(false)}
@@ -218,7 +381,6 @@ export default function NotificationScreen() {
             >
               <Text style={{ color: '#fff' }}>Close</Text>
             </TouchableOpacity>
-
           </View>
         </View>
       </Modal>
@@ -228,7 +390,15 @@ export default function NotificationScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F8FDF8' },
+  container: {
+    flex: 1,
+    backgroundColor: '#F8FDF8',
+  },
+
+  topSection: {
+    backgroundColor: '#F8FDF8',
+    paddingBottom: 6,
+  },
 
   header: {
     flexDirection: 'row',
@@ -274,31 +444,28 @@ const styles = StyleSheet.create({
 
   markAll: {
     marginLeft: 16,
-    marginBottom: 8,
+    marginBottom: 6,
   },
 
-  tabs: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-around',
-    marginHorizontal: 10,
-    backgroundColor: '#fff',
-    padding: 10,
-    borderRadius: 12,
+  tabsContainer: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    alignItems: 'center',
   },
 
   tab: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 20,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 16,
     backgroundColor: '#F3F4F6',
-    margin: 4,
+    marginRight: 6,
   },
 
   card: {
     flexDirection: 'row',
     backgroundColor: '#fff',
     padding: 12,
+    marginHorizontal: 10,
     marginBottom: 10,
     borderRadius: 12,
     borderLeftWidth: 4,
@@ -317,13 +484,15 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
 
-  actions: {
-    justifyContent: 'center',
+  actionsRow: {
+    flexDirection: 'row',
     alignItems: 'center',
+    gap: 14,
   },
 
-  actionBtn: {
+  actionItem: {
     alignItems: 'center',
+    justifyContent: 'center',
   },
 
   actionText: {
@@ -338,6 +507,19 @@ const styles = StyleSheet.create({
     width: 80,
     borderRadius: 12,
     marginBottom: 10,
+  },
+
+  emptyContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 80,
+  },
+
+  emptyText: {
+    marginTop: 10,
+    fontSize: 13,
+    color: '#9CA3AF',
+    fontWeight: '500',
   },
 
   modalBg: {
@@ -359,16 +541,24 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
 
-  modalText: {
-    fontSize: 13,
-    marginBottom: 6,
-  },
-
   closeBtn: {
     marginTop: 12,
     backgroundColor: Colors.primary,
     padding: 10,
     borderRadius: 10,
     alignItems: 'center',
+  },
+
+    topBtn: {
+    position: 'absolute',
+    bottom: 20,
+    right: 20,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: Colors.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 5,
   },
 });
