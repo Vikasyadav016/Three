@@ -41,20 +41,6 @@ const ProfileScreen = () => {
 
   const handleLogout = () => {
      logout();
-    // Alert.alert(t('profile.logout'), t('profile.logoutConfirmation'), [
-    //   { text: t('common.cancel') },
-      // {
-      //   text: t('profile.logout'), onPress: async () => {
-      //     try {
-      //       await logout();
-      //       showToast(t('profile.loggedOutSuccess'), 'success');
-      //       router.replace('/');
-      //     } catch (error: any) {
-      //       showToast(error.message || t('profile.logoutFailed'), 'error');
-      //     }
-      //   }
-      // },
-    // ]);
   };
 
   const [editModalVisible, setEditModalVisible] = useState(false);
