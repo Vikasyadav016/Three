@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, Image } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView, ScrollView, Image, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import BackCTA from '@/components/ui/BackCTA';
 import { Colors } from '@/constants/colors';
@@ -44,6 +44,12 @@ const AllScansScreen = () => {
               <Text style={styles.date}>{scan.date}</Text>
               <Text style={styles.details}>{scan.details}</Text>
             </View>
+            <TouchableOpacity
+              style={styles.showButton}
+              onPress={() => console.log('Show pressed for', scan.id)}
+            >
+              <Text style={styles.showButtonText}>Show</Text>
+            </TouchableOpacity>
           </View>
         ))}
       </ScrollView>
@@ -98,6 +104,19 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#555',
   },
+  showButton: {
+  backgroundColor: Colors.primary,
+  paddingVertical: 6,
+  paddingHorizontal: 12,
+  borderRadius: 6,
+  marginLeft: 10,
+},
+
+showButtonText: {
+  color: '#fff',
+  fontSize: 12,
+  fontWeight: '600',
+},
 });
 
 export default AllScansScreen;
