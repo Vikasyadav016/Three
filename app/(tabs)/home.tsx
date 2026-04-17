@@ -13,7 +13,6 @@ import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
 import { useLocalization } from '@/localization/LocalizationProvider';
-import BackCTA from '@/components/ui/BackCTA';
 import { useAuth } from '@/contexts/AuthContext';
 
 const HomeScreen = () => {
@@ -142,6 +141,11 @@ const HomeScreen = () => {
                   <Ionicons name={action.icon as any} color="#fff" size={24} />
                 </View>
                 <Text style={styles.actionLabel}>{action.label}</Text>
+                {action.label === 'Scan Crop' && (
+                  <TouchableOpacity style={styles.allScanBadge} onPress={() => router.navigate('/all-scans')}>
+                    <Text style={styles.allScanBadgeText}>All Scan</Text>
+                  </TouchableOpacity>
+                )}
               </TouchableOpacity>
             ))}
           </View>
@@ -442,6 +446,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.08,
     shadowRadius: 4,
     shadowOffset: { width: 0, height: 2 },
+    position: 'relative',
   },
 
   actionIconContainer: {
@@ -458,6 +463,22 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: Colors.primary,
     textAlign: 'center',
+  },
+
+  allScanBadge: {
+    position: 'absolute',
+    top: 5,
+    right: 5,
+    backgroundColor: Colors.accent,
+    borderRadius: 10,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+  },
+
+  allScanBadgeText: {
+    color: '#fff',
+    fontSize: 10,
+    fontWeight: 'bold',
   },
 
   // Alerts

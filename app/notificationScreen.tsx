@@ -246,20 +246,18 @@ export default function NotificationScreen() {
       <View style={styles.topSection}>
 
         {/* HEADER */}
-        <View style={styles.header}>
-          <BackCTA />
 
-          <Text style={styles.headerTitle}>All Notifications</Text>
+        <BackCTA title='All Notifications' />
 
-          <View style={styles.badgeWrapper}>
-            <Ionicons name="notifications-outline" size={22} color="#fff" />
-            {notificationCount > 0 && (
-              <View style={styles.badge}>
-                <Text style={styles.badgeText}>{notificationCount}</Text>
-              </View>
-            )}
-          </View>
+        <View style={styles.badgeWrapper}>
+          <Ionicons name="notifications-outline" size={22} color="#fff" />
+          {notificationCount > 0 && (
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>{notificationCount}</Text>
+            </View>
+          )}
         </View>
+
 
         {/* MARK ALL */}
         <TouchableOpacity onPress={markAllRead} style={styles.markAll}>
@@ -549,7 +547,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-    topBtn: {
+  topBtn: {
     position: 'absolute',
     bottom: 20,
     right: 20,

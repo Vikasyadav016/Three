@@ -91,12 +91,7 @@ const AllCropsScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
       {/* Header with Back Button */}
-      <View style={styles.header}>
-        <BackCTA label="← Back" route="/(tabs)/home" />
-        <Text style={styles.headerTitle}>All Crops</Text>
-        <View style={{ width: 50 }} />
-      </View>
-
+        <BackCTA label="← Back" title='All Crops' route="/(tabs)/home" />
       {/* Crops List */}
       <ScrollView 
         contentContainerStyle={styles.scrollContent}
@@ -183,36 +178,10 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#f8fdf8',
   },
-
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginHorizontal: 16,
-    marginTop: 16,
-    marginBottom: 16,
-    paddingHorizontal: 16,
-    paddingVertical: 16,
-    backgroundColor: '#fff',
-    borderRadius: 20,
-    elevation: 4,
-    shadowColor: '#000',
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 4 },
-  },
-
-  headerTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: Colors.primary,
-  },
-
   scrollContent: {
     paddingHorizontal: 16,
     paddingVertical: 16,
   },
-
   statsBar: {
     flexDirection: 'row',
     justifyContent: 'space-around',

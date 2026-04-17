@@ -214,7 +214,7 @@ const ManageCropsScreen = () => {
             <View style={styles.addButtonContent}>
               <Ionicons name="add-circle" size={24} color="#fff" />
               <Text style={styles.addButtonText}>Add New Crop</Text>
-            </View>
+            </View> 
             <Ionicons
               name={showAddForm ? "chevron-up" : "chevron-down"}
               size={20}
