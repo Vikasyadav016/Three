@@ -234,6 +234,103 @@
         "removed": "Removed",
         "cropRemoved": "Crop removed from your main crops."
       },
+      "editProfile": {
+        "title": "Edit Profile",
+        "sections": {
+          "personal": "Personal Details",
+          "farming": "Farming Details",
+          "crops": "Crops Details"
+        },
+        "fields": {
+          "name": "Full Name",
+          "phone": "Phone Number",
+          "email": "Email Address",
+          "village": "Village",
+          "district": "District",
+          "state": "State",
+          "pincode": "Pincode",
+          "landSize": "Land Size",
+          "farmingType": "Farming Type",
+          "irrigationType": "Irrigation Type",
+          "soilType": "Soil Type",
+          "experience": "Farming Experience",
+          "mainCrops": "Main Crops",
+          "secondaryCrops": "Secondary Crops",
+          "cropRotation": "Practice Crop Rotation",
+          "organicFarming": "Organic Farming"
+        },
+        "placeholders": {
+          "name": "Enter your full name",
+          "phone": "Enter 10-digit phone number",
+          "email": "Enter your email (optional)",
+          "village": "Enter your village name",
+          "district": "Enter your district",
+          "state": "Enter your state",
+          "pincode": "Enter 6-digit pincode",
+          "landSize": "Enter land size",
+          "experience": "e.g., 5 years"
+        },
+        "units": {
+          "acres": "Acres",
+          "hectares": "Hectares",
+          "bigha": "Bigha"
+        },
+        "farmingTypes": {
+          "traditional": "Traditional",
+          "modern": "Modern",
+          "organic": "Organic",
+          "mixed": "Mixed"
+        },
+        "irrigationTypes": {
+          "rainfed": "Rainfed",
+          "canal": "Canal",
+          "borewell": "Borewell",
+          "drip": "Drip Irrigation",
+          "sprinkler": "Sprinkler"
+        },
+        "soilTypes": {
+          "black": "Black Soil",
+          "red": "Red Soil",
+          "alluvial": "Alluvial Soil",
+          "laterite": "Laterite Soil",
+          "sandy": "Sandy Soil"
+        },
+        "crops": {
+          "wheat": "Wheat",
+          "rice": "Rice",
+          "maize": "Maize",
+          "cotton": "Cotton",
+          "sugarcane": "Sugarcane",
+          "potato": "Potato",
+          "tomato": "Tomato",
+          "onion": "Onion",
+          "mustard": "Mustard",
+          "soybean": "Soybean"
+        },
+        "validation": {
+          "nameRequired": "Full name is required",
+          "phoneRequired": "Phone number is required",
+          "phoneInvalid": "Please enter a valid 10-digit phone number",
+          "villageRequired": "Village name is required",
+          "landSizeRequired": "Land size is required",
+          "landSizeInvalid": "Please enter a valid land size (1-1000)",
+          "experienceRequired": "Farming experience is required",
+          "mainCropsRequired": "Please select at least one main crop",
+          "emailInvalid": "Please enter a valid email address",
+          "checkErrors": "Please check the errors and try again"
+        },
+        "addCrop": "Add Crop",
+        "selectMainCrop": "Select Main Crop",
+        "selectSecondaryCrop": "Select Secondary Crop",
+        "save": "Save Profile",
+        "saving": "Saving...",
+        "success": {
+          "saved": "Profile updated successfully!"
+        },
+        "error": {
+          "saveFailed": "Failed to save profile. Please try again."
+        }
+      },
       "helpAndSupport": {
         "title": "Help & Support",
         "support": "Support",
@@ -536,6 +633,103 @@
         "removed": "हटाया गया",
         "cropRemoved": "फसल को आपकी मुख्य फसलों से हटा दिया गया।"
       },
+      "editProfile": {
+        "title": "प्रोफ़ाइल संपादित करें",
+        "sections": {
+          "personal": "व्यक्तिगत विवरण",
+          "farming": "खेती विवरण",
+          "crops": "फसल विवरण"
+        },
+        "fields": {
+          "name": "पूरा नाम",
+          "phone": "फोन नंबर",
+          "email": "ईमेल पता",
+          "village": "गाँव",
+          "district": "जिला",
+          "state": "राज्य",
+          "pincode": "पिनकोड",
+          "landSize": "जमीन का आकार",
+          "farmingType": "खेती का प्रकार",
+          "irrigationType": "सिंचाई प्रकार",
+          "soilType": "मिट्टी का प्रकार",
+          "experience": "खेती का अनुभव",
+          "mainCrops": "मुख्य फसलें",
+          "secondaryCrops": "द्वितीयक फसलें",
+          "cropRotation": "फसल चक्रण का अभ्यास करें",
+          "organicFarming": "जैविक खेती"
+        },
+        "placeholders": {
+          "name": "अपना पूरा नाम दर्ज करें",
+          "phone": "10-अंकीय फोन नंबर दर्ज करें",
+          "email": "अपना ईमेल दर्ज करें (वैकल्पिक)",
+          "village": "अपना गाँव का नाम दर्ज करें",
+          "district": "अपना जिला दर्ज करें",
+          "state": "अपना राज्य दर्ज करें",
+          "pincode": "6-अंकीय पिनकोड दर्ज करें",
+          "landSize": "जमीन का आकार दर्ज करें",
+          "experience": "उदा., 5 साल"
+        },
+        "units": {
+          "acres": "एकड़",
+          "hectares": "हेक्टेयर",
+          "bigha": "बिघा"
+        },
+        "farmingTypes": {
+          "traditional": "पारंपरिक",
+          "modern": "आधुनिक",
+          "organic": "जैविक",
+          "mixed": "मिश्रित"
+        },
+        "irrigationTypes": {
+          "rainfed": "बारिश आधारित",
+          "canal": "नहर",
+          "borewell": "बोरवेल",
+          "drip": "ड्रिप सिंचाई",
+          "sprinkler": "स्प्रिंकलर"
+        },
+        "soilTypes": {
+          "black": "काली मिट्टी",
+          "red": "लाल मिट्टी",
+          "alluvial": "जलोढ़ मिट्टी",
+          "laterite": "लेटराइट मिट्टी",
+          "sandy": "रेतली मिट्टी"
+        },
+        "crops": {
+          "wheat": "गेहूँ",
+          "rice": "चावल",
+          "maize": "मक्का",
+          "cotton": "कपास",
+          "sugarcane": "गन्ना",
+          "potato": "आलू",
+          "tomato": "टमाटर",
+          "onion": "प्याज",
+          "mustard": "सरसों",
+          "soybean": "सोयाबीन"
+        },
+        "validation": {
+          "nameRequired": "पूरा नाम आवश्यक है",
+          "phoneRequired": "फोन नंबर आवश्यक है",
+          "phoneInvalid": "कृपया एक वैध 10-अंकीय फोन नंबर दर्ज करें",
+          "villageRequired": "गाँव का नाम आवश्यक है",
+          "landSizeRequired": "जमीन का आकार आवश्यक है",
+          "landSizeInvalid": "कृपया एक वैध जमीन का आकार दर्ज करें (1-1000)",
+          "experienceRequired": "खेती का अनुभव आवश्यक है",
+          "mainCropsRequired": "कृपया कम से कम एक मुख्य फसल चुनें",
+          "emailInvalid": "कृपया एक वैध ईमेल पता दर्ज करें",
+          "checkErrors": "कृपया त्रुटियों की जांच करें और पुनः प्रयास करें"
+        },
+        "addCrop": "फसल जोड़ें",
+        "selectMainCrop": "मुख्य फसल चुनें",
+        "selectSecondaryCrop": "द्वितीयक फसल चुनें",
+        "save": "प्रोफ़ाइल सहेजें",
+        "saving": "सहेजा जा रहा है...",
+        "success": {
+          "saved": "प्रोफ़ाइल सफलतापूर्वक अपडेट हुई!"
+        },
+        "error": {
+          "saveFailed": "प्रोफ़ाइल सहेजने में विफल। कृपया पुनः प्रयास करें।"
+        }
+      },
       "helpAndSupport": {
         "title": "मदद और समर्थन",
         "support": "समर्थन",
@@ -832,6 +1026,103 @@
         "removeConfirmation": "ਕੀ ਤੁਸੀਂ ਇਸ ਫਸਲ ਨੂੰ ਆਪਣੀਆਂ ਮੁੱਖ ਫਸਲਾਂ ਤੋਂ ਹਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?",
         "removed": "ਹਟਾਏ ਗਿਆ",
         "cropRemoved": "ਫਸਲ ਤੁਹਾਡੀਆਂ ਮੁੱਖ ਫਸਲਾਂ ਤੋਂ ਹਟਾਈ ਗਈ।"
+      },
+      "editProfile": {
+        "title": "ਪ੍ਰੋਫ਼ਾਈਲ ਸੰਪਾਦਿਤ ਕਰੋ",
+        "sections": {
+          "personal": "ਨਿੱਜੀ ਵੇਰਵੇ",
+          "farming": "ਖੇਤੀ ਵੇਰਵੇ",
+          "crops": "ਫਸਲ ਵੇਰਵੇ"
+        },
+        "fields": {
+          "name": "ਪੂਰਾ ਨਾਮ",
+          "phone": "ਫ਼ੋਨ ਨੰਬਰ",
+          "email": "ਈ-ਮੇਲ ਪਤਾ",
+          "village": "ਪਿੰਡ",
+          "district": "ਜ਼ਿਲ੍ਹਾ",
+          "state": "ਰਾਜ",
+          "pincode": "ਪਿੰਨਕੋਡ",
+          "landSize": "ਜ਼ਮੀਨ ਦਾ ਆਕਾਰ",
+          "farmingType": "ਖੇਤੀ ਦੀ ਕਿਸਮ",
+          "irrigationType": "ਸਿੰਚਾਈ ਕਿਸਮ",
+          "soilType": "ਮਿੱਟੀ ਦੀ ਕਿਸਮ",
+          "experience": "ਖੇਤੀ ਦਾ ਅਨੁਭਵ",
+          "mainCrops": "ਮੁੱਖ ਫਸਲਾਂ",
+          "secondaryCrops": "ਦੂਜੀਆਂ ਫਸਲਾਂ",
+          "cropRotation": "ਫਸਲ ਘੁੰਮਾਈ ਦਾ ਅਭਿਆਸ ਕਰੋ",
+          "organicFarming": "ਜੈਵਿਕ ਖੇਤੀ"
+        },
+        "placeholders": {
+          "name": "ਆਪਣਾ ਪੂਰਾ ਨਾਮ ਦਾਖਲ ਕਰੋ",
+          "phone": "10-ਅੰਕੀ ਫ਼ੋਨ ਨੰਬਰ ਦਾਖਲ ਕਰੋ",
+          "email": "ਆਪਣਾ ਈ-ਮੇਲ ਦਾਖਲ ਕਰੋ (ਵਿਕਲਪਿਕ)",
+          "village": "ਆਪਣੇ ਪਿੰਡ ਦਾ ਨਾਮ ਦਾਖਲ ਕਰੋ",
+          "district": "ਆਪਣਾ ਜ਼ਿਲ੍ਹਾ ਦਾਖਲ ਕਰੋ",
+          "state": "ਆਪਣਾ ਰਾਜ ਦਾਖਲ ਕਰੋ",
+          "pincode": "6-ਅੰਕੀ ਪਿੰਨਕੋਡ ਦਾਖਲ ਕਰੋ",
+          "landSize": "ਜ਼ਮੀਨ ਦਾ ਆਕਾਰ ਦਾਖਲ ਕਰੋ",
+          "experience": "ਜਿਵੇਂ, 5 ਸਾਲ"
+        },
+        "units": {
+          "acres": "ਏਕੜ",
+          "hectares": "ਹੈਕਟੇਅਰ",
+          "bigha": "ਬਿਘਾ"
+        },
+        "farmingTypes": {
+          "traditional": "ਰਵਾਇਤੀ",
+          "modern": "ਆਧੁਨਿਕ",
+          "organic": "ਜੈਵਿਕ",
+          "mixed": "ਮਿਸ਼ਰਤ"
+        },
+        "irrigationTypes": {
+          "rainfed": "ਬਾਰਸ਼ ਆਧਾਰਿਤ",
+          "canal": "ਨਹਿਰ",
+          "borewell": "ਬੋਰਵੈੱਲ",
+          "drip": "ਡ੍ਰਿਪ ਸਿੰਚਾਈ",
+          "sprinkler": "ਸਪ੍ਰਿੰਕਲਰ"
+        },
+        "soilTypes": {
+          "black": "ਕਾਲੀ ਮਿੱਟੀ",
+          "red": "ਲਾਲ ਮਿੱਟੀ",
+          "alluvial": "ਦਰਿਆਈ ਮਿੱਟੀ",
+          "laterite": "ਲੇਟਰਾਈਟ ਮਿੱਟੀ",
+          "sandy": "ਰੇਤਲੀ ਮਿੱਟੀ"
+        },
+        "crops": {
+          "wheat": "ਗੇਹੁੰ",
+          "rice": "ਚੌਲ",
+          "maize": "ਮੱਕੀ",
+          "cotton": "ਕਾਪਸ",
+          "sugarcane": "ਗੰਨਾ",
+          "potato": "ਆਲੂ",
+          "tomato": "ਟਮਾਟਰ",
+          "onion": "ਪਿਆਜ਼",
+          "mustard": "ਸਰ੍ਹੋਂ",
+          "soybean": "ਸੋਇਆਬੀਨ"
+        },
+        "validation": {
+          "nameRequired": "ਪੂਰਾ ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ",
+          "phoneRequired": "ਫ਼ੋਨ ਨੰਬਰ ਲੋੜੀਂਦਾ ਹੈ",
+          "phoneInvalid": "ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਵੈਧ 10-ਅੰਕੀ ਫ਼ੋਨ ਨੰਬਰ ਦਾਖਲ ਕਰੋ",
+          "villageRequired": "ਪਿੰਡ ਦਾ ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ",
+          "landSizeRequired": "ਜ਼ਮੀਨ ਦਾ ਆਕਾਰ ਲੋੜੀਂਦਾ ਹੈ",
+          "landSizeInvalid": "ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਵੈਧ ਜ਼ਮੀਨ ਦਾ ਆਕਾਰ ਦਾਖਲ ਕਰੋ (1-1000)",
+          "experienceRequired": "ਖੇਤੀ ਦਾ ਅਨੁਭਵ ਲੋੜੀਂਦਾ ਹੈ",
+          "mainCropsRequired": "ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਮੁੱਖ ਫਸਲ ਚੁਣੋ",
+          "emailInvalid": "ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਵੈਧ ਈ-ਮੇਲ ਪਤਾ ਦਾਖਲ ਕਰੋ",
+          "checkErrors": "ਕਿਰਪਾ ਕਰਕੇ ਗਲਤੀਆਂ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ"
+        },
+        "addCrop": "ਫਸਲ ਜੋੜੋ",
+        "selectMainCrop": "ਮੁੱਖ ਫਸਲ ਚੁਣੋ",
+        "selectSecondaryCrop": "ਦੂਜੀ ਫਸਲ ਚੁਣੋ",
+        "save": "ਪ੍ਰੋਫ਼ਾਈਲ ਸੰਭਾਲੋ",
+        "saving": "ਸੰਭਾਲਿਆ ਜਾ ਰਿਹਾ ਹੈ...",
+        "success": {
+          "saved": "ਪ੍ਰੋਫ਼ਾਈਲ ਸਫਲਤਾਪੂਰਵਕ ਅਪਡੇਟ ਹੋ ਗਿਆ!"
+        },
+        "error": {
+          "saveFailed": "ਪ੍ਰੋਫ਼ਾਈਲ ਸੰਭਾਲਣ ਵਿੱਚ ਅਸਫਲ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+        }
       },
       "helpAndSupport": {
         "title": "ਮਦਦ ਅਤੇ ਸਹਾਇਤਾ",
@@ -1134,6 +1425,103 @@
         "removeConfirmation": "आपण सत्यापूर्वक आपल्या मुख्य पिकांमधून हे पीक काढू इच्छिता?",
         "removed": "काढले",
         "cropRemoved": "पीक आपल्या मुख्य पिकांमधून काढले गेले।"
+      },
+      "editProfile": {
+        "title": "प्रोफाइल संपादित करा",
+        "sections": {
+          "personal": "वैयक्तिक माहिती",
+          "farming": "शेती माहिती",
+          "crops": "पीक माहिती"
+        },
+        "fields": {
+          "name": "पूर्ण नाव",
+          "phone": "फोन नंबर",
+          "email": "ई-मेल पत्ता",
+          "village": "गाव",
+          "district": "जिल्हा",
+          "state": "राज्य",
+          "pincode": "पिनकोड",
+          "landSize": "जमिनीचा आकार",
+          "farmingType": "शेतीचा प्रकार",
+          "irrigationType": "सिंचन प्रकार",
+          "soilType": "मातीचा प्रकार",
+          "experience": "शेतीचा अनुभव",
+          "mainCrops": "मुख्य पिके",
+          "secondaryCrops": "दुय्यम पिके",
+          "cropRotation": "पीक परिवर्तन पद्धत",
+          "organicFarming": "जैविक शेती"
+        },
+        "placeholders": {
+          "name": "तुमचे पूर्ण नाव प्रविष्ट करा",
+          "phone": "10-अंकी फोन नंबर प्रविष्ट करा",
+          "email": "तुमचा ई-मेल प्रविष्ट करा (पर्यायी)",
+          "village": "तुमच्या गावाचे नाव प्रविष्ट करा",
+          "district": "तुमचा जिल्हा प्रविष्ट करा",
+          "state": "तुमचे राज्य प्रविष्ट करा",
+          "pincode": "6-अंकी पिनकोड प्रविष्ट करा",
+          "landSize": "जमिनीचा आकार प्रविष्ट करा",
+          "experience": "उदा., 5 वर्षे"
+        },
+        "units": {
+          "acres": "एकर",
+          "hectares": "हेक्टर",
+          "bigha": "बिघा"
+        },
+        "farmingTypes": {
+          "traditional": "पारंपारिक",
+          "modern": "आधुनिक",
+          "organic": "जैविक",
+          "mixed": "मिश्र"
+        },
+        "irrigationTypes": {
+          "rainfed": "पावसाधारित",
+          "canal": "कालवा",
+          "borewell": "बोरवेल",
+          "drip": "ड्रिप सिंचन",
+          "sprinkler": "स्प्रिंकलर"
+        },
+        "soilTypes": {
+          "black": "काळी माती",
+          "red": "लाल माती",
+          "alluvial": "नदीकाठची माती",
+          "laterite": "लेटराईट माती",
+          "sandy": "वाळू माती"
+        },
+        "crops": {
+          "wheat": "गहू",
+          "rice": "तांदूळ",
+          "maize": "मका",
+          "cotton": "कापूस",
+          "sugarcane": "ऊस",
+          "potato": "बटाटा",
+          "tomato": "टोमॅटो",
+          "onion": "कांदा",
+          "mustard": "मोहरी",
+          "soybean": "सोयाबीन"
+        },
+        "validation": {
+          "nameRequired": "पूर्ण नाव आवश्यक आहे",
+          "phoneRequired": "फोन नंबर आवश्यक आहे",
+          "phoneInvalid": "कृपया वैध 10-अंकी फोन नंबर प्रविष्ट करा",
+          "villageRequired": "गावाचे नाव आवश्यक आहे",
+          "landSizeRequired": "जमिनीचा आकार आवश्यक आहे",
+          "landSizeInvalid": "कृपया वैध जमिनीचा आकार प्रविष्ट करा (1-1000)",
+          "experienceRequired": "शेतीचा अनुभव आवश्यक आहे",
+          "mainCropsRequired": "कृपया किमान एक मुख्य पीक निवडा",
+          "emailInvalid": "कृपया वैध ई-मेल पत्ता प्रविष्ट करा",
+          "checkErrors": "कृपया त्रुटी तपासा आणि पुन्हा प्रयत्न करा"
+        },
+        "addCrop": "पीक जोडा",
+        "selectMainCrop": "मुख्य पीक निवडा",
+        "selectSecondaryCrop": "दुय्यम पीक निवडा",
+        "save": "प्रोफाइल सेव्ह करा",
+        "saving": "सेव्ह होत आहे...",
+        "success": {
+          "saved": "प्रोफाइल यशस्वीरित्या अपडेट झाली!"
+        },
+        "error": {
+          "saveFailed": "प्रोफाइल सेव्ह करण्यात अयशस्वी. कृपया पुन्हा प्रयत्न करा."
+        }
       },
       "helpAndSupport": {
         "title": "मदत आणि समर्थन",

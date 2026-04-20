@@ -64,7 +64,7 @@ const ProfileScreen = () => {
   };
 
   const handleEditProfile = () => {
-    Alert.alert(t('profile.editProfile'), t('profile.editProfileComingSoon'));
+    router.push('/editProfile');
   };
 
   return (

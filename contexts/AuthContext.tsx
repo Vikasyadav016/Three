@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { apiLogin, apiSignup, apiLogout } from '@/services/api';
+import { apiLogin, apiSignup, apiLogout, apiUpdateUser } from '@/services/api';
 import { storage } from '@/services/storage';
 import { useRouter } from 'expo-router';
 import { useToast } from '@/components/ui/ToastProvider';
@@ -9,6 +9,23 @@ interface User {
   id: string;
   name: string;
   phone: string;
+  email?: string;
+  village?: string;
+  district?: string;
+  state?: string;
+  pincode?: string;
+  landSize?: number;
+  landUnit?: string;
+  farmingType?: string;
+  irrigationType?: string;
+  soilType?: string;
+  experience?: string;
+  mainCrops?: any[];
+  secondaryCrops?: any[];
+  cropRotation?: boolean;
+  organicFarming?: boolean;
+  crops?: string[];
+  image?: string;
 }
 
 interface AuthContextType {
@@ -17,6 +34,7 @@ interface AuthContextType {
   login: (phone: string, password: string) => Promise<void>;
   loginWithOtp: (phone: string, otp: string) => Promise<void>;
   signup: (userData: any, imageUri?: string) => Promise<void>;
+  updateUser: (userData: any) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -115,6 +133,24 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
   };
 
+  // ---------------- UPDATE USER ----------------
+  const updateUser = async (userData: any) => {
+    setIsLoading(true);
+    try {
+      const { user: updatedUser } = await apiUpdateUser(userData);
+
+      console.log('Update success:', updatedUser);
+
+      await storage.setItem('userData', JSON.stringify(updatedUser));
+
+      setUser(updatedUser);
+    } catch (error) {
+      throw error;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   // ---------------- LOGOUT ----------------
   const logout = async () => {
     setIsLoading(true);
@@ -142,6 +178,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         login,
         loginWithOtp,
         signup,
+        updateUser,
         logout,
       }}
     >

@@ -139,3 +139,8 @@ export async function apiLogout() {
   await storage.removeItem('userData');
 }
 
+// ---------------- UPDATE USER ----------------
+export async function apiUpdateUser(userData: any) {
+  return apiPut('/auth/farmer/profile', userData);
+}
+
