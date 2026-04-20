@@ -154,12 +154,9 @@ const ManageCropsScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
       {/* Header */}
-      <View style={styles.header}>
-        <BackCTA label="← Back" route="/all-crops" />
-        <Text style={styles.headerTitle}>Manage Crops</Text>
-        <View style={{ width: 50 }} />
-      </View>
-
+      
+        <BackCTA label="← Back" title='Manage Crops' route="/all-crops" />
+        
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}

@@ -233,6 +233,79 @@
         "removeConfirmation": "Are you sure you want to remove this crop from your main crops?",
         "removed": "Removed",
         "cropRemoved": "Crop removed from your main crops."
+      },
+      "helpAndSupport": {
+        "title": "Help & Support",
+        "support": "Support",
+        "languages": "Languages",
+        "farmers": "Farmers",
+        "importantNotes": "Important Notes",
+        "contactUs": "Contact Us",
+        "contact": {
+          "phone": "Phone Support",
+          "email": "Email",
+          "whatsapp": "WhatsApp",
+          "chatNow": "Chat Now"
+        },
+        "resources": {
+          "title": "Resources & Learning",
+          "videoTutorials": "Video Tutorials",
+          "videoTutorialsDesc": "Learn from expert videos on crop care",
+          "farmingGuides": "Farming Guides",
+          "farmingGuidesDesc": "Comprehensive guides for farming best practices",
+          "community": "Community Forum",
+          "communityDesc": "Connect with other farmers and share experiences",
+          "expertAdvice": "Expert Advice",
+          "expertAdviceDesc": "Book one-on-one consultation with agricultural experts"
+        },
+        "troubleshootingTitle": "Troubleshooting",
+        "faqTitle": "Frequently Asked Questions",
+        "faq": {
+          "q1": "How do I use the Crop Scanner?",
+          "a1": "Open the Crop Scanner from the home page, take a clear photo of your crop, and let AI analyze it for diseases and pests. Results appear in seconds with treatment recommendations.",
+          "q2": "How do I set up smart irrigation?",
+          "a2": "Go to Manage Crops, enter your land size and water availability. The app calculates optimal watering schedules based on local weather and soil type.",
+          "q3": "Where do I find market prices?",
+          "a3": "Visit the Market tab to view real-time prices for your crops across different mandis. You can also set price alerts for specific crops.",
+          "q4": "How accurate is the weather forecast?",
+          "a4": "Our weather data comes from verified meteorological sources covering 48-hour accurate forecasts. Check alerts regularly for updates.",
+          "q5": "Can I track multiple farms?",
+          "a5": "Currently, the app supports one active farm profile. You can update your farm details anytime from Settings.",
+          "q6": "Is my data secure and private?",
+          "a6": "Yes! We use bank-grade encryption. Your farm data is stored securely and never shared with third parties without consent."
+        },
+        "feedback": {
+          "title": "Send Feedback",
+          "desc": "Help us improve! Share your suggestions, report issues, or tell us what you love about FDIS.",
+          "send": "Send Feedback"
+        },
+        "troubleshooting": {
+          "issue1": "Camera not working for crop scanning?",
+          "solution1": "Check camera permissions in Settings > Apps > FDIS. Ensure adequate lighting when taking photos.",
+          "issue2": "Location not being detected?",
+          "solution2": "Enable location services and check app permissions. A clear sky view helps GPS signal reception.",
+          "issue3": "Not receiving notifications?",
+          "solution3": "Enable push notifications in Settings > Notifications. Ensure app notifications are allowed in device settings.",
+          "issue4": "App is running slow?",
+          "solution4": "Clear app cache from Settings > Storage. Ensure sufficient device storage space available."
+        },
+        "notes": {
+          "note1Title": "Always Update Weather Data",
+          "note1Desc": "Refresh weather information before planning irrigation or outdoor activities. Up-to-date data ensures better decisions.",
+          "note2Title": "Regular Crop Monitoring",
+          "note2Desc": "Scan your crops every 5-7 days for early disease detection. Early intervention increases yield and reduces losses.",
+          "note3Title": "Community Guidelines",
+          "note3Desc": "Respect fellow farmers in the community. Share verified information only. Report misinformation to moderators."
+        },
+        "tips": {
+          "title": "Pro Tips for Better Farming",
+          "tip1Title": "Best Time to Water",
+          "tip1Desc": "Water early morning (5-7 AM) or late evening (6-8 PM) to reduce evaporation loss. Avoid midday watering.",
+          "tip2Title": "Pest Prevention",
+          "tip2Desc": "Mix crops (intercropping) to prevent pest outbreaks. Remove infected plants immediately to protect others.",
+          "tip3Title": "Track Everything",
+          "tip3Desc": "Log your watering, fertilizers, and pesticide usage. This data helps generate personalized recommendations over time."
+        }
       }
     },
     "hi": {
@@ -462,6 +535,79 @@
         "removeConfirmation": "क्या आप वाकई इस फसल को अपनी मुख्य फसलों से हटाना चाहते हैं?",
         "removed": "हटाया गया",
         "cropRemoved": "फसल को आपकी मुख्य फसलों से हटा दिया गया।"
+      },
+      "helpAndSupport": {
+        "title": "मदद और समर्थन",
+        "support": "समर्थन",
+        "languages": "भाषाएँ",
+        "farmers": "किसान",
+        "importantNotes": "महत्वपूर्ण नोट्स",
+        "contactUs": "हमसे संपर्क करें",
+        "contact": {
+          "phone": "फोन समर्थन",
+          "email": "ईमेल",
+          "whatsapp": "व्हाट्सएप",
+          "chatNow": "अभी चैट करें"
+        },
+        "resources": {
+          "title": "संसाधन और सीखना",
+          "videoTutorials": "वीडियो ट्यूटोरियल",
+          "videoTutorialsDesc": "फसल देखभाल पर विशेषज्ञ वीडियो से सीखें",
+          "farmingGuides": "खेती गाइड",
+          "farmingGuidesDesc": "खेती की सर्वोत्तम प्रथाओं के लिए व्यापक गाइड",
+          "community": "सामुदायिक मंच",
+          "communityDesc": "अन्य किसानों के साथ जुड़ें और अनुभव साझा करें",
+          "expertAdvice": "विशेषज्ञ सलाह",
+          "expertAdviceDesc": "कृषि विशेषज्ञों के साथ व्यक्तिगत परामर्श बुक करें"
+        },
+        "troubleshootingTitle": "समस्या निवारण",
+        "faqTitle": "अक्सर पूछे जाने वाले प्रश्न",
+        "faq": {
+          "q1": "मैं फसल स्कैनर का उपयोग कैसे करूँ?",
+          "a1": "होम पेज से फसल स्कैनर खोलें, अपनी फसल की स्पष्ट तस्वीर लें, और AI को रोग और कीटों का विश्लेषण करने दें। परिणाम सेकंड में उपचार सुझावों के साथ आते हैं।",
+          "q2": "मैं स्मार्ट सिंचाई कैसे सेट करूँ?",
+          "a2": "फसलें प्रबंधित करें पर जाएं, अपने भूमि आकार और पानी की उपलब्धता दर्ज करें। ऐप स्थानीय मौसम और मिट्टी के प्रकार के आधार पर इष्टतम सिंचाई शेड्यूल की गणना करता है।",
+          "q3": "मैं बाजार मूल्य कहां पाता हूँ?",
+          "a3": "बाजार टैब पर जाएं और विभिन्न मंडियों में आपकी फसलों के लिए वास्तविक समय की कीमतें देखें। आप विशिष्ट फसलों के लिए मूल्य अलर्ट भी सेट कर सकते हैं।",
+          "q4": "मौसम पूर्वानुमान कितना सटीक है?",
+          "a4": "हमारा मौसम डेटा सत्यापित मौसम संबंधी स्रोतों से आता है जो 48 घंटे की सटीक पूर्वानुमान प्रदान करते हैं। नियमित रूप से अपडेट के लिए अलर्ट देखें।",
+          "q5": "क्या मैं कई खेतों को ट्रैक कर सकता हूँ?",
+          "a5": "वर्तमान में, ऐप एक सक्रिय खेत प्रोफाइल का समर्थन करता है। आप सेटिंग्स से किसी भी समय अपने खेत का विवरण अपडेट कर सकते हैं।",
+          "q6": "क्या मेरा डेटा सुरक्षित है?",
+          "a6": "हाँ! हम बैंक-ग्रेड एन्क्रिप्शन का उपयोग करते हैं। आपके खेत का डेटा सुरक्षित रूप से संग्रहीत है और सहमति के बिना कभी तीसरे पक्षों के साथ साझा नहीं किया जाता।"
+        },
+        "feedback": {
+          "title": "प्रतिक्रिया भेजें",
+          "desc": "हमें सुधार करने में मदद करें! अपने सुझाव साझा करें, समस्याओं की रिपोर्ट करें, या हमें बताएं कि आप FDIS के बारे में क्या पसंद करते हैं।",
+          "send": "प्रतिक्रिया भेजें"
+        },
+        "troubleshooting": {
+          "issue1": "फसल स्कैनिंग के लिए कैमरा काम नहीं कर रहा?",
+          "solution1": "सेटिंग्स > ऐप्स > FDIS में कैमरा अनुमतियां जांचें। फोटो लेते समय पर्याप्त प्रकाश सुनिश्चित करें।",
+          "issue2": "स्थान का पता नहीं लगाया जा रहा?",
+          "solution2": "स्थान सेवाएँ सक्षम करें और ऐप अनुमतियां जांचें। स्पष्ट आकाश का दृश्य GPS सिग्नल रिसेप्शन में मदद करता है।",
+          "issue3": "सूचनाएँ नहीं मिल रहीं?",
+          "solution3": "सेटिंग्स > सूचनाओं में पुश सूचनाएँ सक्षम करें। सुनिश्चित करें कि डिवाइस सेटिंग्स में ऐप सूचनाएँ अनुमत हैं।",
+          "issue4": "ऐप धीमा चल रहा है?",
+          "solution4": "सेटिंग्स > स्टोरेज से ऐप कैश साफ़ करें। पर्याप्त डिवाइस स्टोरेज स्थान उपलब्ध सुनिश्चित करें।"
+        },
+        "notes": {
+          "note1Title": "हमेशा मौसम डेटा अपडेट करें",
+          "note1Desc": "सिंचाई की योजना बनाने से पहले मौसम की जानकारी ताज़ा करें। नवीनतम डेटा बेहतर निर्णय सुनिश्चित करता है।",
+          "note2Title": "नियमित फसल निगरानी",
+          "note2Desc": "शुरुआती रोग पहचान के लिए हर 5-7 दिन में अपनी फसलों को स्कैन करें। जल्दी हस्तक्षेप उपज बढ़ाता है और नुकसान कम करता है।",
+          "note3Title": "सामुदायिक दिशानिर्देश",
+          "note3Desc": "सामुदायिक में अन्य किसानों का सम्मान करें। केवल सत्यापित जानकारी साझा करें। गलतफहमी रिपोर्ट करें।"
+        },
+        "tips": {
+          "title": "बेहतर खेती के लिए प्रो टिप्स",
+          "tip1Title": "सिंचाई का सबसे अच्छा समय",
+          "tip1Desc": "सुबह जल्दी (5-7 AM) या शाम को देर से (6-8 PM) सिंचाई करें ताकि वाष्पीकरण का नुकसान कम हो। दोपहर में सिंचाई न करें।",
+          "tip2Title": "कीट रोकथाम",
+          "tip2Desc": "कीट प्रकोप रोकने के लिए फसलों को मिलाएं (खेत में विविधता)। संक्रमित पौधों को तुरंत हटाएं ताकि दूसरों को सुरक्षा मिले।",
+          "tip3Title": "सब कुछ ट्रैक करें",
+          "tip3Desc": "अपनी सिंचाई, उर्वरक और कीटनाशक उपयोग को लॉग करें। यह डेटा समय के साथ व्यक्तिगत सिफारिशें तैयार करने में मदद करता है।"
+        }
       }
     },
     "pa": {
@@ -686,6 +832,79 @@
         "removeConfirmation": "ਕੀ ਤੁਸੀਂ ਇਸ ਫਸਲ ਨੂੰ ਆਪਣੀਆਂ ਮੁੱਖ ਫਸਲਾਂ ਤੋਂ ਹਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?",
         "removed": "ਹਟਾਏ ਗਿਆ",
         "cropRemoved": "ਫਸਲ ਤੁਹਾਡੀਆਂ ਮੁੱਖ ਫਸਲਾਂ ਤੋਂ ਹਟਾਈ ਗਈ।"
+      },
+      "helpAndSupport": {
+        "title": "ਮਦਦ ਅਤੇ ਸਹਾਇਤਾ",
+        "support": "ਸਹਾਇਤਾ",
+        "languages": "ਭਾਸ਼ਾਵਾਂ",
+        "farmers": "ਕਿਸਾਨ",
+        "importantNotes": "ਮਹੱਤਵਪੂਰਣ ਨੋਟ",
+        "contactUs": "ਸਾਨੀ ਨਾਲ ਸੰਪਰਕ ਕਰੋ",
+        "contact": {
+          "phone": "ਫੋਨ ਸਹਾਇਤਾ",
+          "email": "ਈ-ਮੇਲ",
+          "whatsapp": "WhatsApp",
+          "chatNow": "ਹੁਣ ਚੈਟ ਕਰੋ"
+        },
+        "resources": {
+          "title": "ਸਾਧਨ ਅਤੇ ਸਿਖਲਾਈ",
+          "videoTutorials": "ਵੀਡੀਓ ਟਿਊਟੋਰੀਅਲ",
+          "videoTutorialsDesc": "ਫਸਲ ਦੀ ਦੇਖਭਾਲ 'ਤੇ ਮਾਹਰ ਵੀਡੀਓ ਤੋਂ ਸਿਖੋ",
+          "farmingGuides": "ਖੇਤੀ ਗਾਈਡ",
+          "farmingGuidesDesc": "ਖੇਤੀ ਦੀਆਂ ਸਰੋੱਤ ਪ੍ਰਥਾਵਾਂ ਲਈ ਵਿਆਪਕ ਗਾਈਨ",
+          "community": "ਸਮਾਜਕ ਮੰਚ",
+          "communityDesc": "ਹੋਰ ਕਿਸਾਨਾਂ ਨਾਲ ਜੋੜਵੋ ਅਤੇ ਅਨੁਭਵ ਸਾਝਾ ਕਰੋ",
+          "expertAdvice": "ਮਾਹਰ ਸਲਾਹ",
+          "expertAdviceDesc": "ਖੇਤੀ ਮਾਹਰਾਂ ਨਾਲ ਵਿਅਕਤੀਗਤ ਸਲਾਹ ਬੁਕ ਕਰੋ"
+        },
+        "troubleshootingTitle": "ਸਮੱਸਿਆ ਨਿਵਾਰਣ",
+        "faqTitle": "ਅਕਸਰ ਪੁੱਛੇ ਜਾਣ ਵਾਲੇ ਸਵਾਲ",
+        "faq": {
+          "q1": "ਮੈਂ ਫਸਲ ਸਕੈਨਰ ਦੀ ਵਰਤੋਂ ਕਿਵੇਂ ਕਰੋ?",
+          "a1": "ਹੋਮ ਪੰਨੇ ਤੋਂ ਫਸਲ ਸਕੈਨਰ ਖੋਲੋ, ਆਪਣੀ ਫਸਲ ਦੀ ਸਪਸ਼ਟ ਫੋਟੋ ਲਵੋ, ਅਤੇ AI ਨੂੰ ਰੋਗਾਂ ਅਤੇ ਕੀਟਾਂ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰਨ ਦਿਓ। ਨਤੀਜੇ ਸਲਾਹਾਂ ਦੇ ਨਾਲ ਸਕਿੰਟਾਂ ਵਿੱਚ ਆਉਂਦੇ ਹਨ।",
+          "q2": "ਮੈਂ ਸਮਾਰਟ ਸਿੰਚਾਈ ਕਿਵੇਂ ਤਾਈ ਕਰਾਂ?",
+          "a2": "ਫਸਲਾਂ ਪ੍ਰਬੰਧਿਤ ਕਰੋ 'ਤੇ ਜਾਓ, ਆਪਣੀ ਜ਼ਮੀਨ ਦਾ ਆਕਾਰ ਅਤੇ ਪਾਣੀ ਦੀ ਉਪਲਬਧਤਾ ਦਰਜ ਕਰੋ। ਐਪ ਸਥਾਨਕ ਮੌਸਮ ਅਤੇ ਮਿੱਟੀ ਦੀ ਕਿਸਮ 'ਤੇ ਅਧਾਰਤ ਸਰਵਉੱਤਮ ਸਿੰਚਾਈ ਸ਼ਿਡਿਊਲ ਦੀ ਗਣਨਾ ਕਰਦਾ ਹੈ।",
+          "q3": "ਮੈਂ ਬਾਜ਼ਾਰ ਮੁੱਲ ਕਹਾਂ ਲੱਭਾਂ?",
+          "a3": "ਮਾਰਕੀਟ ਟੈਬ 'ਤੇ ਜਾਓ ਅਤੇ ਵੱਖ-ਵੱਖ ਮੰਡੀਆਂ ਵਿੱਚ ਆਪਣੀਆਂ ਫਸਲਾਂ ਦੀ ਅਸਲ ਸਮੇ ਦੀਆਂ ਕੀਮਤਾਂ ਵੇਖੋ। ਤੁਸੀਂ ਖਾਸ ਫਸਲਾਂ ਲਈ ਕੀਮਤ ਅਲਰਟ ਵੀ ਸੈਟ ਕਰ ਸਕਦੇ ਹੋ।",
+          "q4": "ਮੌਸਮ ਪੂਰਵ੍ਫਾਲਨ ਕਿਤਨਾ ਸਟੀਕ ਹੈ?",
+          "a4": "ਸਾਡਾ ਮੌਸਮ ਡੇਟਾ ਪ੍ਰਮਾਲਿਤ ਮੌਸਮ ਸ਼ਾਖਾਵਾਂ ਤੋਂ ਆਉਂਦਾ ਹੈ ਜੋ 48 ਘੰਟੇ ਦੀ ਸਟੀਕ ਪੂਵ੍ਫਾ ਦਿੰਦੇ ਹਨ। ਅੱਪਡੇਟ ਲਈ ਨਿਯਮਿਤਤਾ ਨਾਲ ਅਲਰਟ ਚੈਕ ਕਰੋ।",
+          "q5": "ਕੀ ਮੈਂ ਕਈ ਖੇਤਾਂ ਨੂੰ ਟ੍ਰੈਕ ਕਰ ਸਕਦਾ ਹਾਂ?",
+          "a5": "ਵਰਤਮਾਨ ਸਮੇ, ਐਪ ਇੱਕ ਸਕਾਰਾਬ ਖੇਤ ਪ੍ਰੋਫਾਇਲ ਦੀ ਹਮਾਇਤ ਕਰਦਾ ਹੈ। ਤੁਸੀਂ ਸੈਟਿੰਗਾਂ ਤੋਂ ਕਿਸੇ ਵੀ ਸਮੇ ਆਪਣੇ ਖੇਤ ਦੀ ਜਾਣਕਾਰੀ ਅਪਡੇਟ ਕਰ ਸਕਦੇ ਹੋ।",
+          "q6": "ਕੀ ਮੇਰਾ ਡੇਟਾ ਸੁਰੰਖਿਤ ਹੈ?",
+          "a6": "ਹਾਂ! ਅਸੀਂ ਬਾਂਕ-ਗ੍ਰੇਡ ਐਨਕ੍ਰਿਪਸ਼ਾਨ ਵਰਤਦੇ ਹਾਂ। ਤੁਹਾਡੇ ਖੇਤ ਦਾ ਡੇਟਾ ਸੁਰਖਿਆ ਨਾਲ ਸਟੋਰ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਅਤੇ ਰਾਜ਼ੀ ਦੇ ਬਿਨਾ ਕਦੇ ਤੀਜਿਆ ਪਾਸਿਆਂ ਨਾਲ ਸਾਝਾ ਨਹੀਂ ਕੀਤਾ ਜਾਂਦਾ।"
+        },
+        "feedback": {
+          "title": "ਪ੍ਰਤੀਕ੍ਰਿਆ ਭੇਜੋ",
+          "desc": "ਸਾਨੂੰ ਸੁਧਾਰਨ ਵਿੱਚ ਮਦਦ ਕਰੋ! ਆਪਣੀਆਂ ਤਜਵੀਜਾਂ ਸਾਝਾ ਕਰੋ, ਸਮੱਸਿਆਵਾਂ ਦੀ ਰਿਪੋਰਟ ਕਰੋ, ਜਾਂ ਸਾਨੂੰ ਦੱਸੋ ਕਿ ਤੁਸੀਂ FDIS ਬਾਰੇ ਕਿਆ ਪਿਆਰ ਕਰਦੇ ਹੋ।",
+          "send": "ਪ੍ਰਤੀਕ੍ਰਿਆ ਭੇਜੋ"
+        },
+        "troubleshooting": {
+          "issue1": "ਫਸਲ ਸਕੈਨਿੰਗ ਲਈ ਕੈਮਰਾ ਕੰਮ ਨਹੀਂ ਕਰ ਰਿਹਾ?",
+          "solution1": "ਸੈਟਿੰਗਾਂ > ਐਪਸ > FDIS ਵਿੱਚ ਕੈਮਰਾ ਅਨੁਮਤੀਆਂ ਚੈਕ ਕਰੋ। ਫੋਟੋ ਲੈਂਦੇ ਸਮੇ ਕਾਫੀ ਰੋਸ਼ਨੀ ਸੁਨਿਸ਼ਚਿਤ ਕਰੋ।",
+          "issue2": "ਸਥਾਨ ਦਾ ਪਤਾ ਨਹੀਂ ਲੱਗ ਰਿਹਾ?",
+          "solution2": "ਸਥਾਨ ਸੇਵਾਵਾਂ ਸਮਰਥ ਕਰੋ ਅਤੇ ਐਪ ਅਨੁਮਤੀਆਂ ਚੈਕ ਕਰੋ। ਸਾਪ ਆਸਮਾਨ ਦੀ ਨਜ਼ਰ GPS ਸਿਗਨਲ ਪ੍ਰਾਪਤੀ ਵਿੱਚ ਮਦਦ ਕਰਦੀ ਹੈ।",
+          "issue3": "ਸੂਚਨਾਵਾਂ ਨਹੀਂ ਮਿਲ ਰਹੀਆਂ?",
+          "solution3": "ਸੈਟਿੰਗਾਂ > ਸੂਚਨਾਵਾਂ ਵਿੱਚ ਪੁਸ਼ ਸੂਚਨਾਵਾਂ ਬੇਅਰ ਕਰੋ। ਸੁਨਿਸ਼ਚਿਤ ਕਰੋ ਕਿ ਡਿਵਾਈਸ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਐਪ ਸੂਚਨਾਵਾਂ ਮੰਜੂਰ ਹਨ।",
+          "issue4": "ਐਪ ਹੌਲੀ ਚਲ ਰਿਹਾ ਹੈ?",
+          "solution4": "ਸੈਟਿੰਗਾਂ > ਸਟੋਰੇਜ ਤੋਂ ਐਪ ਕੈਸ਼ ਸਾਫ ਕਰੋ। ਕਾਫੀ ਡਿਵਾਈਸ ਸਟੋਰੇਜ ਸਪੇਸ ਉਪਲਬਧ ਸੁਨਿਸ਼ਚਿਤ ਕਰੋ।"
+        },
+        "notes": {
+          "note1Title": "ਹਮੇਸ਼ਾ ਮੌਸਮ ਡੇਟਾ ਅਪਡੇਟ ਕਰੋ",
+          "note1Desc": "ਸਿੰਚਾਈ ਦੀ ਯੋਜਨਾਬੰਦੀ ਕਰਨ ਤੋਂ ਪਹਾਂ ਮੌਸਮ ਦੀ ਜਾਣਕਾਰੀ ਤਾਜ਼ਾ ਕਰੋ। ਤਾਜ਼ਾ ਡੇਟਾ ਬਿਹਤਰ ਫੈਸਲੇ ਸੁਨਿਸ਼ਚਿਤ ਕਰਦਾ ਹੈ।",
+          "note2Title": "ਨਿਯਮਿਤ ਫਸਲ ਨਿਗਰਾਨੀ",
+          "note2Desc": "ਫਸਲ ਰੋਗ ਦੀ ਹੋਂਦ ਲਈ ਹਰ 5-7 ਦਿਨ ਵਿੱਚ ਆਪਣੀਆਂ ਫਸਲਾਂ ਦਾ ਸਕੈਨ ਕਰੋ। ਜਲਦੀ ਮਦਖਲਗੀ ਉਜਾਡ ਵਧਾਤੀ ਹੈ ਅਤੇ ਨੁਕਸਾਨ ਘਟਾਤੀ ਹੈ।",
+          "note3Title": "ਸਮਾਜਕ ਹਦਾਇਤਾਂ",
+          "note3Desc": "ਸਮਾਜ ਵਿੱਚ ਹੋਰ ਕਿਸਾਨਾਂ ਦੀ ਪ੍ਰਸਾਤ ਕਰੋ। ਸਿਰਫ ਪ੍ਰਮਾਲਿਤ ਜਾਣਕਾਰੀ ਸਾਝਾ ਕਰੋ। ਗ਼ਲਤਫਹਮੀ ਰਿਪੋਰਟ ਕਰੋ।"
+        },
+        "tips": {
+          "title": "ਬਿਹਤਰ ਖੇਤੀ ਲਈ ਪ੍ਰੋ ਟਿਪਸ",
+          "tip1Title": "ਸਿੰਚਾਈ ਦਾ ਸਭ ਤੋਂ ਵਧੀਆ ਸਮਾ",
+          "tip1Desc": "ਸਵੇਰ ਜਲਦੀ (5-7 AM) ਜਾਂ ਸ਼ਾਮ ਦੇ ਬਾਅਦ (6-8 PM) ਸਿੰਚਾਈ ਕਰੋ ਤਾਂ ਸ਼੍ਰਾਪਣ ਦਾ ਨੁਕਸਾਨ ਘਟ ਜਾਵੇ। ਦੋਪਹਿਰ ਵਿੱਚ ਸਿੰਚਾਈ ਨਾ ਕਰੋ।",
+          "tip2Title": "ਕੀਟ ਰੋਕਥਾਮ",
+          "tip2Desc": "ਕੀਟ ਪ੍ਰਕੋਪ ਰੋਕਣ ਲਈ ਫਸਲਾਂ ਮਿਲਾਓ (ਖੇਤ ਵਿੱਚ ਵਿਵਿਧਤਾ)। ਸੰਕ੍ਰਮਤ ਪੌਦਿਆਂ ਨੂੰ ਤੁਰੰਤ ਹਟਾਓ ਤਾਂ ਦੂਸਰਿਆਂ ਨੂੰ ਸੁਰਖਿਆ ਮਿਲੇ।",
+          "tip3Title": "ਸਭ ਕੁਝ ਟ੍ਰੈਕ ਕਰੋ",
+          "tip3Desc": "ਆਪਣੀ ਸਿੰਚਾਈ, ਖਾਦ ਅਤੇ ਕੀਟਨਾਸ਼ਕ ਵਰਤੋਂ ਨੂੰ ਲੌਗ ਕਰੋ। ਇਹ ਡੇਟਾ ਸਮੇ ਦੇ ਨਾਲ ਵਿਅਕਤਿਗਤ ਸਿਫਾਰਸਾਂ ਤਿਆ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ।"
+        }
       }
     },
     "mr": {
@@ -914,7 +1133,80 @@
         "removeCrop": "पीक काढा",
         "removeConfirmation": "आपण सत्यापूर्वक आपल्या मुख्य पिकांमधून हे पीक काढू इच्छिता?",
         "removed": "काढले",
-        "cropRemoved": "पीक आपल्या मुख्य पिकांमधून काढले गेले."
+        "cropRemoved": "पीक आपल्या मुख्य पिकांमधून काढले गेले।"
+      },
+      "helpAndSupport": {
+        "title": "मदत आणि समर्थन",
+        "support": "समर्थन",
+        "languages": "भाषा",
+        "farmers": "शेतकरी",
+        "importantNotes": "महत्त्वाचे टिप्पणी",
+        "contactUs": "आमच्याशी संपर्क करा",
+        "contact": {
+          "phone": "फोन समर्थन",
+          "email": "ईमेल",
+          "whatsapp": "WhatsApp",
+          "chatNow": "आता चॅट करा"
+        },
+        "resources": {
+          "title": "संसाधने आणि शिक्षण",
+          "videoTutorials": "व्हिडिओ ट्यूटोरियल",
+          "videoTutorialsDesc": "पीक काळजी बद्दल तज्ञ व्हिडिओ मधून शिका",
+          "farmingGuides": "शेती मार्गदर्शक",
+          "farmingGuidesDesc": "शेती सर्वोत्तम पद्धतीसाठी व्यापक मार्गदर्शक",
+          "community": "सामाजिक मंच",
+          "communityDesc": "इतर शेतकऱ्यांशी जोडा आणि अनुभव सामायिक करा",
+          "expertAdvice": "तज्ञ सल्ला",
+          "expertAdviceDesc": "कृषी तज्ज्ञांसह वैयक्तिक सल्ला बुकिंग करा"
+        },
+        "troubleshootingTitle": "समस्या निवारण",
+        "faqTitle": "वारंवार विचारलेले प्रश्न",
+        "faq": {
+          "q1": "मी फसल स्कॅनर कसे वापरु?",
+          "a1": "होम पृष्ठावरून फसल स्कॅनर उघडा, आपल्या पिकाचा स्पष्ट फोटो घ्या, आणि AI ला रोग आणि कीटकांचे विश्लेषण करू द्या। परिणाम सेकंदांत उपचार सुझावांसह येतात।",
+          "q2": "मी स्मार्ट सिंचन कसे सेट करु?",
+          "a2": "पिकांचे व्यवस्थापन करा वर जा, आपल्या जमिनीचे आकार आणि पाण्याची उपलब्धता दर्ज करा। ऍप स्थानिक हवामान आणि मातीच्या प्रकारावर आधारित इष्टतम सिंचन वेळापत्रकाची गणना करतो।",
+          "q3": "मी बाजार मूल्य कुठे शोधु?",
+          "a3": "मार्केट टॅब वर जा आणि विविध मंड्यांमध्ये आपल्या पिकांची वास्तविक वेळ किंमतें पहा। तुम्ही विशिष्ट पिकांसाठी किंमत अलर्ट सेट करू शकता.",
+          "q4": "हवामान अंदाज कितना अचूक आहे?",
+          "a4": "आमचा हवामान डेटा सत्यापित हवामान स्रोतांमधून आला असून 48 तासांचा अचूक अंदाज देते. नियमितपणे अपडेटसाठी अलर्ट तपासा.",
+          "q5": "मी अनेक शेते ट्रॅक करू शकतो का?",
+          "a5": "सध्या, ऍप एक सक्रिय शेत प्रोफाइल समर्थन करते। तुम्ही सेटिंग्जमधून कधीही आपल्या शेताचा तपशील अद्यतन करू शकता.",
+          "q6": "माझा डेटा सुरक्षित आहे का?",
+          "a6": "हाँ! आम्ही बँक-ग्रेड एन्क्रिप्शन वापरतो. आपल्या शेताचा डेटा सुरक्षितपणे संग्रहित आहे आणि कधीही तृतीय पक्षांसह सहमती शिवाय सामायिक केला जात नाही."
+        },
+        "feedback": {
+          "title": "प्रतिक्रिया पाठवा",
+          "desc": "आम्हाला सुधारण्यात मदत करा! आपल्या सुझावांचे सामायिकरण करा, समस्यांची रिपोर्ट करा, किंवा आम्हाला सांगा आपण FDIS बद्दल काय आवडते.",
+          "send": "प्रतिक्रिया पाठवा"
+        },
+        "troubleshooting": {
+          "issue1": "फसल स्कॅनिंगसाठी कॅमेरा काम करत नाही?",
+          "solution1": "सेटिंग्ज > अ‍ॅप्स > FDIS मध्ये कॅमेरा अनुमतींची तपासणी करा. फोटो घेताना पुरेशी प्रकाश सुनिश्चित करा.",
+          "issue2": "स्थान शोधले जात नाही?",
+          "solution2": "स्थान सेवा सक्षम करा आणि ऍप अनुमतींची तपासणी करा. स्पष्ट आकाश दृश्य GPS सिग्नल रिसेप्शनमध्ये मदत करते.",
+          "issue3": "सूचना प्राप्त होत नाहीत?",
+          "solution3": "सेटिंग्ज > सूचना मध्ये पुश सूचना सक्षम करा. डिव्हाइस सेटिंग्जमध्ये ऍप सूचना अनुमत आहेत हे सुनिश्चित करा.",
+          "issue4": "ऍप हळू चालत आहे?",
+          "solution4": "सेटिंग्ज > स्टोरेज मधून ऍप कॅश साफ करा. पुरेशी डिव्हाइस स्टोरेज जागा उपलब्ध असल्याची खात्री करा."
+        },
+        "notes": {
+          "note1Title": "नेहमी हवामान डेटा अद्यतन करा",
+          "note1Desc": "सिंचन योजना बनवण्यापूर्वी हवामान माहिती रीफ्रेश करा. अपडेट केलेला डेटा चांगले निर्णय सुनिश्चित करतो.",
+          "note2Title": "नियमित पीक निगरानी",
+          "note2Desc": "सुरुवातीच्या रोग शोधासाठी प्रत्येक 5-7 दिवसांनी आपल्या पिकांचे स्कॅन करा. लवकर हस्तक्षेप उपज वाढवते आणि नुकसान कमी करतो.",
+          "note3Title": "सामाजिक मार्गदर्शन",
+          "note3Desc": "समाजातील इतर शेतकऱ्यांचा सन्मान करा. केवळ सत्यापित माहिती सामायिक करा. चुकीची माहिती अहवाल करा."
+        },
+        "tips": {
+          "title": "चांगल्या शेतीसाठी प्रो टिप्स",
+          "tip1Title": "सिंचनाचा सर्वोत्तम वेळ",
+          "tip1Desc": "सकाळी लवकर (5-7 AM) किंवा संध्याकाळी उशिरा (6-8 PM) सिंचन करा ताकि बाष्पीभवन नुकसान कमी हो. दोपारी सिंचन करू नका.",
+          "tip2Title": "कीटक प्रतिबंध",
+          "tip2Desc": "कीटक उद्रेक रोखण्यासाठी पिकांचे मिश्रण करा (क्षेत्रात विविधता). संक्रमित झलम तुरंत काढा जेणेकरून इतरांना संरक्षण मिळेल.",
+          "tip3Title": "सर्वकाही ट्रॅक करा",
+          "tip3Desc": "आपल्या सिंचन, खत आणि कीटकनाशक वापराची लॉग करा. अनुक्रमे वेळीच बदली व व्यक्तिगत सिफारसी तैयार करण्यात हा डेटा मदत करते."
+        }
       }
     }
   }

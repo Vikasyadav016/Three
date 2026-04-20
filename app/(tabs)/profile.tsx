@@ -227,7 +227,7 @@ const ProfileScreen = () => {
             </View>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.settingRow}>
+          <TouchableOpacity style={styles.settingRow} onPress={() => router.push('/helpAndSupport')}>
             <View style={styles.settingLeft}>
               <Ionicons name="help-circle" color={Colors.sky} size={20} />
               <Text style={styles.settingLabel}>{t('profile.helpSupport')}</Text>
