@@ -9,6 +9,7 @@ import {
   Alert,
   Switch,
   Modal,
+  ImageBackground,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -40,7 +41,7 @@ const ProfileScreen = () => {
     .replace('{phone}', farmerData.phone);
 
   const handleLogout = () => {
-     logout();
+    logout();
   };
 
   const [editModalVisible, setEditModalVisible] = useState(false);
@@ -131,15 +132,23 @@ const ProfileScreen = () => {
         </Modal>
         {/* Header */}
         <View style={styles.headerContainer}>
-          <View style={styles.profileImageContainer}>
-            <Ionicons name="person-circle" size={100} color={Colors.primary} />
-          </View>
+          {/* <ImageBackground
+            source={{ uri: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80' }}
+            style={styles.headerBackground}
+            imageStyle={{ borderRadius: 16 }}
+            resizeMode="cover"
+          > */}
+            <View style={styles.profileImageContainer}>
+              <Ionicons name="person-circle" size={100} color={Colors.primary} />
+            </View>
+          
           <Text style={styles.farmerName}>{farmerData.name}</Text>
           <Text style={styles.farmerDetails}>{farmerDetails}</Text>
           <TouchableOpacity style={styles.editButton} onPress={handleEditProfile}>
             <Ionicons name="pencil" color="#fff" size={16} />
             <Text style={styles.editButtonText}>{t('profile.editProfile')}</Text>
           </TouchableOpacity>
+          {/* </ImageBackground> */}
         </View>
 
         {/* Farm Details Card */}
@@ -339,6 +348,20 @@ const styles = StyleSheet.create({
 
   profileImageContainer: {
     marginBottom: 12,
+    backgroundColor: 'rgba(255,255,255,0.88)',
+    borderRadius: 70,
+    padding: 8,
+    borderWidth: 2,
+    borderColor: '#fff',
+  },
+
+  headerBackground: {
+    width: '100%',
+    height: 280,
+    justifyContent: 'center',
+    alignItems: 'center',
+    // marginBottom: 16,
+    overflow: 'hidden',
   },
 
   farmerName: {
