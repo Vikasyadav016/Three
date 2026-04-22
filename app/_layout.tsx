@@ -8,7 +8,7 @@ import { ToastProvider } from '@/components/ui/ToastProvider';
 import { AlertModalProvider } from '@/components/ui/AlertModalProvider';
 import { LocalizationProvider } from '@/localization/LocalizationProvider';
 import { AuthProvider } from '@/contexts/AuthContext';
-import { useColorScheme } from 'react-native/Libraries/Utilities/Appearance';
+import { useColorScheme } from 'react-native';
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
