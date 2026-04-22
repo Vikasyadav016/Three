@@ -6,12 +6,11 @@ import {
   ScrollView,
   TouchableOpacity,
   TextInput,
-  Alert,
   SafeAreaView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
-
+import { useAlertModal } from '@/components/ui/AlertModalProvider';
 interface Crop {
   id: number;
   name: string;
@@ -26,6 +25,7 @@ interface AddCropProps {
 }
 
 const AddCrop: React.FC<AddCropProps> = ({ availableCrops, onSave, onCancel }) => {
+  const { showAlert } = useAlertModal();
   const [formData, setFormData] = useState({
     selectedCrop: null as Crop | null,
     area: '',
@@ -45,27 +45,27 @@ const AddCrop: React.FC<AddCropProps> = ({ availableCrops, onSave, onCancel }) =
     const { selectedCrop, area, plantedDate, landLocation, soilType } = formData;
 
     if (!selectedCrop) {
-      Alert.alert('Validation Error', 'Please select a crop type.');
+      showAlert('Validation Error', 'Please select a crop type.', 'error');
       return false;
     }
 
     if (!area || isNaN(parseFloat(area)) || parseFloat(area) <= 0) {
-      Alert.alert('Validation Error', 'Please enter a valid area in acres.');
+      showAlert('Validation Error', 'Please enter a valid area in acres.', 'error');
       return false;
     }
 
     if (!plantedDate || !/^\d{4}-\d{2}-\d{2}$/.test(plantedDate)) {
-      Alert.alert('Validation Error', 'Please enter a valid planted date in YYYY-MM-DD format.');
+      showAlert('Validation Error', 'Please enter a valid planted date in YYYY-MM-DD format.', 'error');
       return false;
     }
 
     if (!landLocation.trim()) {
-      Alert.alert('Validation Error', 'Please enter the land location.');
+      showAlert('Validation Error', 'Please enter the land location.', 'error');
       return false;
     }
 
     if (!soilType.trim()) {
-      Alert.alert('Validation Error', 'Please enter the soil type.');
+      showAlert('Validation Error', 'Please enter the soil type.', 'error');
       return false;
     }
 

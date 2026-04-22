@@ -7,12 +7,13 @@ import {
   TouchableOpacity,
   StyleSheet,
   Linking,
-  Alert,
+
   Dimensions,
   Modal,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { useAlertModal } from '@/components/ui/AlertModalProvider';
 import { Colors } from '@/constants/colors';
 import { useLocalization } from '@/localization/LocalizationProvider';
 import BackCTA from '@/components/ui/BackCTA';
@@ -22,6 +23,7 @@ const { width } = Dimensions.get('window');
 const HelpAndSupportScreen = () => {
   const router = useRouter();
   const { t } = useLocalization();
+  const { showAlert } = useAlertModal();
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
   const [contactModalVisible, setContactModalVisible] = useState(false);
 
@@ -99,7 +101,7 @@ const HelpAndSupportScreen = () => {
       icon: 'play-circle',
       color: Colors.primary,
       action: () => {
-        Alert.alert(t('helpAndSupport.resources.videoTutorials'), 'Video tutorials will open in your browser');
+        showAlert(t('helpAndSupport.resources.videoTutorials'), 'Video tutorials will open in your browser', 'info');
         // Linking.openURL('https://youtube.com/fdis-tutorials');
       },
     },
@@ -110,7 +112,7 @@ const HelpAndSupportScreen = () => {
       icon: 'book',
       color: Colors.earth,
       action: () => {
-        Alert.alert(t('helpAndSupport.resources.farmingGuides'), 'Farming guides will open');
+        showAlert(t('helpAndSupport.resources.farmingGuides'), 'Farming guides will open', 'info');
       },
     },
     {
@@ -120,7 +122,7 @@ const HelpAndSupportScreen = () => {
       icon: 'people',
       color: Colors.secondary,
       action: () => {
-        Alert.alert(t('helpAndSupport.resources.community'), 'Community forum will open');
+        showAlert(t('helpAndSupport.resources.community'), 'Community forum will open', 'info');
       },
     },
     {
