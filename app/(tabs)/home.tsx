@@ -33,7 +33,7 @@ const HomeScreen = () => {
   ]);
 
   const quickActions = [
-    { id: 1, icon: 'camera', label: 'Scan Crop', color: Colors.primary, route: '/scanCropScreen' },
+    { id: 1, icon: 'camera', label: 'Scan Crop', color: Colors.primary, route: '/ScanCrop' },
     { id: 2, icon: 'water-outline', label: 'Irrigation', color: Colors.sky, route: '/irrigation' },
     { id: 3, icon: 'leaf', label: 'Pest Alert', color: Colors.accent, route: '/pest' },
     { id: 4, icon: 'analytics', label: 'Analytics', color: Colors.earth, route: '/analytics' },
