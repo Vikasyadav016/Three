@@ -11,6 +11,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
 import BackCTA from '@/components/ui/BackCTA';
+import NoDataFound from '@/components/ui/NoDataFound';
 import AddCrop from '@/components/features/AddCrop';
 
 const ManageCropsScreen = () => {
@@ -169,11 +170,13 @@ const ManageCropsScreen = () => {
           </View>
 
           {mainCrops.length === 0 ? (
-            <View style={styles.emptyState}>
-              <Ionicons name="leaf-outline" size={48} color="#ccc" />
-              <Text style={styles.emptyText}>No crops added yet</Text>
-              <Text style={styles.emptySubtext}>Add your first crop below</Text>
-            </View>
+            <NoDataFound
+              title="No crops added yet"
+              subtitle="Add your first crop to start tracking your fields."
+              icon="leaf-outline"
+              buttonLabel="Add a crop"
+              onButtonPress={() => setShowAddForm(true)}
+            />
           ) : (
             mainCrops.map((crop) => (
               <View key={crop.id} style={styles.cropCard}>

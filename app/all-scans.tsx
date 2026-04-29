@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, Image, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView, ScrollView, Image, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import BackCTA from '@/components/ui/BackCTA';
+import Loader from '@/components/ui/Loader';
+import NoDataFound from '@/components/ui/NoDataFound';
 import { Colors } from '@/constants/colors';
 import { apiGetScans } from '@/services/api';
 import { useToast } from '@/components/ui/ToastProvider';
@@ -27,37 +29,43 @@ const AllScansScreen = () => {
     loadScans();
   }, []);
 
+  if (loading) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <BackCTA title="All Scanned Crops" onPress={() => router.back()} />
+        <Loader visible={true} text="Loading scans..." />
+      </SafeAreaView>
+    );
+  }
+
   return (
     <SafeAreaView style={styles.container}>
       <BackCTA title="All Scanned Crops" onPress={() => router.back()} />
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        {loading ? (
-          <View style={styles.loadingContainer}>
-            <ActivityIndicator size="large" color={Colors.primary} />
-            <Text style={styles.loadingText}>Loading scans...</Text>
-          </View>
-        ) : scans.length === 0 ? (
-          <View style={styles.loadingContainer}>
-            <Text style={styles.emptyText}>No scanned crops found.</Text>
-          </View>
-        ) : (
-          scans.map((scan) => (
-            <View key={scan._id || scan.id} style={styles.scanCard}>
-              <Image source={{ uri: scan.image || 'https://via.placeholder.com/150' }} style={styles.scanImage} />
-              <View style={styles.scanDetails}>
-                <Text style={styles.cropName}>{scan.cropName}</Text>
-                <Text style={styles.date}>{new Date(scan.date).toLocaleDateString()}</Text>
-                <Text style={styles.details}>{scan.details || scan.result || 'No additional details.'}</Text>
+        {scans.length === 0 ? (
+            <NoDataFound
+              title="No scanned crops found"
+              subtitle="Scan a crop to keep your history updated."
+              icon="scan-outline"
+            />
+          ) : (
+            scans.map((scan) => (
+              <View key={scan._id || scan.id} style={styles.scanCard}>
+                <Image source={{ uri: scan.image || 'https://via.placeholder.com/150' }} style={styles.scanImage} />
+                <View style={styles.scanDetails}>
+                  <Text style={styles.cropName}>{scan.cropName}</Text>
+                  <Text style={styles.date}>{new Date(scan.date).toLocaleDateString()}</Text>
+                  <Text style={styles.details}>{scan.details || scan.result || 'No additional details.'}</Text>
+                </View>
+                <TouchableOpacity
+                  style={styles.showButton}
+                  onPress={() => console.log('Show pressed for', scan._id || scan.id)}
+                >
+                  <Text style={styles.showButtonText}>Show</Text>
+                </TouchableOpacity>
               </View>
-              <TouchableOpacity
-                style={styles.showButton}
-                onPress={() => console.log('Show pressed for', scan._id || scan.id)}
-              >
-                <Text style={styles.showButtonText}>Show</Text>
-              </TouchableOpacity>
-            </View>
-          ))
-        )}
+            ))
+          )}
       </ScrollView>
     </SafeAreaView>
   );

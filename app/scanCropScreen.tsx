@@ -1,4 +1,5 @@
 import BackCTA from '@/components/ui/BackCTA';
+import Loader from '@/components/ui/Loader';
 import React, { useState } from 'react';
 import {
   View,
@@ -6,7 +7,6 @@ import {
   TouchableOpacity,
   Image,
   StyleSheet,
-  ActivityIndicator,
   ScrollView,
 } from 'react-native';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
@@ -91,14 +91,12 @@ export default function ScanCropScreen() {
         <View style={styles.previewSection}>
           <Image source={{ uri: image }} style={styles.image} />
 
+          <Loader visible={loading} text="Analysing your crop..." />
+
           {!report && !loading && (
             <TouchableOpacity style={styles.analyseBtn} onPress={analyseCrop}>
               <Text style={styles.btnText}>Analyse Crop</Text>
             </TouchableOpacity>
-          )}
-
-          {loading && (
-            <ActivityIndicator size="large" color={COLORS.primary} />
           )}
         </View>
       )}

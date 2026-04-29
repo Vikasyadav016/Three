@@ -6,13 +6,14 @@ import {
   SafeAreaView,
   ScrollView,
   TouchableOpacity,
-  ActivityIndicator,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
 import BackCTA from '@/components/ui/BackCTA';
 import DetailModal from '@/components/ui/DetailModal';
+import Loader from '@/components/ui/Loader';
+import NoDataFound from '@/components/ui/NoDataFound';
 import { apiGetCrops } from '@/services/api';
 import { useToast } from '@/components/ui/ToastProvider';
 
@@ -106,6 +107,15 @@ const AllCropsScreen = () => {
     }
   };
 
+  if (loading) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <BackCTA label="← Back" title='All Crops' route="/(tabs)/home" />
+        <Loader visible={true} text="Loading crops..." />
+      </SafeAreaView>
+    );
+  }
+
   return (
     <SafeAreaView style={styles.container}>
       {/* Header with Back Button */}
@@ -115,14 +125,15 @@ const AllCropsScreen = () => {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {loading ? (
-          <View style={styles.loadingContainer}>
-            <ActivityIndicator size="large" color={Colors.primary} />
-            <Text style={styles.loadingText}>Loading crops...</Text>
-          </View>
-        ) : (
-          <>
-            <View style={styles.statsBar}>
+        {crops.length === 0 ? (
+            <NoDataFound
+              title="No crops found"
+              subtitle="Add your first crop to start tracking your fields."
+              icon="leaf-outline"
+            />
+          ) : (
+            <>
+              <View style={styles.statsBar}>
           <View style={styles.statItem}>
             <Text style={styles.statNumber}>{crops.length}</Text>
             <Text style={styles.statLabel}>Total Crops</Text>

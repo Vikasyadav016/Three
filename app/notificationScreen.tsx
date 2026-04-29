@@ -6,9 +6,10 @@ import {
   StyleSheet,
   SafeAreaView,
   Modal,
-  ActivityIndicator,
 } from 'react-native';
 import { FlatList, Swipeable, ScrollView } from 'react-native-gesture-handler';
+import Loader from '@/components/ui/Loader';
+import NoDataFound from '@/components/ui/NoDataFound';
 import AnimatedReanimated, { FadeInDown } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import BackCTA from '@/components/ui/BackCTA';
@@ -334,6 +335,7 @@ export default function NotificationScreen() {
       </View>
 
       {/* LIST */}
+      <Loader visible={loading} text="Loading notifications..." />
       <FlatList
         ref={flatListRef}
         data={filteredData}
@@ -346,10 +348,11 @@ export default function NotificationScreen() {
           paddingBottom: 80,
         }}
         ListEmptyComponent={
-          <View style={styles.emptyContainer}>
-            <Ionicons name="notifications-off-outline" size={40} color="#9CA3AF" />
-            <Text style={styles.emptyText}>No notifications found</Text>
-          </View>
+          <NoDataFound
+            title="No notifications found"
+            subtitle="Your alerts will appear here once available."
+            icon="notifications-off-outline"
+          />
         }
         renderItem={({ item, index }) => (
           <AnimatedReanimated.View entering={FadeInDown.delay(index * 60)}>

@@ -1,4 +1,5 @@
 import BackCTA from '@/components/ui/BackCTA';
+import Loader from '@/components/ui/Loader';
 import React, { useState } from 'react';
 import {
   View,
@@ -6,7 +7,6 @@ import {
   TouchableOpacity,
   Image,
   StyleSheet,
-  ActivityIndicator,
   ScrollView,
   Dimensions,
   Alert,
@@ -313,12 +313,7 @@ export default function ScanCrop() {
               Image ready for analysis. Click the button below to proceed.
             </Text>
 
-            {loading && (
-              <View style={styles.loadingContainer}>
-                <ActivityIndicator size="large" color={COLORS.primary} />
-                <Text style={styles.loadingText}>Analysing your crop...</Text>
-              </View>
-            )}
+            <Loader visible={loading} text="Analysing your crop..." />
           </View>
         </ScrollView>
 
