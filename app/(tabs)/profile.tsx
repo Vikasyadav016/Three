@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -26,8 +26,7 @@ const ProfileScreen = () => {
   const { logout, user } = useAuth();
   const [notifications, setNotifications] = useState(true);
   const [languageModalVisible, setLanguageModalVisible] = useState(false);
-  const [farmerData, setFarmerData] = useState<any>(user ||
-  {
+  const [farmerData, setFarmerData] = useState<any>(user ?? {
     name: 'Rajesh Kumar',
     phone: '9876543210',
     village: 'Haryana',
@@ -35,6 +34,12 @@ const ProfileScreen = () => {
     crops: ['🌾 Wheat', '🌽 Maize', '🧵 Cotton'],
     experience: '12 Years',
   });
+
+  useEffect(() => {
+    if (user) {
+      setFarmerData(user);
+    }
+  }, [user]);
 
   const farmerDetails = t('profile.farmerDetails')
     .replace('{village}', farmerData.village)

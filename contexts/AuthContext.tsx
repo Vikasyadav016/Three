@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { apiLogin, apiSignup, apiLogout, apiUpdateUser } from '@/services/api';
+import { apiGetUserProfile, apiLogin, apiSignup, apiLogout, apiUpdateUser } from '@/services/api';
 import { storage } from '@/services/storage';
 import { useRouter } from 'expo-router';
 import { useToast } from '@/components/ui/ToastProvider';
@@ -67,10 +67,16 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const token = await storage.getItem('authToken');
 
       if (token) {
-        const userData = await storage.getItem('userData');
-
-        if (userData) {
-          setUser(JSON.parse(userData));
+        try {
+          const { user: refreshedUser } = await apiGetUserProfile();
+          if (refreshedUser) {
+            setUser(refreshedUser);
+            await storage.setItem('userData', JSON.stringify(refreshedUser));
+          }
+        } catch (error) {
+          await storage.removeItem('authToken');
+          await storage.removeItem('userData');
+          setUser(null);
         }
       }
     } catch (error) {

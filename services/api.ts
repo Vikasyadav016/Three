@@ -1,6 +1,11 @@
+import { Platform } from 'react-native';
 import { storage } from './storage';
 
+// const BASE_URL = Platform.OS === 'android'
+//   ? 'http://10.0.2.2:4000'
+//   : 'http://localhost:4000';
 const BASE_URL = "https://humble-pancake-p6g999wxgqg2jrp-4000.app.github.dev";
+
 
 const DEBUG = true;
 
@@ -142,5 +147,9 @@ export async function apiLogout() {
 // ---------------- UPDATE USER ----------------
 export async function apiUpdateUser(userData: any) {
   return apiPut('/auth/farmer/profile', userData);
+}
+
+export async function apiGetUserProfile() {
+  return apiGet('/auth/farmer/profile');
 }
 

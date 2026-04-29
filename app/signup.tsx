@@ -173,7 +173,6 @@ const SignupScreen = () => {
       crops: selectedCrops,
     };
     console.log('Signup data:', finalData, 'Image URI:', imageUri);
-    debugger; // Enable debugger
     try {
       console.log('Calling signup API...');
       await signup(finalData, imageUri || undefined);

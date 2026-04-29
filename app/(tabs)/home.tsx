@@ -19,18 +19,44 @@ const HomeScreen = () => {
   const router = useRouter();
   const { t } = useLocalization();
   const { user, logout } = useAuth();
-  const [farmerName, setFarmerName] = useState(user?.name);
+  const [farmerName, setFarmerName] = useState(user?.name || 'Farmer');
   const [weather, setWeather] = useState({
     temperature: 28,
     condition: 'Sunny',
     humidity: 65,
     windSpeed: 12,
   });
-  const [crops, setCrops] = useState([
-    { id: 1, name: '🌾 Wheat', status: 'Healthy', daysToHarvest: 25 },
-    { id: 2, name: '🌽 Maize', status: 'Needs Water', daysToHarvest: 35 },
-    { id: 3, name: '🧵 Cotton', status: 'Pest Alert', daysToHarvest: 45 },
-  ]);
+  const [crops, setCrops] = useState(() => {
+    if (user?.crops?.length) {
+      return user.crops.map((crop: string, index: number) => ({
+        id: `crop-${index}`,
+        name: crop,
+        status: 'Healthy',
+        daysToHarvest: 20 + index * 10,
+      }));
+    }
+
+    return [
+      { id: 1, name: '🌾 Wheat', status: 'Healthy', daysToHarvest: 25 },
+      { id: 2, name: '🌽 Maize', status: 'Needs Water', daysToHarvest: 35 },
+      { id: 3, name: '🧵 Cotton', status: 'Pest Alert', daysToHarvest: 45 },
+    ];
+  });
+
+  useEffect(() => {
+    if (user?.name) {
+      setFarmerName(user.name);
+    }
+
+    if (user?.crops?.length) {
+      setCrops(user.crops.map((crop: string, index: number) => ({
+        id: `crop-${index}`,
+        name: crop,
+        status: 'Healthy',
+        daysToHarvest: 20 + index * 10,
+      })));
+    }
+  }, [user]);
 
   const quickActions = [
     { id: 1, icon: 'camera', label: 'Scan Crop', color: Colors.primary, route: '/ScanCrop' },
