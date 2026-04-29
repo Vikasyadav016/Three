@@ -153,3 +153,39 @@ export async function apiGetUserProfile() {
   return apiGet('/auth/farmer/profile');
 }
 
+export async function apiGetNotifications() {
+  return apiGet('/notifications');
+}
+
+export async function apiUpdateNotification(id: string, data: any) {
+  return apiPut(`/notifications/${id}`, data);
+}
+
+export async function apiDeleteNotification(id: string) {
+  return apiDelete(`/notifications/${id}`);
+}
+
+export async function apiGetCrops() {
+  return apiGet('/crops');
+}
+
+export async function apiCreateCrop(cropData: any) {
+  return apiPost('/crops', cropData);
+}
+
+export async function apiGetScans() {
+  return apiGet('/scans');
+}
+
+export async function apiCreateScan(scanData: any) {
+  return apiPost('/scans', scanData);
+}
+
+export async function apiGetSupportOverview() {
+  return apiGet('/support');
+}
+
+export async function apiSubmitSupportRequest(data: any) {
+  return apiPost('/support/request', data);
+}
+

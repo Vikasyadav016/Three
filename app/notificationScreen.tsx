@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -6,12 +6,15 @@ import {
   StyleSheet,
   SafeAreaView,
   Modal,
+  ActivityIndicator,
 } from 'react-native';
 import { FlatList, Swipeable, ScrollView } from 'react-native-gesture-handler';
 import AnimatedReanimated, { FadeInDown } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import BackCTA from '@/components/ui/BackCTA';
 import { Colors } from '@/constants/colors';
+import { apiDeleteNotification, apiGetNotifications, apiUpdateNotification } from '@/services/api';
+import { useToast } from '@/components/ui/ToastProvider';
 
 type TabType = 'all' | 'read' | 'unread' | 'deleted' | 'flagged';
 
@@ -180,38 +183,72 @@ const initialData: Notification[] = [
 ];
 
 export default function NotificationScreen() {
-  const [data, setData] = useState<Notification[]>(initialData);
+  const { showToast } = useToast();
+  const [data, setData] = useState<Notification[]>([]);
   const [tab, setTab] = useState<TabType>('all');
   const [modalVisible, setModalVisible] = useState(false);
   const [selected, setSelected] = useState<Notification | null>(null);
   const [showTopBtn, setShowTopBtn] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const flatListRef = useRef<FlatList>(null);
 
+  useEffect(() => {
+    const loadNotifications = async () => {
+      try {
+        setLoading(true);
+        const { notifications } = await apiGetNotifications();
+        setData(notifications || []);
+      } catch (error: any) {
+        showToast(error.message || 'Unable to load notifications.', 'error');
+        setData(initialData);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadNotifications();
+  }, []);
+
   const notificationCount = data.filter(i => i.status === 'unread').length;
 
-  const markAllRead = () => {
-    setData(prev =>
-      prev.map(item =>
-        item.status === 'unread' ? { ...item, status: 'read' } : item
-      )
-    );
+  const markAllRead = async () => {
+    const unreadNotifications = data.filter((item) => item.status === 'unread');
+    try {
+      await Promise.all(
+        unreadNotifications.map((item) =>
+          apiUpdateNotification(item.id, { status: 'read' })
+        )
+      );
+      setData((prev) => prev.map((item) => ({ ...item, status: 'read' })));
+    } catch (error: any) {
+      showToast(error.message || 'Unable to mark all as read.', 'error');
+    }
   };
 
-  const toggleFlag = (id: string) => {
-    setData(prev =>
-      prev.map(item =>
-        item.id === id ? { ...item, flagged: !item.flagged } : item
-      )
-    );
+  const toggleFlag = async (id: string) => {
+    const item = data.find((notification) => notification.id === id);
+    if (!item) return;
+
+    try {
+      const updated = await apiUpdateNotification(id, { flagged: !item.flagged });
+      setData((prev) => prev.map((notif) =>
+        notif.id === id ? { ...notif, flagged: updated.notification.flagged } : notif
+      ));
+    } catch (error: any) {
+      showToast(error.message || 'Unable to update flag.', 'error');
+    }
   };
 
-  const handleDelete = (id: string) => {
-    setData(prev =>
-      prev.map(item =>
+  const handleDelete = async (id: string) => {
+    try {
+      await apiDeleteNotification(id);
+      setData((prev) => prev.map((item) =>
         item.id === id ? { ...item, status: 'deleted' } : item
-      )
-    );
+      ));
+    } catch (error: any) {
+      showToast(error.message || 'Unable to delete notification.', 'error');
+    }
   };
 
   const filteredData = data.filter(item => {

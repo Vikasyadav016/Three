@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -6,25 +6,43 @@ import {
   SafeAreaView,
   ScrollView,
   TouchableOpacity,
+  ActivityIndicator,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
 import BackCTA from '@/components/ui/BackCTA';
 import DetailModal from '@/components/ui/DetailModal';
+import { apiGetCrops } from '@/services/api';
+import { useToast } from '@/components/ui/ToastProvider';
 
 const AllCropsScreen = () => {
   const router = useRouter();
-  const [crops, setCrops] = useState([
-    { id: 1, name: '🌾 Wheat', status: 'Healthy', daysToHarvest: 25, area: '5 acres', lastWatered: '2 days ago' },
-    { id: 2, name: '🌽 Maize', status: 'Needs Water', daysToHarvest: 35, area: '4 acres', lastWatered: '5 days ago' },
-    { id: 3, name: '🧵 Cotton', status: 'Pest Alert', daysToHarvest: 45, area: '3 acres', lastWatered: '1 day ago' },
-    { id: 4, name: '🌾 Rice', status: 'Healthy', daysToHarvest: 20, area: '2 acres', lastWatered: '3 days ago' },
-    { id: 5, name: '🍬 Sugarcane', status: 'Healthy', daysToHarvest: 60, area: '3 acres', lastWatered: '4 days ago' },
-    { id: 6, name: '🌼 Mustard', status: 'Needs Fertilizer', daysToHarvest: 15, area: '1.5 acres', lastWatered: '6 days ago' },
-  ]);
+  const { showToast } = useToast();
+  const [crops, setCrops] = useState<any[]>([]);
   const [selectedCrop, setSelectedCrop] = useState<any | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadCrops = async () => {
+      try {
+        setLoading(true);
+        const { crops: backendCrops } = await apiGetCrops();
+        setCrops(
+          backendCrops.map((crop: any) => ({
+            ...crop,
+            name: crop.name,
+          }))
+        );
+      } catch (error: any) {
+        showToast(error.message || 'Failed to load crops.', 'error');
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadCrops();
+  }, []);
 
   const openCropModal = (crop: any) => {
     setSelectedCrop(crop);
@@ -91,13 +109,20 @@ const AllCropsScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
       {/* Header with Back Button */}
-        <BackCTA label="← Back" title='All Crops' route="/(tabs)/home" />
+      <BackCTA label="← Back" title='All Crops' route="/(tabs)/home" />
       {/* Crops List */}
       <ScrollView 
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.statsBar}>
+        {loading ? (
+          <View style={styles.loadingContainer}>
+            <ActivityIndicator size="large" color={Colors.primary} />
+            <Text style={styles.loadingText}>Loading crops...</Text>
+          </View>
+        ) : (
+          <>
+            <View style={styles.statsBar}>
           <View style={styles.statItem}>
             <Text style={styles.statNumber}>{crops.length}</Text>
             <Text style={styles.statLabel}>Total Crops</Text>
@@ -166,6 +191,8 @@ const AllCropsScreen = () => {
         ) : null}
 
         <View style={styles.footerSpace} />
+          </>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
@@ -181,6 +208,17 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: 16,
     paddingVertical: 16,
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 40,
+  },
+  loadingText: {
+    marginTop: 12,
+    color: '#666',
+    fontSize: 14,
   },
   statsBar: {
     flexDirection: 'row',

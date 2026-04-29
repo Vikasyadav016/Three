@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,7 +7,8 @@ import {
   TouchableOpacity,
   StyleSheet,
   Linking,
-
+  Alert,
+  TextInput,
   Dimensions,
   Modal,
 } from 'react-native';
@@ -17,6 +18,8 @@ import { useAlertModal } from '@/components/ui/AlertModalProvider';
 import { Colors } from '@/constants/colors';
 import { useLocalization } from '@/localization/LocalizationProvider';
 import BackCTA from '@/components/ui/BackCTA';
+import { apiGetSupportOverview, apiSubmitSupportRequest } from '@/services/api';
+import { useToast } from '@/components/ui/ToastProvider';
 
 const { width } = Dimensions.get('window');
 
@@ -24,8 +27,53 @@ const HelpAndSupportScreen = () => {
   const router = useRouter();
   const { t } = useLocalization();
   const { showAlert } = useAlertModal();
+  const { showToast } = useToast();
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
-  const [contactModalVisible, setContactModalVisible] = useState(false);
+  const [supportModalVisible, setSupportModalVisible] = useState(false);
+  const [supportSubject, setSupportSubject] = useState('');
+  const [supportMessage, setSupportMessage] = useState('');
+  const [supportLoading, setSupportLoading] = useState(false);
+  const [supportOverview, setSupportOverview] = useState<any | null>(null);
+
+  const handleSupportRequestSubmit = async () => {
+    if (!supportSubject.trim() || !supportMessage.trim()) {
+      showToast('Please enter a subject and message.', 'error');
+      return;
+    }
+
+    try {
+      setSupportLoading(true);
+      await apiSubmitSupportRequest({
+        subject: supportSubject.trim(),
+        message: supportMessage.trim(),
+      });
+      showToast('Support request submitted. Our team will respond soon.', 'success');
+      setSupportSubject('');
+      setSupportMessage('');
+      setSupportModalVisible(false);
+    } catch (error: any) {
+      console.warn('Support request submit failed', error);
+      showAlert(
+        'Unable to submit request',
+        error?.message || 'Please try again later.',
+        'error'
+      );
+    } finally {
+      setSupportLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const loadSupportOverview = async () => {
+      try {
+        const { support } = await apiGetSupportOverview();
+        setSupportOverview(support);
+      } catch (error: any) {
+        console.warn('Support overview load failed', error);
+      }
+    };
+    loadSupportOverview();
+  }, []);
 
   const faqItems = [
     {
@@ -129,13 +177,22 @@ const HelpAndSupportScreen = () => {
       id: 4,
       title: t('helpAndSupport.resources.expertAdvice'),
       description: t('helpAndSupport.resources.expertAdviceDesc'),
-      icon: 'person-circle',
-      color: Colors.sky,
+      icon: 'chatbubbles',
+      color: Colors.primary,
       action: () => {
-        Alert.alert(t('helpAndSupport.resources.expertAdvice'), 'Book expert consultation');
+        showAlert(t('helpAndSupport.resources.expertAdvice'), 'Expert advice is coming soon', 'info');
       },
     },
   ];
+
+  const displayedResources = supportOverview?.resources?.map((resource: any, index: number) => ({
+    id: resource.id ?? index,
+    title: resource.title,
+    description: resource.description,
+    icon: resource.icon || 'book',
+    color: resource.color || Colors.primary,
+    action: () => showAlert(resource.title, resource.description, 'info'),
+  })) ?? resources;
 
   const troubleshooting = [
     {
@@ -282,11 +339,20 @@ const HelpAndSupportScreen = () => {
           </TouchableOpacity>
         ))}
 
+        <TouchableOpacity
+          style={styles.supportButton}
+          onPress={() => setSupportModalVisible(true)}
+          activeOpacity={0.8}
+        >
+          <Ionicons name="help-circle" size={20} color="#fff" style={{ marginRight: 10 }} />
+          <Text style={styles.supportButtonText}>Submit Support Request</Text>
+        </TouchableOpacity>
+
         {/* Resources Section */}
         <Text style={styles.sectionTitle}>
           {t('helpAndSupport.resources.title')} 📚
         </Text>
-        {resources.map((resource) => (
+        {displayedResources.map((resource: any) => (
           <TouchableOpacity
             key={resource.id}
             style={styles.resourceCard}
@@ -337,6 +403,54 @@ const HelpAndSupportScreen = () => {
             </View>
           ))}
         </View>
+
+        <Modal
+          visible={supportModalVisible}
+          transparent
+          animationType="slide"
+          onRequestClose={() => setSupportModalVisible(false)}
+        >
+          <View style={styles.modalOverlay}>
+            <View style={styles.modalContainer}>
+              <Text style={styles.modalTitle}>Submit Support Request</Text>
+              <TextInput
+                style={styles.modalInput}
+                placeholder="Subject"
+                value={supportSubject}
+                onChangeText={setSupportSubject}
+                placeholderTextColor="#999"
+              />
+              <TextInput
+                style={[styles.modalInput, styles.modalTextarea]}
+                placeholder="Describe your issue or question"
+                value={supportMessage}
+                onChangeText={setSupportMessage}
+                placeholderTextColor="#999"
+                multiline
+                numberOfLines={4}
+              />
+              <View style={styles.modalActions}>
+                <TouchableOpacity
+                  style={[styles.modalButton, styles.modalCancelButton]}
+                  onPress={() => setSupportModalVisible(false)}
+                  activeOpacity={0.8}
+                >
+                  <Text style={[styles.modalButtonText, styles.modalCancelButtonText]}>Cancel</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[styles.modalButton, styles.modalSubmitButton]}
+                  onPress={handleSupportRequestSubmit}
+                  activeOpacity={0.8}
+                  disabled={supportLoading}
+                >
+                  <Text style={styles.modalButtonText}>
+                    {supportLoading ? 'Sending...' : 'Send Request'}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </Modal>
 
         {/* FAQ Section */}
         <Text style={styles.sectionTitle}>
@@ -729,6 +843,89 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontWeight: '700',
     fontSize: 14,
+  },
+
+  supportButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Colors.primary,
+    paddingVertical: 14,
+    paddingHorizontal: 18,
+    borderRadius: 14,
+    marginBottom: 16,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOpacity: 0.12,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+  },
+  supportButtonText: {
+    color: '#fff',
+    fontWeight: '700',
+    fontSize: 14,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.45)',
+    justifyContent: 'center',
+    paddingHorizontal: 24,
+  },
+  modalContainer: {
+    backgroundColor: '#fff',
+    borderRadius: 20,
+    padding: 20,
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOpacity: 0.2,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: Colors.primary,
+    marginBottom: 16,
+  },
+  modalInput: {
+    backgroundColor: '#f5f7fb',
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    fontSize: 14,
+    color: '#333',
+    marginBottom: 12,
+  },
+  modalTextarea: {
+    minHeight: 110,
+    textAlignVertical: 'top',
+  },
+  modalActions: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 8,
+  },
+  modalButton: {
+    flex: 1,
+    paddingVertical: 12,
+    borderRadius: 14,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginHorizontal: 4,
+  },
+  modalCancelButton: {
+    backgroundColor: '#e5e7eb',
+  },
+  modalSubmitButton: {
+    backgroundColor: Colors.primary,
+  },
+  modalButtonText: {
+    color: '#fff',
+    fontWeight: '700',
+    fontSize: 14,
+  },
+  modalCancelButtonText: {
+    color: Colors.primary,
   },
 
   footerSpace: {

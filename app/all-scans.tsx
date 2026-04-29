@@ -1,57 +1,63 @@
-import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, Image, TouchableOpacity } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, Text, StyleSheet, SafeAreaView, ScrollView, Image, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
 import BackCTA from '@/components/ui/BackCTA';
 import { Colors } from '@/constants/colors';
+import { apiGetScans } from '@/services/api';
+import { useToast } from '@/components/ui/ToastProvider';
 
 const AllScansScreen = () => {
   const router = useRouter();
+  const { showToast } = useToast();
+  const [scans, setScans] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  // Mock data for scans - replace with actual data from API or storage
-  const scans = [
-    {
-      id: 1,
-      imageUri: 'https://via.placeholder.com/150', // Replace with actual scanned image URI
-      cropName: 'Wheat',
-      date: '2023-10-01',
-      details: 'Healthy crop detected. No issues found.',
-    },
-    {
-      id: 2,
-      imageUri: 'https://via.placeholder.com/150',
-      cropName: 'Maize',
-      date: '2023-10-02',
-      details: 'Needs water. Irrigation recommended.',
-    },
-    {
-      id: 3,
-      imageUri: 'https://via.placeholder.com/150',
-      cropName: 'Cotton',
-      date: '2023-10-03',
-      details: 'Pest activity detected. Apply preventive measures.',
-    },
-  ];
+  useEffect(() => {
+    const loadScans = async () => {
+      try {
+        setLoading(true);
+        const { scans: backendScans } = await apiGetScans();
+        setScans(backendScans);
+      } catch (error: any) {
+        showToast(error.message || 'Failed to load scans.', 'error');
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadScans();
+  }, []);
 
   return (
     <SafeAreaView style={styles.container}>
       <BackCTA title="All Scanned Crops" onPress={() => router.back()} />
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        {scans.map((scan) => (
-          <View key={scan.id} style={styles.scanCard}>
-            <Image source={{ uri: scan.imageUri }} style={styles.scanImage} />
-            <View style={styles.scanDetails}>
-              <Text style={styles.cropName}>{scan.cropName}</Text>
-              <Text style={styles.date}>{scan.date}</Text>
-              <Text style={styles.details}>{scan.details}</Text>
-            </View>
-            <TouchableOpacity
-              style={styles.showButton}
-              onPress={() => console.log('Show pressed for', scan.id)}
-            >
-              <Text style={styles.showButtonText}>Show</Text>
-            </TouchableOpacity>
+        {loading ? (
+          <View style={styles.loadingContainer}>
+            <ActivityIndicator size="large" color={Colors.primary} />
+            <Text style={styles.loadingText}>Loading scans...</Text>
           </View>
-        ))}
+        ) : scans.length === 0 ? (
+          <View style={styles.loadingContainer}>
+            <Text style={styles.emptyText}>No scanned crops found.</Text>
+          </View>
+        ) : (
+          scans.map((scan) => (
+            <View key={scan._id || scan.id} style={styles.scanCard}>
+              <Image source={{ uri: scan.image || 'https://via.placeholder.com/150' }} style={styles.scanImage} />
+              <View style={styles.scanDetails}>
+                <Text style={styles.cropName}>{scan.cropName}</Text>
+                <Text style={styles.date}>{new Date(scan.date).toLocaleDateString()}</Text>
+                <Text style={styles.details}>{scan.details || scan.result || 'No additional details.'}</Text>
+              </View>
+              <TouchableOpacity
+                style={styles.showButton}
+                onPress={() => console.log('Show pressed for', scan._id || scan.id)}
+              >
+                <Text style={styles.showButtonText}>Show</Text>
+              </TouchableOpacity>
+            </View>
+          ))
+        )}
       </ScrollView>
     </SafeAreaView>
   );
@@ -66,6 +72,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 10,
     paddingBottom: 20,
+  },
+   loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 40,
+  },
+  loadingText: {
+    marginTop: 12,
+    color: '#666',
+    fontSize: 14,
   },
   scanCard: {
     backgroundColor: '#fff',
