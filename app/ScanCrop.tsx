@@ -12,9 +12,8 @@ import {
   Alert,
 } from 'react-native';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
-import * as FileSystem from 'expo-file-system';
-import * as Print from 'expo-print';
-import * as Sharing from 'expo-sharing';
+import { generateAndShareCropAnalysisPDF, CropAnalysisReport, ReportItem } from '@/components/CropAnalysisReportPDF';
+import { useLocalization } from '@/localization/LocalizationProvider';
 
 // ============ COLOR & THEME ============
 const COLORS = {
@@ -28,27 +27,6 @@ const COLORS = {
   danger: '#f44336',
   info: '#2196f3',
 };
-
-// ============ TYPES & INTERFACES ============
-interface ReportItem {
-  id: string;
-  label: string;
-  value: string;
-  status: 'good' | 'warning' | 'danger';
-  icon: string;
-  description?: string;
-  severity?: number; // 0-100 scale for visualization (optional)
-}
-
-interface CropAnalysisReport {
-  cropName: string;
-  overallHealth: 'Healthy' | 'Fair' | 'Poor';
-  timestamp: string;
-  farmerName?: string;
-  scanDate?: string;
-  scanTime?: string;
-  parameters: ReportItem[];
-}
 
 // ============ DUMMY DATA GENERATOR ============
 const generateDummyReport = (): CropAnalysisReport => {
@@ -154,167 +132,6 @@ const generateDummyReport = (): CropAnalysisReport => {
     ],
   };
 };
-const createReportHtml = (report: CropAnalysisReport, imageUri: string) => {
-  const statusStyles = {
-    good: '#4caf50',
-    warning: '#ff9800',
-    danger: '#f44336',
-  };
-
-  const summaryStats = {
-    good: report.parameters.filter((p) => p.status === 'good').length,
-    warning: report.parameters.filter((p) => p.status === 'warning').length,
-    danger: report.parameters.filter((p) => p.status === 'danger').length,
-  };
-
-  const goodItems = report.parameters.filter((item) => item.status === 'good');
-  const badItems = report.parameters.filter((item) => item.status !== 'good');
-
-  const goodHtml = goodItems.length
-    ? `<ul>${goodItems
-        .map(
-          (item) =>
-            `<li><strong>${item.label}:</strong> ${item.value}${item.description ? ` - ${item.description}` : ''}</li>`
-        )
-        .join('')}</ul>`
-    : '<p>No positive highlights available.</p>';
-
-  const badHtml = badItems.length
-    ? `<ul>${badItems
-        .map(
-          (item) =>
-            `<li><strong>${item.label}:</strong> ${item.value}${item.description ? ` - ${item.description}` : ''}</li>`
-        )
-        .join('')}</ul>`
-    : '<p>No issues detected.</p>';
-
-  const cardsHtml = report.parameters
-    .map((item) => `
-      <div class="small-card ${item.status}">
-        <div class="small-card-title">${item.icon} ${item.label}</div>
-        <div class="small-card-row"><span>Value:</span><span>${item.value}</span></div>
-        ${item.description ? `<div class="small-card-row"><span>Description:</span><span>${item.description}</span></div>` : ''}
-        <div class="small-card-row"><span>Severity:</span><span>${item.severity ?? 0}%</span></div>
-      </div>
-    `)
-    .join('');
-
-  const scanDate = report.scanDate || report.timestamp.split(',')[0] || report.timestamp;
-  const scanTime = report.scanTime || report.timestamp.split(',')[1]?.trim() || report.timestamp;
-
-  return `
-    <html>
-      <head>
-        <meta charset="utf-8" />
-        <title>Crop Analysis Report</title>
-        <style>
-          body { margin: 0; padding: 24px; font-family: Arial, Helvetica, sans-serif; color: #1b5e20; background: #ffffff; }
-          .header { text-align: center; margin-bottom: 24px; }
-          .title { font-size: 28px; margin: 0 0 8px; color: #2e7d32; }
-          .subtitle { font-size: 14px; margin: 0; color: #555; }
-          .section { margin-bottom: 22px; }
-          .section-title { display: block; margin-bottom: 12px; font-size: 18px; color: #2e7d32; padding-left: 10px; border-left: 5px solid #2e7d32; }
-          .two-column { display: flex; gap: 16px; flex-wrap: wrap; }
-          .column { flex: 1; min-width: 240px; background: #f7fff5; border-radius: 16px; padding: 18px; box-sizing: border-box; border: 1px solid #dfead9; }
-          .column-title { font-size: 16px; font-weight: 700; margin-bottom: 12px; color: #2e7d32; }
-          .info-row { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-          .info-item { flex: 1; min-width: 120px; background: #ffffff; border: 1px solid #d8e8d0; border-radius: 12px; padding: 12px 14px; }
-          .info-label { font-size: 11px; color: #777; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
-          .info-value { font-size: 14px; font-weight: 700; color: #1b5e20; }
-          .image-wrap { margin: 0; text-align: center; }
-          .image-wrap img { width: 100%; height: auto; border-radius: 14px; border: 1px solid #d8e8d0; }
-          ul { padding-left: 18px; margin: 0; }
-          li { margin-bottom: 8px; font-size: 13px; line-height: 1.5; color: #3c5d3c; }
-          .note-box { background: #ffffff; border: 1px solid #d8e8d0; border-radius: 14px; padding: 16px; min-height: 180px; }
-          .good-box { border-color: #4caf50; }
-          .bad-box { border-color: #f44336; }
-          .note-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
-          .small-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-          .small-card { background: #ffffff; border-radius: 14px; padding: 16px; border-left: 5px solid #2e7d32; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-          .small-card.good { border-color: #4caf50; }
-          .small-card.warning { border-color: #ff9800; }
-          .small-card.danger { border-color: #f44336; }
-          .small-card-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
-          .small-card-row { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: #4a4a4a; margin-bottom: 8px; }
-          .small-card-row span:first-child { font-weight: 600; color: #1b5e20; }
-          .footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid #dcdcdc; font-size: 12px; color: #666; text-align: center; line-height: 1.6; }
-          .status-pill { display: inline-block; padding: 8px 12px; border-radius: 999px; color: #ffffff; font-weight: 700; font-size: 13px; }
-          .status-Healthy { background: #4caf50; }
-          .status-Fair { background: #ff9800; }
-          .status-Poor { background: #f44336; }
-        </style>
-      </head>
-      <body>
-        <div class="header">
-          <h1 class="title">FISD Crop Analysis Report</h1>
-          <p class="subtitle">Generated on ${report.timestamp}</p>
-        </div>
-
-        <div class="section">
-          <div class="section">
-          <div class="section-title">Scan Overview</div>
-          <div class="two-column">
-            <div class="column">
-              <div class="column-title">Scanned Crop Image</div>
-              <div class="image-wrap">
-                ${imageUri ? `<img src="${imageUri}" alt="Crop image" />` : '<div style="padding: 32px; color: #777; background: #f3f7f2; border-radius: 12px;">No image provided</div>'}
-              </div>
-            </div>
-            <div class="column">
-              <div class="column-title">Scan Details</div>
-              <div class="info-row">
-                <div class="info-item">
-                  <div class="info-label">Farmer Name</div>
-                  <div class="info-value">${report.farmerName || 'Unknown Farmer'}</div>
-                </div>
-                <div class="info-item">
-                  <div class="info-label">Date Scanned</div>
-                  <div class="info-value">${scanDate}</div>
-                </div>
-              </div>
-              <div class="info-row" style="margin-top: 12px;">
-                <div class="info-item">
-                  <div class="info-label">Time Scanned</div>
-                  <div class="info-value">${scanTime}</div>
-                </div>
-                <div class="info-item">
-                  <div class="info-label">Crop Status</div>
-                  <div class="info-value"><span class="status-pill status-${report.overallHealth}">${report.overallHealth}</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="section">
-          <div class="section-title">Analysis Highlights</div>
-          <div class="two-column">
-            <div class="column note-box good-box">
-              <div class="note-title">Good Things</div>
-              ${goodHtml}
-            </div>
-            <div class="column note-box bad-box">
-              <div class="note-title">Bad Things (Highlights)</div>
-              ${badHtml}
-            </div>
-          </div>
-        </div>
-
-        <div class="section">
-          <div class="section-title">Detailed Parameter Cards</div>
-          <div class="small-card-grid">
-            ${cardsHtml}
-          </div>
-        </div>
-
-        <div class="footer">
-          <div>App: FISD</div>
-          <div>Need help? Contact support at support@fisd.app</div>
-        </div>
-      </body>
-    </html>
-  `;
-};
 // ============ REPORT CARD COMPONENT ============
 interface ReportCardProps {
   item: ReportItem;
@@ -383,6 +200,7 @@ export default function ScanCrop() {
   const [exporting, setExporting] = useState(false);
   const [report, setReport] = useState<CropAnalysisReport | null>(null);
   const [selectedOption, setSelectedOption] = useState<'gallery' | 'camera' | null>(null);
+  const { t } = useLocalization();
 
   // 📷 Open Camera
   const openCamera = () => {
@@ -418,31 +236,15 @@ export default function ScanCrop() {
     }, 2000);
   };
 
-  // � Download PDF report
+  // 📥 Download PDF report
   const downloadReport = async () => {
     if (!report) return;
     setExporting(true);
 
     try {
-      const html = createReportHtml(report, image ?? '');
-      const { uri } = await Print.printToFileAsync({ html, width: 612, height: 792 });
-      const targetFilename = 'report analysis.pdf';
-      const targetUri = FileSystem.Paths.join(FileSystem.Paths.document, targetFilename);
-
-      await FileSystem.deleteAsync(targetUri, { idempotent: true });
-      await FileSystem.copyAsync({ from: uri, to: targetUri });
-
-      if (await Sharing.isAvailableAsync()) {
-        await Sharing.shareAsync(targetUri, {
-          mimeType: 'application/pdf',
-          dialogTitle: 'Share FISD report',
-          UTI: 'com.adobe.pdf',
-        });
-      } else {
-        Alert.alert('Report saved', `PDF saved as ${targetFilename}`);
-      }
+      await generateAndShareCropAnalysisPDF(report, image ?? '', t);
     } catch (error) {
-      Alert.alert('Error', 'Could not generate the report PDF. Please try again.');
+      // Error handling is done inside the function
     } finally {
       setExporting(false);
     }
