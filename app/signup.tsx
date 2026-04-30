@@ -77,13 +77,34 @@ const SignupScreen = () => {
     setShowDropdown(!showDropdown);
   };
 
+  // const toggleCrop = (crop: any) => {
+  //   if (selectedCrops.includes(crop)) {
+  //     setSelectedCrops(selectedCrops.filter(c => c !== crop));
+  //   } else {
+  //     setSelectedCrops([...selectedCrops, crop]);
+  //   }
+  // };
+
   const toggleCrop = (crop: any) => {
-    if (selectedCrops.includes(crop)) {
-      setSelectedCrops(selectedCrops.filter(c => c !== crop));
-    } else {
-      setSelectedCrops([...selectedCrops, crop]);
-    }
-  };
+  let updatedCrops;
+
+  if (selectedCrops.includes(crop)) {
+    updatedCrops = selectedCrops.filter(c => c !== crop);
+  } else {
+    updatedCrops = [...selectedCrops, crop];
+  }
+
+  setSelectedCrops(updatedCrops);
+
+  // 👇 Close dropdown after selection
+  Animated.timing(dropdownAnim, {
+    toValue: 0,
+    duration: 250,
+    useNativeDriver: false,
+  }).start();
+
+  setShowDropdown(false);
+};
 
   const removeCrop = (crop: any) => {
     setSelectedCrops(selectedCrops.filter(c => c !== crop));
