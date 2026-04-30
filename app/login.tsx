@@ -6,10 +6,11 @@ import {
   TouchableOpacity,
   StyleSheet,
   SafeAreaView,
-  Switch
+  Switch,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import Loader from '@/components/ui/Loader';
+import BackCTA from '@/components/ui/BackCTA';
 import { useToast } from '@/components/ui/ToastProvider';
 import { useLocalization } from '@/localization/LocalizationProvider';
 import { useAuth } from '@/contexts/AuthContext';
@@ -41,7 +42,6 @@ const LoginScreen = () => {
 
   const handleLogin = async () => {
     console.log('Login attempt:', { phone, password: isOtpLogin ? 'OTP' : password, isOtpLogin });
-    debugger; // Enable debugger
     try {
       if (isOtpLogin) {
         await loginWithOtp(phone, otp);
@@ -59,28 +59,12 @@ const LoginScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
+      <BackCTA route="/" title={t('auth.login')} />
 
-      {/* Main Content */}
       <View style={styles.centerWrapper}>
-
-        {/* Header with Back Button */}
-        <View style={styles.titleCard}>
-          <View style={styles.header}>
-            <TouchableOpacity onPress={() => router.navigate('/')}>
-              <Text style={styles.backButton}>← {t('auth.login')}</Text>
-            </TouchableOpacity>
-
-            {/* <Text style={styles.headerTitle}>Login</Text> */}
-
-            <View style={{ width: 30 }} />
-          </View>
-        </View>
         <View style={styles.card}>
-
-          <Text style={styles.title}>🌾 {t('auth.farmerLogin')}</Text>
-          <Text style={styles.subtitle}>{t('auth.loginContinue')}</Text>
-
-          {/* Switch */}
+          <Text style={styles.pageTitle}>🌾 {t('auth.farmerLogin')}</Text>
+          <Text style={styles.pageSubtitle}>{t('auth.loginContinue')}</Text>
           <View style={styles.switchContainer}>
             <Text style={!isOtpLogin ? styles.activeLabel : styles.label}>
               {t('auth.password')}
@@ -187,26 +171,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#f5fff5',
   },
 
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    paddingTop: 10,
-  },
-
-  backButton: {
-    fontSize: 24,
-    color: '#2e7d32',
-    fontWeight: 'bold',
-  },
-
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#2e7d32',
-  },
-
   centerWrapper: {
     flex: 1,
     justifyContent: 'center',
@@ -216,44 +180,31 @@ const styles = StyleSheet.create({
 
   card: {
     width: '100%',
-    maxWidth: 400,
+    maxWidth: 440,
     backgroundColor: '#fff',
-    borderRadius: 20,
-    padding: 20,
+    borderRadius: 24,
+    padding: 24,
     shadowColor: '#000',
     shadowOpacity: 0.1,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 5 },
-    elevation: 6,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 8,
   },
 
-  titleCard: {
-    width: '100%',
-    maxWidth: 400,
-    backgroundColor: '#fff',
-    borderRadius: 20,
-    padding: 10,
-    marginBottom: 100,
-    marginTop: -50,
-    shadowColor: '#000',
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 5 },
-    elevation: 6,
-  },
-
-  title: {
-    fontSize: 26,
-    fontWeight: 'bold',
-    color: '#2e7d32',
+  pageTitle: {
+    fontSize: 28,
+    fontWeight: '800',
+    color: '#1F7A3A',
     textAlign: 'center',
+    marginBottom: 10,
   },
 
-  subtitle: {
+  pageSubtitle: {
     textAlign: 'center',
-    marginBottom: 20,
-    color: '#555',
+    marginBottom: 22,
+    color: '#4B5563',
     fontSize: 16,
+    lineHeight: 24,
   },
 
   switchContainer: {
