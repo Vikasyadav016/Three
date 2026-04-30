@@ -478,6 +478,12 @@ const carouselData = [
     desc: "Sell crops at best mandi rates",
     image: "https://cdn-icons-png.flaticon.com/512/2331/2331970.png",
   },
+  {
+    id: "4",
+    title: "How its work",
+    desc: "Sell crops at best mandi rates",
+    image: "https://cdn-icons-png.flaticon.com/512/2331/2331970.png",
+  },
 ];
 
 export default function Landing() {
@@ -613,7 +619,7 @@ export default function Landing() {
       <View style={styles.header}>
         <Text style={styles.title}>Welcome to FISD</Text>
         <Text style={styles.subtitle}>
-          Experience smart farming assistant powered by AI 🌱
+          Experience smart farming assistant powered by AI
         </Text>
       </View>
 
@@ -677,6 +683,7 @@ const styles = StyleSheet.create({
   header: {
     paddingTop: 60,
     paddingHorizontal: 20,
+    marginBottom: 20,
   },
 
   title: {
