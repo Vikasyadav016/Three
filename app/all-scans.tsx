@@ -55,11 +55,14 @@ const AllScansScreen = () => {
                 <View style={styles.scanDetails}>
                   <Text style={styles.cropName}>{scan.cropName}</Text>
                   <Text style={styles.date}>{new Date(scan.date).toLocaleDateString()}</Text>
-                  <Text style={styles.details}>{scan.details || scan.result || 'No additional details.'}</Text>
+                  <Text style={styles.status}>
+                    {scan.analysisReport?.overallHealth || scan.status || 'Completed'}
+                  </Text>
+                  <Text style={styles.details}>{scan.details || scan.result || scan.analysisReport?.parameters?.map((p:any) => `${p.label}: ${p.value}`).join(', ') || 'No additional details.'}</Text>
                 </View>
                 <TouchableOpacity
                   style={styles.showButton}
-                  onPress={() => console.log('Show pressed for', scan._id || scan.id)}
+                  onPress={() => router.push({ pathname: '/scan-detail', params: { id: scan._id || scan.id } })}
                 >
                   <Text style={styles.showButtonText}>Show</Text>
                 </TouchableOpacity>
@@ -119,6 +122,12 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: Colors.primary,
     marginBottom: 4,
+  },
+  status: {
+    fontSize: 12,
+    color: Colors.accent,
+    marginBottom: 4,
+    fontWeight: '600',
   },
   date: {
     fontSize: 12,

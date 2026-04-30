@@ -177,6 +177,14 @@ export async function apiGetScans() {
   return apiGet('/scans');
 }
 
+export async function apiGetScanById(id: string) {
+  return apiGet(`/scans/${id}`);
+}
+
+export async function apiAnalyzeCrop(scanData: any) {
+  return apiPost('/scans/analyze', scanData);
+}
+
 export async function apiCreateScan(scanData: any) {
   return apiPost('/scans', scanData);
 }

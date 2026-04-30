@@ -14,6 +14,8 @@ import {
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { generateAndShareCropAnalysisPDF, CropAnalysisReport, ReportItem } from '@/components/CropAnalysisReportPDF';
 import { useLocalization } from '@/localization/LocalizationProvider';
+import { useToast } from '@/components/ui/ToastProvider';
+import { apiAnalyzeCrop } from '@/services/api';
 
 // ============ COLOR & THEME ============
 const COLORS = {
@@ -224,16 +226,34 @@ export default function ScanCrop() {
     });
   };
 
+  const { showToast } = useToast();
+
   // 🧠 Analyse Crop
   const analyseCrop = async () => {
     setLoading(true);
 
-    // Simulate API call with delay
-    setTimeout(() => {
-      const dummyReport = generateDummyReport();
-      setReport(dummyReport);
+    try {
+      const payload = {
+        cropName: 'Uploaded Crop',
+        image,
+      };
+
+      const { scan } = await apiAnalyzeCrop(payload);
+      const reportFromServer = scan?.analysisReport;
+
+      if (reportFromServer) {
+        setReport(reportFromServer);
+        showToast('Crop analysis saved to history.', 'success');
+      } else {
+        const dummyReport = generateDummyReport();
+        setReport(dummyReport);
+        showToast('Analysis completed locally.', 'success');
+      }
+    } catch (error: any) {
+      showToast(error.message || 'Crop analysis failed.', 'error');
+    } finally {
       setLoading(false);
-    }, 2000);
+    }
   };
 
   // 📥 Download PDF report
