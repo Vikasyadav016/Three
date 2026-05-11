@@ -14,6 +14,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
 import { useLocalization } from '@/localization/LocalizationProvider';
 import { useAuth } from '@/contexts/AuthContext';
+import { getWeather } from '@/hooks/useWeather';
 
 const HomeScreen = () => {
   const router = useRouter();
@@ -26,6 +27,8 @@ const HomeScreen = () => {
     humidity: 65,
     windSpeed: 12,
   });
+  const [weatherLoading, setWeatherLoading] = useState(true);
+  const [weatherError, setWeatherError] = useState<string | null>(null);
   const [crops, setCrops] = useState(() => {
     if (user?.crops?.length) {
       return user.crops.map((crop: string, index: number) => ({
@@ -57,6 +60,30 @@ const HomeScreen = () => {
       })));
     }
   }, [user]);
+
+  useEffect(() => {
+    const loadWeather = async () => {
+      setWeatherLoading(true);
+      setWeatherError(null);
+
+      try {
+        const data:any = await getWeather();
+        setWeather({
+          temperature: data.temperature,
+          condition: data.condition,
+          humidity: data.humidity,
+          windSpeed: data.windSpeed,
+        });
+      } catch (error) {
+        console.error('Weather fetch failed', error);
+        setWeatherError('Unable to load weather data');
+      } finally {
+        setWeatherLoading(false);
+      }
+    };
+
+    loadWeather();
+  }, []);
 
   const quickActions = [
     { id: 1, icon: 'camera', label: 'Scan Crop', color: Colors.primary, route: '/ScanCrop' },
@@ -110,17 +137,23 @@ const HomeScreen = () => {
           <View style={styles.weatherContent}>
             <View style={styles.tempSection}>
               <Text style={styles.temperature}>{weather.temperature}°C</Text>
-              <Text style={styles.condition}>{weather.condition}</Text>
+              <Text style={styles.condition}>
+                {weatherLoading ? 'Loading...' : weatherError ? weatherError : weather.condition}
+              </Text>
             </View>
 
             <View style={styles.weatherDetails}>
               <View style={styles.weatherDetail}>
                 <Ionicons name="water" color={Colors.sky} size={18} />
-                <Text style={styles.detailText}>{weather.humidity}% {t('home.humidity')}</Text>
+                <Text style={styles.detailText}>
+                  {weatherLoading ? '...' : `${weather.humidity}% ${t('home.humidity')}`}
+                </Text>
               </View>
               <View style={styles.weatherDetail}>
                 <Ionicons name="speedometer-outline" color={Colors.secondary} size={18} />
-                <Text style={styles.detailText}>{weather.windSpeed} km/h {t('home.wind')}</Text>
+                <Text style={styles.detailText}>
+                  {weatherLoading ? '...' : `${weather.windSpeed} km/h ${t('home.wind')}`}
+                </Text>
               </View>
             </View>
           </View>
