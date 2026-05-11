@@ -1,4 +1,4 @@
-import BackCTA from '@/components/ui/BackCTA';
+import PageHeader from '@/components/ui/PageHeader';
 import Loader from '@/components/ui/Loader';
 import React, { useState } from 'react';
 import {
@@ -9,6 +9,7 @@ import {
   StyleSheet,
   ScrollView,
   Dimensions,
+  SafeAreaView,
   Alert,
 } from 'react-native';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
@@ -280,8 +281,9 @@ export default function ScanCrop() {
   // ============ UI: SELECTION SCREEN ============
   if (!image) {
     return (
-      <ScrollView style={styles.container}>
-        <BackCTA title="🌾 Scan Your Crop" />
+      <SafeAreaView style={styles.container}>
+        <PageHeader title="🌾 Scan Your Crop" />
+        <ScrollView>
         
         <View style={styles.descriptionSection}>
           <Text style={styles.descriptionText}>
@@ -308,16 +310,17 @@ export default function ScanCrop() {
             <Text style={styles.optionSubtext}>From storage</Text>
           </TouchableOpacity>
         </View>
-      </ScrollView>
+        </ScrollView>
+      </SafeAreaView>
     );
   }
 
   // ============ UI: PREVIEW & ANALYSIS SCREEN ============
   if (image && !report) {
     return (
-      <View style={styles.container}>
+      <SafeAreaView style={styles.container}>
+        <PageHeader title="🌾 Scan Your Crop" />
         <ScrollView contentContainerStyle={styles.previewScrollContent}>
-          <BackCTA title="🌾 Scan Your Crop" />
 
           <View style={styles.previewSection}>
             <View style={styles.imageContainer}>
@@ -354,15 +357,16 @@ export default function ScanCrop() {
             <Text style={styles.changeBtnText}>Change Image</Text>
           </TouchableOpacity>
         </View>
-      </View>
+      </SafeAreaView>
     );
   }
 
   // ============ UI: REPORT SCREEN ============
   if (report) {
     return (
-      <ScrollView style={styles.container} showsVerticalScrollIndicator={true}>
-        <BackCTA title="🌾 Crop Analysis Report" />
+      <SafeAreaView style={styles.container}>
+        <PageHeader title="🌾 Crop Analysis Report" />
+        <ScrollView showsVerticalScrollIndicator={true}>
 
         {/* Header with Overall Health */}
         <View style={styles.reportHeader}>
@@ -448,7 +452,8 @@ export default function ScanCrop() {
             <Text style={styles.scanAgainBtnText}>🔄 Scan Another Crop</Text>
           </TouchableOpacity>
         </View>
-      </ScrollView>
+        </ScrollView>
+      </SafeAreaView>
     );
   }
 }

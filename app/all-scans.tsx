@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, SafeAreaView, ScrollView, Image, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
-import BackCTA from '@/components/ui/BackCTA';
+import PageHeader from '@/components/ui/PageHeader';
 import Loader from '@/components/ui/Loader';
 import NoDataFound from '@/components/ui/NoDataFound';
 import { Colors } from '@/constants/colors';
@@ -32,7 +32,7 @@ const AllScansScreen = () => {
   if (loading) {
     return (
       <SafeAreaView style={styles.container}>
-        <BackCTA title="All Scanned Crops" onPress={() => router.back()} />
+        <PageHeader title="All Scanned Crops" />
         <Loader visible={true} text="Loading scans..." />
       </SafeAreaView>
     );
@@ -40,7 +40,7 @@ const AllScansScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <BackCTA title="All Scanned Crops" onPress={() => router.back()} />
+      <PageHeader title="All Scanned Crops" />
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         {scans.length === 0 ? (
             <NoDataFound

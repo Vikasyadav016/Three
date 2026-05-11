@@ -12,7 +12,7 @@ import Loader from '@/components/ui/Loader';
 import NoDataFound from '@/components/ui/NoDataFound';
 import AnimatedReanimated, { FadeInDown } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
-import BackCTA from '@/components/ui/BackCTA';
+import PageHeader from '@/components/ui/PageHeader';
 import { Colors } from '@/constants/colors';
 import { apiDeleteNotification, apiGetNotifications, apiUpdateNotification } from '@/services/api';
 import { useToast } from '@/components/ui/ToastProvider';
@@ -285,7 +285,7 @@ export default function NotificationScreen() {
 
         {/* HEADER */}
 
-        <BackCTA title='All Notifications' />
+        <PageHeader title='All Notifications' />
 
         <View style={styles.badgeWrapper}>
           <Ionicons name="notifications-outline" size={22} color="#fff" />

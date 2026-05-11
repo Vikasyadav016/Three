@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
-import BackCTA from '@/components/ui/BackCTA';
+import PageHeader from '@/components/ui/PageHeader';
 import NoDataFound from '@/components/ui/NoDataFound';
 import AddCrop from '@/components/features/AddCrop';
 
@@ -154,10 +154,7 @@ const ManageCropsScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* Header */}
-      
-        <BackCTA label="← Back" title='Manage Crops' route="/all-crops" />
-        
+      <PageHeader title='Manage Crops' backRoute="/all-crops" />
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}

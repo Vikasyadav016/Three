@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import Loader from '@/components/ui/Loader';
-import BackCTA from '@/components/ui/BackCTA';
+import PageHeader from '@/components/ui/PageHeader';
 import { useToast } from '@/components/ui/ToastProvider';
 import { useLocalization } from '@/localization/LocalizationProvider';
 import { useAuth } from '@/contexts/AuthContext';
@@ -59,7 +59,7 @@ const LoginScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <BackCTA route="/" title={t('auth.login')} />
+      <PageHeader title={t('auth.login')} backRoute="/" />
 
       <View style={styles.centerWrapper}>
         <View style={styles.card}>

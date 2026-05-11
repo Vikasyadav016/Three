@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, SafeAreaView, ScrollView, Image } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
-import BackCTA from '@/components/ui/BackCTA';
+import PageHeader from '@/components/ui/PageHeader';
 import Loader from '@/components/ui/Loader';
 import NoDataFound from '@/components/ui/NoDataFound';
 import { Colors } from '@/constants/colors';
@@ -39,7 +39,7 @@ const ScanDetailScreen = () => {
   if (loading) {
     return (
       <SafeAreaView style={styles.container}>
-        <BackCTA title="Scan Details" onPress={() => router.back()} />
+        <PageHeader title="Scan Details" />
         <Loader visible={true} text="Loading scan details..." />
       </SafeAreaView>
     );
@@ -48,7 +48,7 @@ const ScanDetailScreen = () => {
   if (!scan) {
     return (
       <SafeAreaView style={styles.container}>
-        <BackCTA title="Scan Details" onPress={() => router.back()} />
+        <PageHeader title="Scan Details" />
         <NoDataFound
           title="Scan not found"
           subtitle="This scan may have been removed or the ID is invalid."
@@ -68,7 +68,7 @@ const ScanDetailScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <BackCTA title="Scan Details" onPress={() => router.back()} />
+      <PageHeader title="Scan Details" />
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <Image
           source={{ uri: scan.image || 'https://via.placeholder.com/350x220' }}

@@ -1,6 +1,10 @@
 const DEFAULT_LATITUDE = 12.9716;
 const DEFAULT_LONGITUDE = 77.5946;
 
+//leter to be done
+//also add geolocation support so weather tracks the user’s farm location.
+//instead of using a static location, we can use the Geolocation API to get the user's current location and fetch weather data for that location. Here's how you can modify the `getWeather` function to include geolocation support:
+
 const WEATHER_CODE_MAP: Record<number, string> = {
   0: 'Clear',
   1: 'Mainly Clear',
@@ -66,3 +70,4 @@ export async function getWeather() {
     windSpeed: Math.round(current.windspeed),
   };
 }
+

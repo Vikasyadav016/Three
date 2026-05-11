@@ -1,4 +1,4 @@
-import BackCTA from '@/components/ui/BackCTA';
+import PageHeader from '@/components/ui/PageHeader';
 import Loader from '@/components/ui/Loader';
 import React, { useState } from 'react';
 import {
@@ -8,6 +8,7 @@ import {
   Image,
   StyleSheet,
   ScrollView,
+  SafeAreaView,
 } from 'react-native';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 
@@ -67,8 +68,9 @@ export default function ScanCropScreen() {
   };
 
   return (
-    <ScrollView style={styles.container}>
-      <BackCTA title='🌾 Scan Your Crop'/>
+    <SafeAreaView style={styles.container}>
+      <PageHeader title='🌾 Scan Your Crop' />
+      <ScrollView showsVerticalScrollIndicator={false}>
       {/* <Text style={styles.title}>🌾 Scan Your Crop</Text> */}
 
       {/* STEP 1: SELECT OPTION */}
@@ -131,7 +133,8 @@ export default function ScanCropScreen() {
           </TouchableOpacity>
         </View>
       )}
-    </ScrollView>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 

@@ -18,7 +18,7 @@ import { Colors } from '@/constants/colors';
 import { useLocalization } from '@/localization/LocalizationProvider';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/components/ui/ToastProvider';
-import BackCTA from '@/components/ui/BackCTA';
+import PageHeader from '@/components/ui/PageHeader';
 
 const { width } = Dimensions.get('window');
 
@@ -330,7 +330,7 @@ const EditProfilePage = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <BackCTA title={t('editProfile.title')} />
+      <PageHeader title={t('editProfile.title')} />
 
       <ScrollView
         contentContainerStyle={styles.scrollContent}

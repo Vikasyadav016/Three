@@ -17,7 +17,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useAlertModal } from '@/components/ui/AlertModalProvider';
 import { Colors } from '@/constants/colors';
 import { useLocalization } from '@/localization/LocalizationProvider';
-import BackCTA from '@/components/ui/BackCTA';
+import PageHeader from '@/components/ui/PageHeader';
 import { apiGetSupportOverview, apiSubmitSupportRequest } from '@/services/api';
 import { useToast } from '@/components/ui/ToastProvider';
 
@@ -276,11 +276,11 @@ const HelpAndSupportScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
+      <PageHeader title={t('helpAndSupport.title')} />
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <BackCTA title={t('helpAndSupport.title')} onPress={() => router.back()} />
 
         {/* Quick Stats */}
         <View style={styles.quickStatsContainer}>

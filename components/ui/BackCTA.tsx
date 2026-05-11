@@ -17,15 +17,26 @@ interface BackCTAProps {
   style?: ViewStyle;
   testID?: string;
   title?: string;
+  /** Show as simple inline button (small) instead of full header */
+  compact?: boolean;
+  /** Custom icon name for back button */
+  iconName?: string;
 }
 
+/**
+ * @deprecated Use PageHeader component instead for consistent global placement.
+ * BackCTA is kept for backward compatibility but is being phased out.
+ * Migration: Replace <BackCTA title="..." /> with <PageHeader title="..." />
+ */
 const BackCTA: React.FC<BackCTAProps> = ({
-  label = '← Back',
+  label,
   onPress,
   route,
   style,
   testID,
   title = '',
+  compact = false,
+  iconName = 'chevron-back',
 }) => {
   const router = useRouter();
 
@@ -39,6 +50,18 @@ const BackCTA: React.FC<BackCTAProps> = ({
     }
   };
 
+  if (compact) {
+    return (
+      <TouchableOpacity
+        onPress={handlePress}
+        style={[styles.compactButton, style]}
+        testID={testID}
+      >
+        <Ionicons name={iconName as any} size={24} color={Colors.primary} />
+      </TouchableOpacity>
+    );
+  }
+
   return (
     <View style={styles.header}>
       <TouchableOpacity
@@ -46,9 +69,10 @@ const BackCTA: React.FC<BackCTAProps> = ({
         style={[styles.backButton, style]}
         testID={testID}
       >
-        <Text style={styles.backButtonText}>{label}</Text>
+        <Ionicons name={iconName as any} size={24} color={Colors.primary} />
+        {label && <Text style={styles.backButtonText}>{label}</Text>}
       </TouchableOpacity>
-      <Text style={styles.headerTitle}>{title}</Text>
+      {title && <Text style={styles.headerTitle}>{title}</Text>}
       <View style={{ width: 50 }} />
     </View>
   );
@@ -56,14 +80,29 @@ const BackCTA: React.FC<BackCTAProps> = ({
 
 const styles = StyleSheet.create({
   backButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingVertical: 8,
     paddingHorizontal: 12,
+    gap: 4,
   },
+
   backButtonText: {
     fontSize: 16,
     fontWeight: '600',
     color: Colors.primary,
   },
+
+  compactButton: {
+    padding: 8,
+    borderRadius: 12,
+    backgroundColor: '#f5f5f5',
+    width: 40,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',

@@ -10,7 +10,7 @@ import {
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/colors';
-import BackCTA from '@/components/ui/BackCTA';
+import PageHeader from '@/components/ui/PageHeader';
 import DetailModal from '@/components/ui/DetailModal';
 import Loader from '@/components/ui/Loader';
 import NoDataFound from '@/components/ui/NoDataFound';
@@ -110,7 +110,7 @@ const AllCropsScreen = () => {
   if (loading) {
     return (
       <SafeAreaView style={styles.container}>
-        <BackCTA label="← Back" title='All Crops' route="/(tabs)/home" />
+        <PageHeader title="All Crops" backRoute="/(tabs)/home" />
         <Loader visible={true} text="Loading crops..." />
       </SafeAreaView>
     );
@@ -118,8 +118,7 @@ const AllCropsScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* Header with Back Button */}
-      <BackCTA label="← Back" title='All Crops' route="/(tabs)/home" />
+      <PageHeader title="All Crops" backRoute="/(tabs)/home" />
       {/* Crops List */}
       <ScrollView 
         contentContainerStyle={styles.scrollContent}
@@ -215,10 +214,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f8fdf8',
+    paddingHorizontal: 0,
   },
   scrollContent: {
-    paddingHorizontal: 16,
-    paddingVertical: 16,
+    paddingHorizontal: 0,
+    paddingVertical: 0,
   },
   loadingContainer: {
     flex: 1,
@@ -238,6 +238,8 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     paddingVertical: 14,
     marginBottom: 20,
+    marginHorizontal: 16,
+    marginTop: 16,
     elevation: 2,
     shadowColor: '#000',
     shadowOpacity: 0.08,
@@ -268,6 +270,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
+    marginHorizontal: 16,
     borderLeftWidth: 4,
     elevation: 2,
     shadowColor: '#000',
