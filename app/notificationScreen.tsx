@@ -287,14 +287,14 @@ export default function NotificationScreen() {
 
         <PageHeader title='All Notifications' />
 
-        <View style={styles.badgeWrapper}>
+        {/* <View style={styles.badgeWrapper}>
           <Ionicons name="notifications-outline" size={22} color="#fff" />
           {notificationCount > 0 && (
             <View style={styles.badge}>
               <Text style={styles.badgeText}>{notificationCount}</Text>
             </View>
           )}
-        </View>
+        </View> */}
 
 
         {/* MARK ALL */}
