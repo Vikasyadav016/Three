@@ -173,6 +173,14 @@ export async function apiCreateCrop(cropData: any) {
   return apiPost('/crops', cropData);
 }
 
+export async function apiUpdateCrop(id: string, cropData: any) {
+  return apiPut(`/crops/${id}`, cropData);
+}
+
+export async function apiDeleteCrop(id: string) {
+  return apiDelete(`/crops/${id}`);
+}
+
 export async function apiGetScans() {
   return apiGet('/scans');
 }

@@ -91,6 +91,15 @@ const ManageScreen = () => {
       action: () => Alert.alert(t('manage.schedule'), t('manage.schedule')),
       hoverText: t('manage.tapHoldForHelp'),
     },
+    {
+      id: 7,
+      icon: 'add-circle',
+      title: t('manage.addCrops'),
+      subtitle: t('manage.addMultipleCrops'),
+      color: Colors.secondary,
+      action: () => router.navigate('/add-crops'),
+      hoverText: 'Add new crops to your farm',
+    },
   ];
 
   // Recent Activities
